@@ -136,11 +136,10 @@ sup.ref a { text-decoration: none; font-size: .75rem; }
 }
 
 /* New Build Research */
-.special-hint { margin-top: 1rem; }
-.tile.special { grid-column: span 2; border-style: dashed; border-color: var(--sea); background: #eef3f2; }
-.tile.special small { display: block; font-size: .8rem; color: var(--ink-2); font-weight: 400; }
-.tile.special[aria-checked="true"] { background: var(--sea); border-color: var(--sea); border-style: solid; }
-.tile.special[aria-checked="true"] small { color: #e6eef0; }
+.tile.special { grid-column: span 2; background: #2f5d73; color: #fff; border-color: #2f5d73; }
+.tile.special:hover { background: #264d60; border-color: #264d60; }
+.tile.special small { display: block; font-size: .8rem; color: #dbe7ec; font-weight: 400; }
+.tile.special[aria-checked="true"] { background: #1d3c4b; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent); }
 @media (max-width: 520px) { .tile.special { grid-column: auto; } }
 .nb-con { margin: 1rem 0; }
 .nb-search { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .5rem 0 1rem; }

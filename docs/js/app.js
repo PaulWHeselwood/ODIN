@@ -27,12 +27,12 @@
   /* ---------- step 1: crime tiles ---------- */
   function buildTiles() {
     const box = $("#crime-tiles");
-    const all = () => document.querySelectorAll("#crime-tiles .tile, #special-tiles .tile");
+    const all = () => document.querySelectorAll("#crime-tiles .tile");
     for (const [id, name, ico, special] of ODIN.CRIMES.concat([[...ODIN.NEW_BUILD, true]])) {
       const b = document.createElement("button");
       b.className = "tile"; b.type = "button"; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", "false");
       b.dataset.crime = id;
-      b.innerHTML = special ? `<span class="ico" aria-hidden="true">${ico}</span><span><strong>${name}</strong><small>Area profile and CPTED research for a new development, outside the OSARA plan</small></span>`
+      b.innerHTML = special ? `<span class="ico" aria-hidden="true">${ico}</span><span><strong>Research a new development</strong><small>New Build Research Report: area profile and CPTED research, outside the OSARA plan</small></span>`
         : `<span class="ico" aria-hidden="true">${ico}</span><span>${name}</span>`;
       if (special) b.classList.add("special");
       b.addEventListener("click", () => {
@@ -40,7 +40,7 @@
         all().forEach(t => t.setAttribute("aria-checked", String(t === b)));
         setRoute(); paintMap();
       });
-      (special ? $("#special-tiles") : box).appendChild(b);
+      box.appendChild(b);
     }
   }
 
