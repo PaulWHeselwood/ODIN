@@ -130,20 +130,19 @@
       `<p class="hint">A rough Green Book style estimate. It counts only recorded crime of this type, at Home Office 2015/16 prices, and leaves out wider benefits.</p>`;
   }
 
-  // send
-  form.addEventListener("submit", async ev => {
-    ev.preventDefault();
-    const err = $("#err"); err.hidden = true;
+
+  let lastRec = null;
+  function validate() {
+    const fd = new FormData(form), missing = [];
     refIn.value = refIn.value.trim().toUpperCase();
-    const fd = new FormData(form);
-    const missing = [];
     if (!REF_RX.test(refIn.value)) missing.push("a valid report reference");
     if (!fd.get("description").trim()) missing.push("what you did");
     if (!fd.get("start") || !fd.get("end")) missing.push("start and end months");
-    $$(".opts[data-required]").forEach(b => { if (!fd.get(b.dataset.name)) missing.push(b.closest("fieldset").querySelector("legend").textContent.replace(/\s+/g, " ").trim().split(" ").slice(0, 3).join(" ").replace(/^\d+\.\s*/, "") + ": " + b.previousElementSibling.textContent.replace(/\(.*\)/, "").trim().toLowerCase()); });
-    if (missing.length) { err.textContent = "Please add: " + missing.join("; ") + "."; err.hidden = false; err.scrollIntoView({ block: "center" }); return; }
-    const url = ODIN.CONFIG && ODIN.CONFIG.logUrl;
-    if (!url) { err.textContent = "Evaluations can't be sent yet: the ODIN administrator hasn't connected the private log."; err.hidden = false; return; }
+    $$(".opts[data-required]").forEach(b => { if (!fd.get(b.dataset.name)) missing.push(b.previousElementSibling.textContent.replace(/\(.*\)/, "").trim().toLowerCase()); });
+    return missing;
+  }
+  function collect() {
+    const fd = new FormData(form);
     const one = k => (fd.get(k) || "").toString().trim();
     const all = k => fd.getAll(k).join("; ");
     const rnd = v => v == null ? "" : Math.round(v * 100) / 100;
@@ -164,6 +163,21 @@
       recommend: one("recommend"), lesson: one("lesson"),
       odinRating: one("odinRating").replace(/\D.*$/, ""), odinParts: all("odinParts"), timeSaved: one("timeSaved"), odinComments: one("odinComments"),
     };
+    return rec2;
+  }
+
+  // send
+  form.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const err = $("#err"); err.hidden = true;
+    refIn.value = refIn.value.trim().toUpperCase();
+    const missing = validate();
+    if (missing.length) { err.textContent = "Please add: " + missing.join("; ") + "."; err.hidden = false; err.scrollIntoView({ block: "center" }); return; }
+    const url = ODIN.CONFIG && ODIN.CONFIG.logUrl;
+    if (!url) { err.textContent = "Evaluations can't be sent yet: the ODIN administrator hasn't connected the private log. You can still download the Word report."; err.hidden = false; return; }
+
+    const rec2 = collect();
+    lastRec = rec2;
     const btn = $("#send"); btn.disabled = true; btn.textContent = "Sending…";
     try {
       await fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(rec2) });
@@ -171,11 +185,111 @@
       $("#thanks-ref").textContent = rec2.ref;
       $("#thanks").style.display = "block";
       $("#thanks").scrollIntoView({ behavior: "smooth" });
+      exportWord(rec2).catch(e => console.error(e));
     } catch (e) {
       btn.disabled = false; btn.textContent = "Send evaluation";
       err.textContent = "Sorry, the evaluation couldn't be sent (" + e.message + "). Please check your connection and try again."; err.hidden = false;
     }
   });
+
+  async function wordClick(ev) {
+    const err = $("#err"); err.hidden = true;
+    const missing = validate();
+    if (missing.length) { err.textContent = "Please add: " + missing.join("; ") + "."; err.hidden = false; err.scrollIntoView({ block: "center" }); return; }
+    const btn = ev.currentTarget, label = btn.textContent;
+    btn.disabled = true; btn.textContent = "Building the Word report…";
+    try { await exportWord(collect()); btn.textContent = label; }
+    catch (e) { console.error(e); btn.textContent = "Word export failed: " + e.message; }
+    btn.disabled = false;
+  }
+  $$(".word-btn").forEach(b => b.addEventListener("click", wordClick));
+
+  /* ---------- Word report: the evaluation for the user's own records ---------- */
+  async function exportWord(r) {
+    const { para, tableX } = ODIN.docxLite;
+    const body = [], h1 = t => body.push(para(t, { style: "Heading1" })), p = (t, o) => body.push(para(t, o));
+    const li = (t, o = {}) => body.push(para(t, { bullet: true, ...o }));
+    const kv = rows => {
+      const rs = rows.filter(x => x[1] !== "" && x[1] != null);
+      if (rs.length) body.push(tableX(["Item", "Answer"], rs.map(x => [x[0], String(x[1])]), [3400, 6200]));
+    };
+    const list = v => v ? v.split("; ").forEach(x => li(x)) : p("Not recorded.", { i: true, color: "5D5040" });
+    const text = v => p(v || "Not recorded.", v ? {} : { i: true, color: "5D5040" });
+    const mon = m => m ? ODIN.monthLabel(m) : "";
+    const money = v => v === "" || v == null ? "" : "£" + F(v);
+    const pct = v => `${v > 0 ? "+" : ""}${F(v)}%`;
+    const bcr = r.benefitPerPound !== "" && r.benefitPerPound != null ? "£" + F(r.benefitPerPound, 2) : "";
+    const areaOnly = (r.place || "").replace(/ \(.*$/, "");
+    const when = new Date(r.submitted).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+    p("INTERVENTION EVALUATION REPORT", { b: true, color: "8C2F1B", sz: 18 });
+    p(r.crime ? `${r.crime}${r.place ? ": " + r.place : ""}` : (r.place || "Intervention evaluation"), { style: "Title" });
+    p(`ODIN report reference: ${r.ref}`, { b: true });
+    p(`Evaluation completed ${when}${r.role ? ` (${r.role})` : ""}. The intervention ran from ${mon(r.start)} to ${mon(r.end)}.`, { i: true });
+    p("This evaluation follows the College of Policing EMMIE framework (Effect, Mechanism, Moderators, Implementation, Economic cost), the HM Treasury Magenta Book and, for value for money, the Green Book. Use it for the Assessment section of your OSARA plan.", { sz: 18 });
+
+    h1("Summary");
+    kv([["Result", r.effect], ["Strength of evidence", r.smsLevel ? `Maryland Scientific Methods Scale ${r.smsLevel} (${r.method.toLowerCase()})` : ""],
+        ["Delivered as planned", r.delivered], ["Total cost", money(r.totalCost)], ["Benefit for every £1 spent", bcr],
+        ["Recommended to others", r.recommend]]);
+
+    h1("1. What was done");
+    kv([["Type of response", r.responses], ["Started", mon(r.start)], ["Ended", mon(r.end)], ["Partners", r.partners]]);
+    text(r.description);
+
+    h1("2. Effect: did it work?");
+    p(`**Overall result:** ${r.effect || "not recorded"}.`);
+    p(`**How it was measured:** ${r.method || "not recorded"}${r.smsLevel ? ` (Maryland Scientific Methods Scale ${r.smsLevel})` : ""}.`);
+    if (r.checkMonths !== "") {
+      p("**ODIN's police.uk check** (recorded crime for the whole area)");
+      body.push(tableX(["Area", `${r.checkMonths} months before`, `${r.checkMonths} months after`, "Change"], [
+        [areaOnly, F(r.checkBefore), F(r.checkAfter), pct(r.checkAreaChange)],
+        [`${r.checkComparison} (comparison)`, "", "", pct(r.checkComparisonChange)]], [3600, 2000, 2000, 2000]));
+    }
+    if (r.ownBefore !== "" && r.ownAfter !== "") {
+      const b = Number(r.ownBefore), a = Number(r.ownAfter);
+      p(`**Own figures:** ${F(b)} before and ${F(a)} after${b > 0 ? ` (${pct((a - b) / b * 100)})` : ""}.`);
+    }
+    p("**Other results**"); list(r.otherResults);
+
+    h1("3. Mechanism: why did it work, or not?");
+    list(r.mechanisms);
+    if (r.mechanismText) text(r.mechanismText);
+
+    h1("4. Moderators: where and for whom?");
+    text(r.moderators);
+
+    h1("5. Implementation: how did delivery go?");
+    p(`**Delivered as planned:** ${r.delivered || "not recorded"}.`);
+    p("**What helped**"); list(r.helped);
+    p("**What got in the way**"); list(r.hindered);
+
+    h1("6. Economic cost: was it value for money?");
+    kv([["Money spent", money(r.costCash)], ["Staff hours", r.staffHours ? F(r.staffHours) : ""], ["£ per staff hour", money(r.hourRate)],
+        ["Total cost", money(r.totalCost)],
+        ["Crimes avoided (estimate)", r.crimesAvoided === "" ? "" : r.crimesAvoided > 0 ? F(r.crimesAvoided) : `None (${F(-r.crimesAvoided)} more than expected)`],
+        ["Home Office cost per crime (2015/16 prices)", money(r.unitCost)], ["Estimated benefit to society", money(r.benefit)],
+        ["Benefit for every £1 spent", bcr]]);
+    p("A rough Green Book style estimate: it counts only recorded crime of this type, at Home Office 2015/16 prices, and leaves out wider benefits such as less fear of crime.", { i: true, sz: 18 });
+
+    h1("7. Lessons for others");
+    p(`**Would recommend this approach:** ${r.recommend || "not recorded"}.`);
+    text(r.lesson);
+
+    h1("8. Usefulness of the ODIN report");
+    kv([["Rating", r.odinRating ? `${r.odinRating} out of 5` : ""], ["Time saved", r.timeSaved], ["Parts that helped", r.odinParts]]);
+    if (r.odinComments) text(r.odinComments);
+
+    h1("References");
+    ["Johnson, S.D., Tilley, N. and Bowers, K.J. (2015). Introducing EMMIE: an evidence rating scale to encourage mixed-method crime prevention synthesis reviews. Journal of Experimental Criminology, 11(3), 459-473. Used in the College of Policing Crime Reduction Toolkit.",
+     "HM Treasury (2020). Magenta Book: central government guidance on evaluation. https://www.gov.uk/government/publications/the-magenta-book",
+     "HM Treasury (2022). The Green Book: appraisal and evaluation in central government. https://www.gov.uk/government/publications/the-green-book-appraisal-and-evaluation-in-central-government",
+     "Sherman, L.W., Gottfredson, D., MacKenzie, D., Eck, J., Reuter, P. and Bushway, S. (1998). Preventing crime: what works, what doesn't, what's promising. National Institute of Justice (Maryland Scientific Methods Scale).",
+     "Heeks, M., Reed, S., Tafsiri, M. and Prince, S. (2018). The economic and social costs of crime, second edition. Home Office Research Report 99. https://www.gov.uk/government/publications/the-economic-and-social-costs-of-crime",
+     "data.police.uk. Street-level crime and anti-social behaviour data. Open Government Licence v3.0. https://data.police.uk/data/"]
+      .forEach((t, i) => p(`[${i + 1}] ${t}`, { sz: 16, after: 60 }));
+    await ODIN.docxLite.save(body, `ODIN Evaluation - ${r.crime || r.reportType} - ${areaOnly} - ${r.ref}.docx`);
+  }
 
   onRef();
   vfm();

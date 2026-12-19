@@ -144,11 +144,17 @@
   </fieldset>
 
   <p id="err" class="note" hidden style="color:var(--bad)"></p>
-  <button class="primary" id="send" type="submit">Send evaluation</button>
+  <div class="noprint" style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
+    <button class="primary" id="send" type="submit">Send evaluation</button>
+    <button class="secondary word-btn" type="button">Download Word report</button>
+  </div>
+  <p class="hint noprint">Sending also downloads a Word copy of your evaluation, for your records and the Assessment section of your OSARA plan.</p>
   <div id="thanks" class="step">
     <h3>Thank you</h3>
-    <p>Your evaluation for <strong id="thanks-ref"></strong> has been sent to the ODIN administrator. You can print this page, or save it as a PDF, for the Assessment section of your OSARA plan.</p>
-    <button class="secondary" type="button" onclick="window.print()">Print or save as PDF</button>
+    <p>Your evaluation for <strong id="thanks-ref"></strong> has been sent to the ODIN administrator, and a Word copy has been downloaded for your records.
+      If it didn't download, use the button below.</p>
+    <button class="secondary word-btn" type="button">Download Word report again</button>
+    <button class="linkish" type="button" onclick="window.print()">Print this page</button>
   </div>
 </form>
 </main>
@@ -159,8 +165,10 @@
     Maryland Scientific Methods Scale (Sherman et al., 1998). Unit costs: Heeks, M. et al. (2018) <a href="https://www.gov.uk/government/publications/the-economic-and-social-costs-of-crime">The economic and social costs of crime, second edition</a>, Home Office Research Report 99.</p>
   <p><a href="./">Back to ODIN</a> · <a href="kb.html">Browse the Knowledge Base</a></p>
 </footer>
+<script src="vendor/jszip.min.js"></script>
 <script src="js/config.js?v=9"></script>
 <script src="js/data.js?v=9"></script>
-<script src="js/evaluate.js?v=9"></script>
+<script src="js/docxlite.js?v=10"></script>
+<script src="js/evaluate.js?v=10"></script>
 </body>
 </html>
