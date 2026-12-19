@@ -143,16 +143,27 @@ def to_markdown(it, prof):
     return "\n".join(lines)
 
 
+# Profiles that evaluate a US law, statute, ordinance or sentencing rule rather than a
+# practical approach. They don't transfer to UK users, so ODIN leaves them out.
+US_LEGISLATION = re.compile(
+    r"Proposition 47|Ignition Interlock Laws|Blood Alcohol Concentration \(BAC\) Limits|Sex-Offender Registry|"
+    r"Community Notification Act|Earned Early Release|Discretionary Parole|Drug Offender Sentencing Alternative|"
+    r"Senate Bill|Juvenile Transfer to Adult Court|Juvenile Curfew Laws|Doors and Windows Ordinance", re.I)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--workers", type=int, default=4)
     a = p.parse_args()
-    items = []
+    items, excluded = [], []
     for kind, (folder, _, prefix) in KINDS.items():
         raw = get(f"{BASE}/topics/{folder}/content?all=", timeout=180).decode("utf-8-sig")
         links = listing_urls(kind)
         for r in csv.DictReader(io.StringIO(raw)):
             title = re.sub(r"^(Program|Practice) Profile:\s*", "", r["Title"]).strip()
+            if US_LEGISLATION.search(title):
+                excluded.append(title)
+                continue
             slug = slugify(title)
             rating = clean(r.get("Evidence Rating") or "")
             items.append({"type": kind, "title": title, "slug": slug,
@@ -186,7 +197,8 @@ def main():
             sys.stderr.write(f"\r{n}/{len(items)}".ljust(20))
     sys.stderr.write("\n")
     save_json({"source": "NIJ CrimeSolutions rated programs and practices, " + BASE,
-               "retrieved": time.strftime("%Y-%m-%d"), "items": items}, os.path.join(OUT, "index.json"), pretty=True)
+               "retrieved": time.strftime("%Y-%m-%d"),
+               "excluded_us_legislation": sorted(excluded), "items": items}, os.path.join(OUT, "index.json"), pretty=True)
     print(f"{len(items)} profiles written, {len(failed)} pages could not be fetched")
     for u, e in failed[:20]:
         print("  ", u, e)

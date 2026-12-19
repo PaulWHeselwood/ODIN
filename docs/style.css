@@ -134,3 +134,18 @@ sup.ref a { text-decoration: none; font-size: .75rem; }
   .hero, .step, .site-footer, .report-actions { display: none !important; }
   body { background: #fff; } .report { border: none; }
 }
+
+/* New Build Research */
+.special-hint { margin-top: 1rem; }
+.tile.special { grid-column: span 2; border-style: dashed; border-color: var(--sea); background: #eef3f2; }
+.tile.special small { display: block; font-size: .8rem; color: var(--ink-2); font-weight: 400; }
+.tile.special[aria-checked="true"] { background: var(--sea); border-color: var(--sea); border-style: solid; }
+.tile.special[aria-checked="true"] small { color: #e6eef0; }
+@media (max-width: 520px) { .tile.special { grid-column: auto; } }
+.nb-con { margin: 1rem 0; }
+.nb-search { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .5rem 0 1rem; }
+.nb-search input[type="search"] { flex: 1 1 18rem; padding: .5rem .7rem; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.nb-search select { padding: .45rem .5rem; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.linkish { background: none; border: 1px solid var(--sea); color: var(--sea); border-radius: 999px; padding: .1rem .7rem; font-size: .82rem; cursor: pointer; margin-left: .4rem; }
+.linkish[aria-pressed="true"] { background: var(--sea); color: #fff; }
+@media print { .nb-search, #nb-results, .linkish { display: none; } }

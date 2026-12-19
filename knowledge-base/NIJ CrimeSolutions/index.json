@@ -1,6 +1,21 @@
 {
  "source": "NIJ CrimeSolutions rated programs and practices, https://crimesolutions.ojp.gov",
  "retrieved": "2026-12-19",
+ "excluded_us_legislation": [
+  "Discretionary Parole in New Jersey",
+  "Doors and Windows Ordinance (Philadelphia, Pa.)",
+  "Earned Early Release (Washington State)",
+  "Impact of Statewide Ignition Interlock Laws on Alcohol-Involved Crash Fatalities in the United States",
+  "Implementation of Federal Sex-Offender Registry Requirements in 14 States",
+  "Implementation of Minnesota's Community Notification Act of 1997 to Reduce Reoffending",
+  "Juvenile Curfew Laws",
+  "Juvenile Transfer to Adult Court",
+  "Juvenile Transfer to Adult Court (Pennsylvania)",
+  "Kansas Senate Bill 123 (Alternative Sentencing Policy for Non-Violent Drug Possession Offenders)",
+  "Reducing Blood Alcohol Concentration (BAC) Limits for Motor Vehicle Operations (New Jersey)",
+  "The Impact of California’s Proposition 47 (The Reduced Penalties for Some Crimes Initiative) on Recidivism",
+  "Washington State's Residential Drug Offender Sentencing Alternative"
+ ],
  "items": [
   {
    "type": "program",
@@ -2192,56 +2207,6 @@
   },
   {
    "type": "program",
-   "title": "The Impact of California’s Proposition 47 (The Reduced Penalties for Some Crimes Initiative) on Recidivism",
-   "slug": "the-impact-of-california-s-proposition-47-the-reduced-penalties-for-some-crimes-initiative-on-recidivism",
-   "url": "https://crimesolutions.ojp.gov/ratedprograms/impact-californias-proposition-47-reduced-penalties-some-crimes-initiative-recidivism",
-   "rating": "Promising | One study",
-   "topics": [
-    "Mental health",
-    "Sentencing guidelines",
-    "Drug possession",
-    "Prisons",
-    "Corrections",
-    "Correctional facilities",
-    "Drugs",
-    "Drug abuse prevention and education",
-    "Crime prevention"
-   ],
-   "summary": "This is a policy reform passed by California voters to downgrade drug and property offenses from felonies to misdemeanors, to focus prison resources on the most-serious violent offenses, reinvest savings toward prevention, and reduce recidivism. The program is rated Promising. In an evaluation of recidivism, the intervention group had statistically significantly fewer rearrests and reconvictions for any crime or revocation, compared with the control group, at the 1-year follow-up.\nDate Posted: 11/29/21",
-   "rct": "None",
-   "ratings": [],
-   "studies": [
-    "Bird, Mia, Viet Nguyen, and Ryken Grattet. 2020. “Impact of Defelonizing Drug Possession on Recidivism.” Criminology & Public Policy 19:591–616."
-   ],
-   "posted": "November 29, 2021",
-   "file": "programs/the-impact-of-california-s-proposition-47-the-reduced-penalties-for-some-crimes-initiative-on-recidivism.md"
-  },
-  {
-   "type": "program",
-   "title": "Impact of Statewide Ignition Interlock Laws on Alcohol-Involved Crash Fatalities in the United States",
-   "slug": "impact-of-statewide-ignition-interlock-laws-on-alcohol-involved-crash-fatalities-in-the-united-states",
-   "url": "https://crimesolutions.ojp.gov/ratedprograms/impact-statewide-ignition-interlock-laws-alcohol-involved-crash-fatalities-united",
-   "rating": "Promising | One study",
-   "topics": [
-    "Alcohol-Related Offenses",
-    "Alcohol",
-    "Vehicles",
-    "Crime prevention",
-    "Traffic accidents",
-    "Legal substances",
-    "Drugs"
-   ],
-   "summary": "This is a drunk driving prevention initiative that seeks to reduce alcohol-involved crash fatalities by requiring the installation of ignition interlock devices on vehicles of all drivers convicted of driving under the influence. The program is rated Promising. Intervention states with a statewide ignition interlock requirement had a 15 percent decrease in alcohol-involved vehicle crash fatalities, compared with control states. This was a statistically significant difference.\nDate Posted: 10/12/21",
-   "rct": "None",
-   "ratings": [],
-   "studies": [
-    "Kaufman, Elinore J., and Douglas J. Wiebe. 2016. “Impact of State Ignition Interlock Laws on Alcohol-Involved Crash Deaths in the United States” American Journal of Public Health 106(5):865–71."
-   ],
-   "posted": "October 12, 2021",
-   "file": "programs/impact-of-statewide-ignition-interlock-laws-on-alcohol-involved-crash-fatalities-in-the-united-states.md"
-  },
-  {
-   "type": "program",
    "title": "IMpower Program for American Indian Girls",
    "slug": "impower-program-for-american-indian-girls",
    "url": "https://crimesolutions.ojp.gov/ratedprograms/impower-program-american-indian-girls",
@@ -2816,27 +2781,6 @@
    ],
    "posted": "November 13, 2020",
    "file": "programs/mentoring-program-for-youth-headed-households-in-rwanda.md"
-  },
-  {
-   "type": "program",
-   "title": "Reducing Blood Alcohol Concentration (BAC) Limits for Motor Vehicle Operations (New Jersey)",
-   "slug": "reducing-blood-alcohol-concentration-bac-limits-for-motor-vehicle-operations-new-jersey",
-   "url": "https://crimesolutions.ojp.gov/ratedprograms/reducing-blood-alcohol-concentration-bac-limits-motor-vehicle-operations-new-jersey",
-   "rating": "Ineffective | One study",
-   "topics": [
-    "Alcohol-Related Offenses",
-    "Alcohol",
-    "Drugs",
-    "Legal substances",
-    "Substance abuse",
-    "Drugs"
-   ],
-   "summary": "This program comprises legislation that was passed to reduce alcohol-related crash fatalities by lowering the blood alcohol concentration limit for adult drivers from 0.10 to 0.08. The program is rated Ineffective. There was a statistically significant reduction in passenger fatalities per crash after the implementation of the legislation; however, there were no statistically significant impacts on driver fatalities per crash or total fatalities per crash.\nDate Posted: 9/28/20",
-   "rct": "None",
-   "ratings": [],
-   "studies": [],
-   "posted": "September 28, 2020",
-   "file": "programs/reducing-blood-alcohol-concentration-bac-limits-for-motor-vehicle-operations-new-jersey.md"
   },
   {
    "type": "program",
@@ -5848,30 +5792,6 @@
   },
   {
    "type": "program",
-   "title": "Discretionary Parole in New Jersey",
-   "slug": "discretionary-parole-in-new-jersey",
-   "url": "https://crimesolutions.ojp.gov/ratedprograms/discretionary-parole-new-jersey",
-   "rating": "Promising | One study",
-   "topics": [
-    "Parole",
-    "Prisons",
-    "Reentry",
-    "Crime prevention",
-    "Recidivism",
-    "Sentencing",
-    "Courts"
-   ],
-   "summary": "This allows individuals to be released early from a prison in New Jersey and complete the remainder of their sentences under supervision, with the goal of reducing recidivism. The program is rated Promising. The treatment group released early from prison had statistically significantly lower rates of reconviction, number of days until reconviction, re-arrests, and days to re-arrest, compared with those who had completed their entire sentences and were unconditionally released to the community.\nDate Posted: 9/25/17",
-   "rct": "None",
-   "ratings": [],
-   "studies": [
-    "Ostermann, Michael. 2012. \"Recidivism and the Propensity to Forgo Parole Release.\" Justice Quarterly 29(4):596–618."
-   ],
-   "posted": "September 25, 2017",
-   "file": "programs/discretionary-parole-in-new-jersey.md"
-  },
-  {
-   "type": "program",
    "title": "Intensive Supervision for Persons on Probation at High-Risk of Committing Offenses (California)",
    "slug": "intensive-supervision-for-persons-on-probation-at-high-risk-of-committing-offenses-california",
    "url": "https://crimesolutions.ojp.gov/ratedprograms/intensive-supervision-persons-probation-high-risk-committing-offenses-california",
@@ -5916,28 +5836,6 @@
    ],
    "posted": "September 05, 2017",
    "file": "programs/brief-motivational-interviewing-for-alcohol-use-incarcerated-women.md"
-  },
-  {
-   "type": "program",
-   "title": "Implementation of Federal Sex-Offender Registry Requirements in 14 States",
-   "slug": "implementation-of-federal-sex-offender-registry-requirements-in-14-states",
-   "url": "https://crimesolutions.ojp.gov/ratedprograms/implementation-federal-sex-offender-registry-requirements-14-states",
-   "rating": "Ineffective | One study",
-   "topics": [
-    "Sex offenders",
-    "Sex offender management",
-    "Rape and sexual assault",
-    "Violent crime",
-    "Crime prevention"
-   ],
-   "summary": "This was a registration requirement targeting individuals convicted of sex offenses and other crimes against children. The federal legislation required the registration of people released after serving time for a sex offense, including name, address, sex crime committed, and a photograph. The program is rated Ineffective. The program did not statistically significantly reduce sex-crime rates.\nDate Posted: 9/5/17",
-   "rct": "None",
-   "ratings": [],
-   "studies": [
-    "Agan, Amanda Y. 2011. “Sex Offender Registries: Fear without Function?” Journal of Law and Economics 54(1):207-39."
-   ],
-   "posted": "September 05, 2017",
-   "file": "programs/implementation-of-federal-sex-offender-registry-requirements-in-14-states.md"
   },
   {
    "type": "program",
@@ -6004,35 +5902,6 @@
    ],
    "posted": "September 05, 2017",
    "file": "programs/hillsborough-county-fl-family-dependency-treatment-court.md"
-  },
-  {
-   "type": "program",
-   "title": "Earned Early Release (Washington State)",
-   "slug": "earned-early-release-washington-state",
-   "url": "https://crimesolutions.ojp.gov/ratedprograms/earned-early-release-washington-state",
-   "rating": "Promising | One study",
-   "topics": [
-    "Parole",
-    "Probation",
-    "Sentencing guidelines",
-    "Courts",
-    "Prisons",
-    "Corrections",
-    "Correctional facilities",
-    "Reentry",
-    "Crime prevention",
-    "Recidivism",
-    "Intimate partner violence",
-    "Violent crime"
-   ],
-   "summary": "Under a 2003 Washington State law, incarcerated individuals who had committed certain nonviolent offenses were able to acquire earlier release time of up to 50 percent of their maximum sentence. The program is rated Promising. Individuals who were released early under the law had a statistically significant lower rate of felony convictions, compared with individuals who were not released early; however, there was no statistically significant difference on violent convictions.\nDate Posted: 9/5/17",
-   "rct": "None",
-   "ratings": [],
-   "studies": [
-    "Drake, Elizabeth, R. Barnoski, and Steve Aos 2009. Increased Earned Release from Prison: Impacts of a 2003 Law on Recidivism and Crime Costs, Revised. Olympia, Wash.: Washington State Institute for Public Policy."
-   ],
-   "posted": "September 05, 2017",
-   "file": "programs/earned-early-release-washington-state.md"
   },
   {
    "type": "program",
@@ -6784,30 +6653,6 @@
   },
   {
    "type": "program",
-   "title": "Implementation of Minnesota's Community Notification Act of 1997 to Reduce Reoffending",
-   "slug": "implementation-of-minnesota-s-community-notification-act-of-1997-to-reduce-reoffending",
-   "url": "https://crimesolutions.ojp.gov/ratedprograms/implementation-minnesotas-community-notification-act-1997-reduce-reoffending",
-   "rating": "Promising | One study",
-   "topics": [
-    "Sex offenders",
-    "Crime prevention",
-    "Recidivism",
-    "Corrections",
-    "Rape and sexual assault",
-    "Crime prevention",
-    "Violent crime"
-   ],
-   "summary": "This is a community notification program targeting people who have been released after serving time for sex offenses in Minnesota. This is a state response to the federal requirements of Megan’s Law and authorizes law enforcement to notify local communities about where people who have been released after serving time for sex offenses will be living. The program is rated Promising. The experimental notification group had lower recidivism rates for sexual crimes compared with the non-notification\nDate Posted: 4/24/17",
-   "rct": "None",
-   "ratings": [],
-   "studies": [
-    "Duwe, Grant, and William Donnay. 2008. “The Impact of Megan’s Law on Sex Offender Recidivism: The Minnesota Experience.” Criminology 46(2):411–46."
-   ],
-   "posted": "April 24, 2017",
-   "file": "programs/implementation-of-minnesota-s-community-notification-act-of-1997-to-reduce-reoffending.md"
-  },
-  {
-   "type": "program",
    "title": "Quehanna (PA) Motivational Boot Camp",
    "slug": "quehanna-pa-motivational-boot-camp",
    "url": "https://crimesolutions.ojp.gov/ratedprograms/quehanna-pa-motivational-boot-camp",
@@ -7546,28 +7391,6 @@
    ],
    "posted": "September 12, 2016",
    "file": "programs/procedurally-just-policing-during-traffic-stops-turkey.md"
-  },
-  {
-   "type": "program",
-   "title": "Doors and Windows Ordinance (Philadelphia, Pa.)",
-   "slug": "doors-and-windows-ordinance-philadelphia-pa",
-   "url": "https://crimesolutions.ojp.gov/ratedprograms/doors-and-windows-ordinance-philadelphia-pa",
-   "rating": "Promising | One study",
-   "topics": [
-    "Environmental offenses",
-    "Weapons violations",
-    "Gun violence",
-    "Environmental design",
-    "Situational crime prevention"
-   ],
-   "summary": "This environmental crime-prevention measure was enacted as a city ordinance and required property owners of abandoned buildings (that often serve as havens for illicit drugs and related crime) to install working doors and windows in all structural openings or be subject to significant fines. This program is rated Promising. The results show that the program was associated with statistically significant citywide reductions in overall crimes and all nuisance crimes, but not in violent gun crimes.\nDate Posted: 9/6/16",
-   "rct": "None",
-   "ratings": [],
-   "studies": [
-    "Kondo, Michelle C., Danya Keene, Bernadette C. Hohl, John M. MacDonald, and Charles C. Branas. 2015. “A Difference-In-Differences Study of the Effects of a New Abandoned Building Remediation Strategy on Safety.” PLoS ONE 10:1–14."
-   ],
-   "posted": "September 06, 2016",
-   "file": "programs/doors-and-windows-ordinance-philadelphia-pa.md"
   },
   {
    "type": "program",
@@ -8590,31 +8413,6 @@
   },
   {
    "type": "program",
-   "title": "Washington State's Residential Drug Offender Sentencing Alternative",
-   "slug": "washington-state-s-residential-drug-offender-sentencing-alternative",
-   "url": "https://crimesolutions.ojp.gov/ratedprograms/washington-states-residential-drug-offender-sentencing-alternative",
-   "rating": "Promising | One study",
-   "topics": [
-    "Corrections",
-    "Reentry",
-    "Inmate programs",
-    "Crime prevention",
-    "Recidivism",
-    "Courts",
-    "Drugs",
-    "Substance abuse"
-   ],
-   "summary": "This program is an alternative to incarceration for felons with substance abuse problems. In lieu of confinement, they must successfully complete a residential, chemical-dependency treatment program in the community. The program is rated Promising. Residential DOSA was shown to statistically significantly reduce overall recidivism rates compared with prison-based DOSA.\nDate Posted: 11/10/15",
-   "rct": "None",
-   "ratings": [],
-   "studies": [
-    "Drake, Elizabeth K., Danielle Fumia, and Lijian He. 2014. Washington's Residential Drug Offender Sentencing Alternative: Recidivism & Benefit-Cost Analysis. Olympia, Wash.: Washington State Institute for Public Policy."
-   ],
-   "posted": "November 10, 2015",
-   "file": "programs/washington-state-s-residential-drug-offender-sentencing-alternative.md"
-  },
-  {
-   "type": "program",
    "title": "Cognitive-Processing Therapy for Female Victims of Sexual Assault",
    "slug": "cognitive-processing-therapy-for-female-victims-of-sexual-assault",
    "url": "https://crimesolutions.ojp.gov/ratedprograms/cognitive-processing-therapy-female-victims-sexual-assault",
@@ -9578,28 +9376,6 @@
   },
   {
    "type": "program",
-   "title": "Juvenile Transfer to Adult Court (Pennsylvania)",
-   "slug": "juvenile-transfer-to-adult-court-pennsylvania",
-   "url": "https://crimesolutions.ojp.gov/ratedprograms/juvenile-transfer-adult-court-pennsylvania",
-   "rating": "Ineffective | More than one study",
-   "topics": [
-    "Juvenile courts",
-    "Violent offenders",
-    "Recidivism",
-    "Crime prevention"
-   ],
-   "summary": "Transfer of serious and violent juveniles from juvenile court to adult court based on criteria, such as age, seriousness of offense, and use of a deadly weapon. The program is rated Ineffective. The preponderance of the evidence suggests that transferring juveniles to adult court had no impact on measures of arrests.\nDate Posted: 3/2/15",
-   "rct": "None",
-   "ratings": [],
-   "studies": [
-    "Myers, David L. 2003. “The Recidivism of Violent Youth in Juvenile and Adult Court: A Consideration of Selection Bias.” Youth Violence and Juvenile Justice 1(1): 79–101.",
-    "Jordan, Kareem L. 2012. “Juvenile Transfer and Recidivism: A Propensity Score Matching Approach.” Journal of Crime and Justice 35(1): 53–67."
-   ],
-   "posted": "March 02, 2015",
-   "file": "programs/juvenile-transfer-to-adult-court-pennsylvania.md"
-  },
-  {
-   "type": "program",
    "title": "Keeper Boxes",
    "slug": "keeper-boxes",
    "url": "https://crimesolutions.ojp.gov/ratedprograms/keeper-boxes",
@@ -10233,30 +10009,6 @@
    ],
    "posted": "July 29, 2014",
    "file": "programs/high-point-drug-market-intervention.md"
-  },
-  {
-   "type": "program",
-   "title": "Kansas Senate Bill 123 (Alternative Sentencing Policy for Non-Violent Drug Possession Offenders)",
-   "slug": "kansas-senate-bill-123-alternative-sentencing-policy-for-non-violent-drug-possession-offenders",
-   "url": "https://crimesolutions.ojp.gov/ratedprograms/kansas-senate-bill-123-alternative-sentencing-policy-non-violent-drug-possession",
-   "rating": "Ineffective | One study",
-   "topics": [
-    "Drug testing",
-    "Probation",
-    "Mandatory sentencing",
-    "Drug possession",
-    "Recidivism",
-    "Crime prevention",
-    "Substance abuse"
-   ],
-   "summary": "The Kansas State Senate Bill established a program that provided mandatory community-based drug treatment for nonviolent persons convicted of a preliminary offense for drug possession. The program is rated Ineffective. There were no statistically significant differences at the 18-month follow-up for reconviction or revocation between defendants who received mandatory drug treatment and the unmatched comparison group of defendants who were sentenced to standard community corrections.\nDate Posted: 7/15/14",
-   "rct": "None",
-   "ratings": [],
-   "studies": [
-    "Rengifo, Andres F., and Don Stemen. 2013. “The Impact of Drug Treatment on Recidivism: Do Mandatory Programs Make a Difference? Evidence From Kansas’s Senate Bill 123.” Crime & Delinquency 59(6):930–50."
-   ],
-   "posted": "July 15, 2014",
-   "file": "programs/kansas-senate-bill-123-alternative-sentencing-policy-for-non-violent-drug-possession-offenders.md"
   },
   {
    "type": "program",
@@ -19427,35 +19179,6 @@
   },
   {
    "type": "practice",
-   "title": "Juvenile Transfer to Adult Court",
-   "slug": "juvenile-transfer-to-adult-court",
-   "url": "https://crimesolutions.ojp.gov/ratedpractices/juvenile-transfer-adult-court",
-   "rating": "Ineffective",
-   "topics": [
-    "Juvenile courts",
-    "Recidivism",
-    "Crime prevention",
-    "Problem-solving courts",
-    "Juvenile delinquency",
-    "Juvenile justice",
-    "Prosecution"
-   ],
-   "summary": "All states have mechanisms in place (including judicial waivers, statutory exclusions, and prosecutorial direct-files) that allow for juveniles (who commit certain serious or violent offenses) to be transferred for prosecution in the adult criminal court system. The practice is rated Ineffective for multiple crime/delinquency types. Youths transferred to adult court had slightly higher odds of recidivating, compared with nontransferred youth; however, this result was nonsignificant.\nDate Posted: 3/27/17",
-   "rct": "",
-   "ratings": [
-    {
-     "rating": "Ineffective",
-     "outcome": "Crime & Delinquency | Multiple crime/offense types"
-    }
-   ],
-   "studies": [
-    "Zane, Steven N., Brandon C. Welsh, and Daniel P. Mears. 2016. “Juvenile Transfer and the Specific Deterrence Hypothesis: Systematic Review and Meta-Analysis.” Criminology & Public Policy 15(3):1–25. View abstract"
-   ],
-   "posted": "March 27, 2017",
-   "file": "practices/juvenile-transfer-to-adult-court.md"
-  },
-  {
-   "type": "practice",
    "title": "Programs to Reduce Dating and Sexual Violence for Youth and Young Adults",
    "slug": "programs-to-reduce-dating-and-sexual-violence-for-youth-and-young-adults",
    "url": "https://crimesolutions.ojp.gov/ratedpractices/programs-reduce-dating-and-sexual-violence-youth-and-young-adults",
@@ -19580,31 +19303,6 @@
    ],
    "posted": "August 22, 2016",
    "file": "practices/sexual-assault-nurse-examiners-for-forensic-examinations-in-cases-of-sexual-assault-rape.md"
-  },
-  {
-   "type": "practice",
-   "title": "Juvenile Curfew Laws",
-   "slug": "juvenile-curfew-laws",
-   "url": "https://crimesolutions.ojp.gov/ratedpractices/juvenile-curfew-laws",
-   "rating": "Ineffective",
-   "topics": [
-    "Young juvenile offenders",
-    "Crime prevention",
-    "Child health and welfare"
-   ],
-   "summary": "Juvenile curfew laws are designed to restrict juveniles (below ages 17 or 18) from public places during specific hours such as nighttime (e.g., between 11 p.m. and 6 a.m.) or during the school day (e.g., 8:30 a.m. to 1:30 p.m.). The primary purpose is to reduce juvenile crime and victimization by keeping them at home with their families or in school. This practice is rated Ineffective for reducing juvenile crime during curfew hours.\nDate Posted: 8/22/16",
-   "rct": "",
-   "ratings": [
-    {
-     "rating": "Ineffective",
-     "outcome": "Crime & Delinquency | Multiple crime/offense types"
-    }
-   ],
-   "studies": [
-    "Wilson, David, Charlotte Gill, Ajima Olaghere, and Dave McClure. 2016. \"Juvenile Curfew Effects on Criminal Behavior and Victimization: A Systematic Review.\" Campbell Systematic Reviews 12(3). View abstract"
-   ],
-   "posted": "August 22, 2016",
-   "file": "practices/juvenile-curfew-laws.md"
   },
   {
    "type": "practice",

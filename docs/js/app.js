@@ -13,10 +13,12 @@
       li.classList.toggle("done", done[i]);
       li.classList.toggle("current", !done[i] && done.slice(0, i).every(Boolean));
     });
-    const ok = state.crime && state.force && !ODIN.NO_DATA_FORCES[state.force];
+    const nb = state.crime === "new-build";
+    const ok = state.crime && state.force && (nb || !ODIN.NO_DATA_FORCES[state.force]);
     $("#run").disabled = !ok;
+    $("#run").textContent = nb ? "Build the New Build Research Report" : "Build the OSARA plan";
     $("#run-note").textContent = !state.crime ? "Choose a crime type." : !state.force ? "Choose a police force area."
-      : ODIN.NO_DATA_FORCES[state.force] || `Ready: ${levelName()} report for ${placeName()}.`;
+      : (!nb && ODIN.NO_DATA_FORCES[state.force]) || `Ready: ${nb ? "New Build Research Report" : levelName() + " report"} for ${placeName()}.`;
   }
   const levelName = () => state.ward ? "Ward" : state.la ? "Local authority" : "Force";
   const placeName = () => state.ward ? areas.wards[state.ward].name : state.la ? areas.las[state.la].name
@@ -25,17 +27,20 @@
   /* ---------- step 1: crime tiles ---------- */
   function buildTiles() {
     const box = $("#crime-tiles");
-    for (const [id, name, ico] of ODIN.CRIMES) {
+    const all = () => document.querySelectorAll("#crime-tiles .tile, #special-tiles .tile");
+    for (const [id, name, ico, special] of ODIN.CRIMES.concat([[...ODIN.NEW_BUILD, true]])) {
       const b = document.createElement("button");
       b.className = "tile"; b.type = "button"; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", "false");
       b.dataset.crime = id;
-      b.innerHTML = `<span class="ico" aria-hidden="true">${ico}</span><span>${name}</span>`;
+      b.innerHTML = special ? `<span class="ico" aria-hidden="true">${ico}</span><span><strong>${name}</strong><small>Area profile and CPTED research for a new development, outside the OSARA plan</small></span>`
+        : `<span class="ico" aria-hidden="true">${ico}</span><span>${name}</span>`;
+      if (special) b.classList.add("special");
       b.addEventListener("click", () => {
         state.crime = id;
-        box.querySelectorAll(".tile").forEach(t => t.setAttribute("aria-checked", String(t === b)));
+        all().forEach(t => t.setAttribute("aria-checked", String(t === b)));
         setRoute(); paintMap();
       });
-      box.appendChild(b);
+      (special ? $("#special-tiles") : box).appendChild(b);
     }
   }
 
@@ -128,7 +133,7 @@
     if (!state.crime || !state.from) return;
     const per = ODIN.periods(allMonths, state);
     const ci = nat.cats.indexOf(state.crime);
-    const sum = (g) => per.idx.reduce((s, m) => s + g[m][ci], 0);
+    const sum = (g) => per.idx.reduce((s, m) => s + (ci < 0 ? g[m].reduce((a, b) => a + b, 0) : g[m][ci]), 0);
     if (level === "force") {
       for (const f of codes) {
         if (!nat.forces[f] || ODIN.NO_DATA_FORCES[f] || !ctxN.forces[f]) continue;
@@ -184,7 +189,7 @@
       onEachFeature: (f, l) => {
         const r = rateLookup[f.properties.id];
         l.bindTooltip(`<strong>${f.properties.name}</strong>` + (r != null && state.crime
-          ? `<br>${ODIN.crimeName(state.crime)}: ${ODIN.fmt(r, 2)} per 1,000 people` : ""), { sticky: true });
+          ? `<br>${mapCrimeName()}: ${ODIN.fmt(r, 2)} per 1,000 people` : ""), { sticky: true });
         l.on("click", () => {
           if (level === "force") chooseForce(f.properties.id);
           else if (level === "la") chooseLA(f.properties.id);
@@ -195,12 +200,13 @@
     const target = selected ? layer.getLayers().find(l => l.feature.properties.id === selected) : null;
     map.fitBounds((target || layer).getBounds(), { padding: [12, 12], maxZoom: level === "force" ? 7 : 13 });
     const per = state.from ? ODIN.periods(allMonths, state) : null;
-    $("#map-legend").innerHTML = state.crime && breaks.length ? `<div>${ODIN.crimeName(state.crime)} per 1,000 people, ` +
+    $("#map-legend").innerHTML = state.crime && breaks.length ? `<div>${mapCrimeName()} per 1,000 people, ` +
       `${per.n} months, by ${level === "force" ? "force area" : level === "la" ? "local authority" : "ward"}</div>` +
       `<div class="ramp">${RAMP.map(c => `<span style="background:${c}"></span>`).join("")}</div>` +
       `<div class="ends"><span>lower</span><span>higher</span></div>` : "Choose a crime type to shade the map by crime rate.";
   }
   const paintMap = () => { if (areas) drawMap(); };
+  const mapCrimeName = () => state.crime === "new-build" ? "All crime and ASB" : ODIN.crimeName(state.crime);
 
   /* ---------- step 4 + run ---------- */
   async function buildKB() {
@@ -224,9 +230,14 @@
     try {
       const sel = { crime: state.crime, from: state.from, to: state.to, force: state.force, la: state.la || null,
                     ward: state.ward || null };
-      const data = await ODIN.compute(sel);
-      const kb = await ODIN.loadKB(state.crime);
-      ODIN.renderReport(out, data, kb);
+      if (state.crime === "new-build") {
+        const [data, kb] = await Promise.all([ODIN.compute({ ...sel, crime: "burglary" }), ODIN.loadNewBuildKB()]);
+        ODIN.renderNewBuild(out, data, kb);
+      } else {
+        const data = await ODIN.compute(sel);
+        const kb = await ODIN.loadKB(state.crime);
+        ODIN.renderReport(out, data, kb);
+      }
       document.querySelectorAll(".route li").forEach(li => li.classList.add("done"));
     } catch (e) {
       console.error(e);

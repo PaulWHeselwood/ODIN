@@ -124,6 +124,34 @@
     return `${F(Math.abs(v), 0)}% ${v > 0 ? "higher than" : "lower than"}`;
   }
 
+  /* deprivation: table and text (England only) */
+  function iodBlock(d, iodRef) {
+    const iod = d.prof && d.prof.iod, ciod = d.cmpProf && d.cmpProf.iod;
+    const nRank = { ward: "English wards", la: "English local authorities", force: "English police force areas" }[d.level];
+    const rankN = d.ctxSources && d.ctxSources.rank_counts ? d.ctxSources.rank_counts[d.level] : null;
+    let iodTable = null; const iodText = [];
+    if (iod) {
+      iodTable = {
+        head: ["Indices of Deprivation 2025", d.name, d.cmpName, `Rank of ${F(rankN)} ${nRank} (1 = most deprived)`],
+        rows: IOD.map(([k, label, kind]) => [label, kind === "rate" ? P(iod[k] * 100) : F(iod[k], 1),
+          ciod ? (kind === "rate" ? P(ciod[k] * 100) : F(ciod[k], 1)) : "–", iod.rank ? F(iod.rank[k]) : "–"]),
+        ref: iodRef,
+      };
+      const decile = Math.ceil((iod.rank.imd / rankN) * 10);
+      iodText.push(`${d.name} has an average IMD score of ${F(iod.imd, 1)} (${d.cmpName}: ${ciod ? F(ciod.imd, 1) : "–"}), ranking ${F(iod.rank.imd)} of ${F(rankN)} ${nRank}, ` +
+        `which places it in the ${decile === 1 ? "most deprived 10%" : decile === 10 ? "least deprived 10%" : `${["", "1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th", "10th"][decile]} decile`} of ${nRank} (1st = most deprived). [${iodRef}]`);
+      iodText.push(`${P(iod.imd_top10, 0)} of residents live in neighbourhoods (LSOAs) among the 10% most deprived in England, and ${P(iod.imd_top20, 0)} in the most deprived 20%` +
+        (ciod ? ` (${d.cmpName}: ${P(ciod.imd_top10, 0)} and ${P(ciod.imd_top20, 0)}).` : "."));
+      iodText.push(`Income deprivation affecting children (IDACI): ${P(iod.idaci * 100)} of children aged 0 to 15 live in income-deprived households` +
+        (ciod ? ` (${d.cmpName}: ${P(ciod.idaci * 100)})` : "") + `, rank ${F(iod.rank.idaci)}. Income deprivation affecting older people (IDAOPI): ${P(iod.idaopi * 100)} of people aged 60 and over` +
+        (ciod ? ` (${d.cmpName}: ${P(ciod.idaopi * 100)})` : "") + `, rank ${F(iod.rank.idaopi)}.`);
+    } else {
+      iodText.push("The English Indices of Deprivation cover England only. This area is in Wales; the Welsh Index of Multiple Deprivation (WIMD) is not yet in ODIN, so deprivation is described from the Census 2021 household deprivation measures above.");
+    }
+
+    return { iod, ciod, iodTable, iodText };
+  }
+
   /* ---------------- building the plan ---------------- */
   ODIN.buildPlan = function (d, kb) {
     const refs = [], refIdx = {};
@@ -188,28 +216,7 @@
       rows: rows.filter(r => r.a != null).map(r => [r.label, P(r.a), P(r.c), r.flag ? (r.flag === "higher" ? "Higher" : "Lower") : ""]),
       ref: censusRef,
     };
-    const iod = d.prof && d.prof.iod, ciod = d.cmpProf && d.cmpProf.iod;
-    const nRank = { ward: "English wards", la: "English local authorities", force: "English police force areas" }[d.level];
-    const rankN = d.ctxSources && d.ctxSources.rank_counts ? d.ctxSources.rank_counts[d.level] : null;
-    let iodTable = null, iodText = [];
-    if (iod) {
-      iodTable = {
-        head: ["Indices of Deprivation 2025", d.name, d.cmpName, `Rank of ${F(rankN)} ${nRank} (1 = most deprived)`],
-        rows: IOD.map(([k, label, kind]) => [label, kind === "rate" ? P(iod[k] * 100) : F(iod[k], 1),
-          ciod ? (kind === "rate" ? P(ciod[k] * 100) : F(ciod[k], 1)) : "–", iod.rank ? F(iod.rank[k]) : "–"]),
-        ref: iodRef,
-      };
-      const decile = Math.ceil((iod.rank.imd / rankN) * 10);
-      iodText.push(`${d.name} has an average IMD score of ${F(iod.imd, 1)} (${d.cmpName}: ${ciod ? F(ciod.imd, 1) : "–"}), ranking ${F(iod.rank.imd)} of ${F(rankN)} ${nRank}, ` +
-        `which places it in the ${decile === 1 ? "most deprived 10%" : decile === 10 ? "least deprived 10%" : `${["", "1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th", "10th"][decile]} decile`} of ${nRank} (1st = most deprived). [${iodRef}]`);
-      iodText.push(`${P(iod.imd_top10, 0)} of residents live in neighbourhoods (LSOAs) among the 10% most deprived in England, and ${P(iod.imd_top20, 0)} in the most deprived 20%` +
-        (ciod ? ` (${d.cmpName}: ${P(ciod.imd_top10, 0)} and ${P(ciod.imd_top20, 0)}).` : "."));
-      iodText.push(`Income deprivation affecting children (IDACI): ${P(iod.idaci * 100)} of children aged 0 to 15 live in income-deprived households` +
-        (ciod ? ` (${d.cmpName}: ${P(ciod.idaci * 100)})` : "") + `, rank ${F(iod.rank.idaci)}. Income deprivation affecting older people (IDAOPI): ${P(iod.idaopi * 100)} of people aged 60 and over` +
-        (ciod ? ` (${d.cmpName}: ${P(ciod.idaopi * 100)})` : "") + `, rank ${F(iod.rank.idaopi)}.`);
-    } else {
-      iodText.push("The English Indices of Deprivation cover England only. This area is in Wales; the Welsh Index of Multiple Deprivation (WIMD) is not yet in ODIN, so deprivation is described from the Census 2021 household deprivation measures above.");
-    }
+    const { iod, ciod, iodTable, iodText } = iodBlock(d, iodRef);
 
     // research on correlates for characteristics that are notably higher (or protective factors lower)
     const corr = [];
@@ -356,6 +363,17 @@
   let CAT = null;
   const shortRef = x => { const doc = CAT && CAT.docs[x.doc]; return doc ? doc.title : ""; };
 
+  ODIN.R = { esc, profileRows, iodBlock, IOD, table, sup, supText, decileBar, chg, cmpWord };
+  const tooltips = out => {
+    let tip = document.querySelector(".tooltip");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tooltip"; tip.hidden = true; document.body.appendChild(tip); }
+    out.querySelectorAll("[data-tip]").forEach(el => {
+      el.addEventListener("mousemove", e => { tip.hidden = false; tip.textContent = el.dataset.tip; tip.style.left = e.clientX + 12 + "px"; tip.style.top = e.clientY + 12 + "px"; });
+      el.addEventListener("mouseleave", () => { tip.hidden = true; });
+    });
+  };
+  ODIN.R.tooltips = tooltips;
+
   ODIN.renderReport = function (out, d, kb) {
     CAT = kb.cat;
     if (d.noData) { out.innerHTML = `<p class="note">${esc(d.noData)}</p>`; return; }
@@ -441,13 +459,7 @@
 
       <h3 id="refs">References</h3>
       <ol class="refs">${plan.refs.map((x, i) => `<li id="ref-${i + 1}">${esc(x.text)}${x.link ? ` <a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.link.length > 70 ? x.link.slice(0, 70) + "…" : x.link)}</a>` : ""}${x.folder ? ` <em>(ODIN Knowledge Base: ${esc(x.folder)})</em>` : ""}</li>`).join("")}</ol>`;
-    // tooltips
-    let tip = document.querySelector(".tooltip");
-    if (!tip) { tip = document.createElement("div"); tip.className = "tooltip"; tip.hidden = true; document.body.appendChild(tip); }
-    out.querySelectorAll("[data-tip]").forEach(el => {
-      el.addEventListener("mousemove", e => { tip.hidden = false; tip.textContent = el.dataset.tip; tip.style.left = e.clientX + 12 + "px"; tip.style.top = e.clientY + 12 + "px"; });
-      el.addEventListener("mouseleave", () => { tip.hidden = true; });
-    });
+    tooltips(out);
     out.querySelector("#export-word").addEventListener("click", async ev => {
       const btn = ev.currentTarget;
       btn.disabled = true; btn.textContent = "Building the Word document…";

@@ -24,6 +24,18 @@ ODIN is an evidence-based policing tool. It turns open crime, census and depriva
 
    **Export to Word** fills the official OSARA Plan v5 template (`docs/assets/osara-plan-v5.docx`).
 
+### New Build Research Report
+
+The **New Build Research** tile sits below the crime types. It produces a separate report for planning and designing a new development, outside the OSARA plan. For the chosen force area, local authority or ward, the report covers:
+
+- who lives there: Census 2021 and IMD/IDACI/IDAOPI against the comparator
+- the rate of every crime and ASB category against the comparator
+- design considerations. Each one is triggered by a crime type or population characteristic that stands out, and is backed by passages from the Secured by Design and other design guides and by CPTED research.
+- the eight CPTED principles with their evidence
+- a search across all 1,544 CPTED publications and the design-guide passages, where users can add items to the report
+
+The report exports to its own Word document.
+
 The Knowledge Base browser is at `kb.html`.
 
 ## Data sources
@@ -35,7 +47,7 @@ The Knowledge Base browser is at `kb.html`.
 | Population | Nomis, ONS mid-2025 LSOA estimates | Used for rates per 1,000 |
 | Census 2021 | Nomis TS tables (age, households, economic activity, qualifications, health, ethnicity, country of birth, tenure, accommodation, cars) | Aggregated from LSOA |
 | Deprivation | English Indices of Deprivation 2025 (MHCLG), File 7 | Population-weighted scores and ranks for wards, LAs and forces. **England only:** Welsh areas show no IMD. |
-| Rated programmes and practices | [NIJ CrimeSolutions](https://crimesolutions.ojp.gov/) | 828 profiles in `knowledge-base/NIJ CrimeSolutions` |
+| Rated programmes and practices | [NIJ CrimeSolutions](https://crimesolutions.ojp.gov/) | 815 profiles of approaches and interventions in `knowledge-base/NIJ CrimeSolutions`. The 13 that evaluate a US law, statute or sentencing rule are left out because they don't apply in the UK. |
 | CPTED literature | Web of Science, Scopus and the 1975–2010 CPTED bibliography, enriched with [OpenAlex](https://openalex.org/) | 1,544 publications in `knowledge-base/CPTED` |
 | Crime correlates | UK studies listed in Ellis, Farrington & Hoskin, *Handbook of Crime Correlates* (2nd ed.) | Only the original studies are cited. Summaries are ODIN's own wording. |
 
@@ -81,6 +93,7 @@ python3 build/build_nij.py                        # NIJ CrimeSolutions folder
 CPTED_SOURCES=/path/to/CPTED python3 build/build_cpted.py
 python3 build/build_correlates.py /path/to/handbook.txt
 KB_ROOT=/path/to/knowledge-base python3 build/build_kb.py
+KB_ROOT=/path/to/knowledge-base python3 build/build_newbuild.py   # New Build Research indexes
 ```
 
 Downloads are cached in `.cache/`, which is not committed. Serve locally with `cd docs && python3 -m http.server`.
