@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ODIN · Open Data Intelligent Network</title>
+<meta name="description" content="ODIN builds evidence-based OSARA problem-solving plans from police.uk crime data, ONS Census and deprivation data, and a referenced Knowledge Base.">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Open Data Intelligent Network</p>
+    <h1>ODIN</h1>
+    <p class="lead">From evidence-based policing to a finished OSARA plan. Choose a crime, a time and a place, and ODIN
+      reads the map for you: police.uk crime data, ONS Census and deprivation data, and a Knowledge Base of guides,
+      legislation and research on what works.</p>
+    <ol class="route" aria-label="Steps">
+      <li data-step="1"><span>Crime</span></li>
+      <li data-step="2"><span>Time</span></li>
+      <li data-step="3"><span>Place</span></li>
+      <li data-step="4"><span>Knowledge</span></li>
+      <li data-step="5"><span>OSARA plan</span></li>
+    </ol>
+  </div>
+  <figure class="hero-img">
+    <img src="assets/odin-map.jpg" alt="Odin, with his raven, reads a map that charts a route from EBP to OSARA. The raven asks: What works?!" width="1536" height="1024">
+  </figure>
+</header>
+
+<main id="app">
+  <section class="step" id="step-1" aria-labelledby="h1">
+    <h2 id="h1"><span class="num">1</span> Choose a crime type</h2>
+    <p class="hint">The 14 police.uk categories used by the Home Office, including anti-social behaviour.</p>
+    <div class="tiles" id="crime-tiles" role="radiogroup" aria-label="Crime type"></div>
+  </section>
+
+  <section class="step" id="step-2" aria-labelledby="h2">
+    <h2 id="h2"><span class="num">2</span> Choose a time period</h2>
+    <div class="tabs" role="tablist" id="period-tabs">
+      <button role="tab" data-months="3">Last 3 months</button>
+      <button role="tab" data-months="6">Last 6 months</button>
+      <button role="tab" data-months="12" aria-selected="true">Last 12 months</button>
+      <button role="tab" data-months="custom">Custom</button>
+    </div>
+    <div id="custom-range" class="custom-range" hidden>
+      <label>From <select id="from-month"></select></label>
+      <label>To <select id="to-month"></select></label>
+    </div>
+    <p class="hint" id="period-note"></p>
+  </section>
+
+  <section class="step" id="step-3" aria-labelledby="h3">
+    <h2 id="h3"><span class="num">3</span> Choose a place</h2>
+    <p class="hint">Pick a police force area, then narrow to a local authority and a ward if you want. Click the map or use the lists.
+      A force report compares with England and Wales; local authority and ward reports compare with the force.</p>
+    <div class="place">
+      <div class="place-controls">
+        <label>Police force area <select id="force-select"><option value="">Choose a force…</option></select></label>
+        <label>Local authority <select id="la-select" disabled><option value="">Whole force area</option></select></label>
+        <label>Ward <select id="ward-select" disabled><option value="">Whole local authority</option></select></label>
+        <div id="place-summary" class="place-summary" aria-live="polite"></div>
+        <div class="map-legend" id="map-legend"></div>
+      </div>
+      <div id="map" class="map" role="region" aria-label="Map of the selected area"></div>
+    </div>
+  </section>
+
+  <section class="step" id="step-4" aria-labelledby="h4">
+    <h2 id="h4"><span class="num">4</span> Knowledge source</h2>
+    <label class="choice"><input type="radio" name="kb" value="kb" checked> <span><strong>ODIN's Knowledge Base</strong>
+      <small id="kb-counts">Guides, legislation and research held in ODIN, every item referenced.</small></span></label>
+    <details class="kb-folders"><summary>What's in the Knowledge Base</summary><ul id="kb-folder-list"></ul></details>
+  </section>
+
+  <section class="step run" aria-label="Run the report">
+    <button id="run" class="primary" disabled>Build the OSARA plan</button>
+    <span id="run-note" class="hint">Choose a crime type and a police force area first.</span>
+  </section>
+
+  <section id="report" class="report" hidden aria-live="polite"></section>
+</main>
+
+<footer class="site-footer">
+  <p>Crime data: <a href="https://data.police.uk/">data.police.uk</a>. Boundaries, population and Census 2021: Office for National Statistics
+    (<a href="https://geoportal.statistics.gov.uk/">Open Geography Portal</a>, <a href="https://www.nomisweb.co.uk/">Nomis</a>).
+    Deprivation: <a href="https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025">English Indices of Deprivation 2025</a>.
+    All contain public sector information licensed under the Open Government Licence v3.0. Map tiles © OpenStreetMap contributors.
+    Programmes and practices: <a href="https://crimesolutions.ojp.gov/">NIJ CrimeSolutions</a>.</p>
+  <p><a href="https://github.com/PaulWHeselwood/ODIN">ODIN on GitHub</a> · <a href="kb.html">Browse the Knowledge Base</a></p>
+</footer>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/report.js"></script>
+<script src="js/docx.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
