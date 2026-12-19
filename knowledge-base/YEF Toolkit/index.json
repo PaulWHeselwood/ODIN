@@ -1,0 +1,1182 @@
+{
+ "source": "Youth Endowment Fund Toolkit, https://youthendowmentfund.org.uk/toolkit/",
+ "retrieved": "2026-12-19",
+ "items": [
+  {
+   "title": "A and E navigators",
+   "url": "https://youthendowmentfund.org.uk/toolkit/ae-navigators/",
+   "slug": "ae-navigators",
+   "summary": "A&E navigator programmes place a case worker, called a ‘navigator’, in hospital emergency rooms to support children and young people with a violence-related injury.",
+   "impact": "HIGH",
+   "impact_note": "The approach is likely to result in large reductions in violent crime. It is in the top third of approaches according to impact.",
+   "evidence": "1 out of 5",
+   "evidence_note": "We have very low confidence in this impact estimate",
+   "cost": "£500-1,500 per participant",
+   "prevention_type": [
+    "Secondary"
+   ],
+   "setting": [
+    "Accident and Emergency departments"
+   ],
+   "sectors": [
+    "Youth Sector"
+   ],
+   "modified": "2026-04-08",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2021/11/YEF_AE_Navigators_Programmes.pdf",
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2021/11/YEF_AE_Navigators_Programmes_2.pdf",
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2021/12/Emergency-Department-Violence-Interventions-Technical-Report-1.pdf"
+   ]
+  },
+  {
+   "title": "Adventure and Wilderness Therapy",
+   "url": "https://youthendowmentfund.org.uk/toolkit/adventure-and-wilderness-therapy/",
+   "slug": "adventure-and-wilderness-therapy",
+   "summary": "Adventure and wilderness therapy programmes involve activities in which children and young people work together to overcome a challenge.",
+   "impact": "LOW",
+   "impact_note": "The approach is likely to result in small reductions in violent crime. It is in the bottom third of approaches according to impact.",
+   "evidence": "2 out of 5",
+   "evidence_note": "We have low confidence in this impact estimate",
+   "cost": "£500-1,500 per participant",
+   "prevention_type": [
+    "Secondary",
+    "Tertiary"
+   ],
+   "setting": [
+    "Community"
+   ],
+   "sectors": [
+    "Health",
+    "Youth Sector"
+   ],
+   "modified": "2026-12-03",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2022/10/Adventure-and-Wilderness-Therapy-Technical-Report.pdf",
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2025/09/Wilderness-therapy-effects-on-ASB-and-offending_A-systematic-review.pdf"
+   ]
+  },
+  {
+   "title": "After-school programmes",
+   "url": "https://youthendowmentfund.org.uk/toolkit/after-school-programmes/",
+   "slug": "after-school-programmes",
+   "summary": "Research finds after school clubs support safety and engagement, yet their overall effect on violent crime is small, with limited influence on youth offending.",
+   "impact": "LOW",
+   "impact_note": "The approach is likely to result in small reductions in violent crime. It is in the bottom third of approaches according to impact.",
+   "evidence": "4 out of 5",
+   "evidence_note": "We have high confidence in this impact estimate",
+   "cost": "£0-500 per participant",
+   "prevention_type": [
+    "Primary",
+    "Secondary"
+   ],
+   "setting": [
+    "Community",
+    "School and college"
+   ],
+   "sectors": [
+    "Education",
+    "Neighbourhoods"
+   ],
+   "modified": "2026-01-08",
+   "downloads": []
+  },
+  {
+   "title": "Anti-bullying programmes",
+   "url": "https://youthendowmentfund.org.uk/toolkit/anti-bullying-programmes/",
+   "slug": "anti-bullying-programmes",
+   "summary": "Anti-bullying programmes aim to reduce bullying in schools. They typically involve both the children involved in bullying, as well as other students, school staff, parents and the wider community.",
+   "impact": "LOW",
+   "impact_note": "The approach is likely to result in small reductions in violent crime. It is in the bottom third of approaches according to impact.",
+   "evidence": "2 out of 5",
+   "evidence_note": "We have low confidence in this impact estimate",
+   "cost": "£0-500 per participant",
+   "prevention_type": [
+    "Primary",
+    "Secondary"
+   ],
+   "setting": [
+    "School and college"
+   ],
+   "sectors": [
+    "Education"
+   ],
+   "modified": "2024-11-20",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2021/06/Anti-bullying-programmes-Technical-Report.pdf"
+   ]
+  },
+  {
+   "title": "Arts programmes",
+   "url": "https://youthendowmentfund.org.uk/toolkit/arts-programmes/",
+   "slug": "arts-programmes",
+   "summary": " Arts programmes aim to provide positive experiences and opportunities for self-development, which may promote positive emotions.",
+   "impact": "Insufficient evidence of impact",
+   "impact_note": "There is not enough evidence to provide an impact estimate",
+   "evidence": "not enough research",
+   "evidence_note": "There is not enough research to create an impact estimate.",
+   "cost": "£0-500 per participant",
+   "prevention_type": [
+    "Secondary",
+    "Tertiary"
+   ],
+   "setting": [
+    "Community",
+    "Custody",
+    "Primary school",
+    "School and college"
+   ],
+   "sectors": [
+    "Youth Sector"
+   ],
+   "modified": "2026-12-03",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2024/04/YEF-Technical-Report_Arts-Programmes-March-2024.pdf"
+   ]
+  },
+  {
+   "title": "Boot camps",
+   "url": "https://youthendowmentfund.org.uk/toolkit/boot-camps/",
+   "slug": "boot-camps",
+   "summary": "Evidence shows military-style boot camps for young offenders can increase crime risk. This resource outlines why and what safer alternatives work.",
+   "impact": "HARMFUL",
+   "impact_note": "The approach is likely to increase violent crime.",
+   "evidence": "4 out of 5",
+   "evidence_note": "We have high confidence in this impact estimate",
+   "cost": "£1,500+ per participant",
+   "prevention_type": [
+    "Tertiary"
+   ],
+   "setting": [
+    "Custody",
+    "Military barracks"
+   ],
+   "sectors": [
+    "Youth Justice"
+   ],
+   "modified": "2026-12-03",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2021/06/Boot-Camps-Technical-Report.pdf"
+   ]
+  },
+  {
+   "title": "Bystander interventions to prevent sexual assault",
+   "url": "https://youthendowmentfund.org.uk/toolkit/bystander-interventions-to-prevent-sexual-assault/",
+   "slug": "bystander-interventions-to-prevent-sexual-assault",
+   "summary": "Bystander interventions teach participants to identify early warning signs and safely intervene to prevent sexual assault from occurring.",
+   "impact": "MODERATE",
+   "impact_note": "The approach is likely to result in moderate reduction in violent crime. It is in the middle third of approaches according to impact.",
+   "evidence": "2 out of 5",
+   "evidence_note": "We have low confidence in this impact estimate",
+   "cost": "£0-500 per participant",
+   "prevention_type": [
+    "Primary"
+   ],
+   "setting": [
+    "Community",
+    "School and college"
+   ],
+   "sectors": [
+    "Education",
+    "Health",
+    "Neighbourhoods"
+   ],
+   "modified": "2025-09-26",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2023/04/Bystander-Interventions-to-Prevent-Sexual-Assault_-Technical-Report_Apr-2023.pdf"
+   ]
+  },
+  {
+   "title": "CCTV",
+   "url": "https://youthendowmentfund.org.uk/toolkit/cctv/",
+   "slug": "cctv",
+   "summary": "Researchers have suggested different reasons why CCTV might prevent violence, to deter people from violence, and the police could use it to identify and apprehend offenders.",
+   "impact": "LOW",
+   "impact_note": "The approach is likely to result in small reductions in violent crime. It is in the bottom third of approaches according to impact.",
+   "evidence": "2 out of 5",
+   "evidence_note": "We have low confidence in this impact estimate",
+   "cost": "£1,500+ per participant",
+   "prevention_type": [
+    "Primary",
+    "Secondary"
+   ],
+   "setting": [
+    "Community"
+   ],
+   "sectors": [
+    "Neighbourhoods"
+   ],
+   "modified": "2025-09-26",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2023/06/CCTV-Technical-Report_June-2023.pdf"
+   ]
+  },
+  {
+   "title": "Clinical Cognitive Behavioural Therapy",
+   "url": "https://youthendowmentfund.org.uk/toolkit/clinical-cbt/",
+   "slug": "clinical-cbt",
+   "summary": "Clinical CBT is a talking therapy delivered by trained therapists to children and teenagers. Evidence suggests it can reduce violence by 69%. Read the research.",
+   "impact": "HIGH",
+   "impact_note": "The approach is likely to result in large reductions in violent crime. It is in the top third of approaches according to impact.",
+   "evidence": "3 out of 5",
+   "evidence_note": "We have moderate confidence in this impact estimate",
+   "cost": "£1,500+ per participant",
+   "prevention_type": [
+    "Secondary",
+    "Tertiary"
+   ],
+   "setting": [
+    "Custody",
+    "Out-patient health setting"
+   ],
+   "sectors": [
+    "Health"
+   ],
+   "modified": "2026-08-21",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2026/06/Clinical-CBT-Toolkit-Technical-Report-1.pdf"
+   ]
+  },
+  {
+   "title": "Cognitive Behavioural Therapy – Skills Programmes",
+   "url": "https://youthendowmentfund.org.uk/toolkit/cognitive-behavioural-therapy-skills-programmes/",
+   "slug": "cognitive-behavioural-therapy-skills-programmes",
+   "summary": "CBT skills programmes teach children practical skills to manage thoughts, emotions and conflict, most often in schools. Evidence suggests they may reduce violence by 72%.",
+   "impact": "HIGH",
+   "impact_note": "The approach is likely to result in large reductions in violent crime. It is in the top third of approaches according to impact.",
+   "evidence": "3 out of 5",
+   "evidence_note": "We have moderate confidence in this impact estimate",
+   "cost": "£1,500+ per participant",
+   "prevention_type": [
+    "Primary",
+    "Secondary"
+   ],
+   "setting": [
+    "Community",
+    "Custody",
+    "Home",
+    "Primary school",
+    "School and college"
+   ],
+   "sectors": [
+    "Education",
+    "Health",
+    "Youth Justice",
+    "Youth Sector"
+   ],
+   "modified": "2026-08-21",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2026/06/CBT-Skills-Programmes-Toolkit-Technical-Report-1.pdf"
+   ]
+  },
+  {
+   "title": "Communities that Care",
+   "url": "https://youthendowmentfund.org.uk/toolkit/communities-that-care/",
+   "slug": "communities-that-care",
+   "summary": "",
+   "impact": "LOW",
+   "impact_note": "The approach is likely to result in small reductions in violent crime. It is in the bottom third of approaches according to impact.",
+   "evidence": "1 out of 5",
+   "evidence_note": "We have very low confidence in this impact estimate",
+   "cost": "£1,500+ per participant",
+   "prevention_type": [
+    "Primary",
+    "Secondary",
+    "Tertiary"
+   ],
+   "setting": [
+    "Community"
+   ],
+   "sectors": [
+    "Neighbourhoods"
+   ],
+   "modified": "2026-03-24",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2025/08/YEF-Interim-ALP-Practice-Insights-Guide-Effective-Tracking-of-Children-Vulnerable-to-Violence.pdf",
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2025/11/Communities-that-Care-Technical-Report-2.pdf",
+    "https://youthendowmentfund.org.uk/wp-content/uploads/YEF_BSN_Report9.pdf"
+   ]
+  },
+  {
+   "title": "Custody aftercare and resettlement programmes",
+   "url": "https://youthendowmentfund.org.uk/toolkit/custody-aftercare-and-resettlement-programmes/",
+   "slug": "custody-aftercare-and-resettlement-programmes",
+   "summary": "Do Custody aftercare and resettlement programmes work in reducing children's involvement in violence? Learn more about it's effectiveness in YEF's Toolkit",
+   "impact": "MODERATE",
+   "impact_note": "The approach is likely to result in moderate reduction in violent crime. It is in the middle third of approaches according to impact.",
+   "evidence": "4 out of 5",
+   "evidence_note": "We have high confidence in this impact estimate",
+   "cost": "£1,500+ per participant",
+   "prevention_type": [
+    "Tertiary"
+   ],
+   "setting": [
+    "Community",
+    "Custody"
+   ],
+   "sectors": [
+    "Youth Justice"
+   ],
+   "modified": "2026-02-17",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2024/10/YEF-Technical-Report_Custody-Aftercare-and-Resettlement-Programmes.pdf"
+   ]
+  },
+  {
+   "title": "Detached Youth Work",
+   "url": "https://youthendowmentfund.org.uk/toolkit/detached-youth-work/",
+   "slug": "detached-youth-work",
+   "summary": "",
+   "impact": "Insufficient evidence of impact",
+   "impact_note": "There is not enough evidence to provide an impact estimate",
+   "evidence": "not enough research",
+   "evidence_note": "There is not enough research to create an impact estimate.",
+   "cost": "£0-500 per participant",
+   "prevention_type": [
+    "Primary",
+    "Secondary",
+    "Tertiary"
+   ],
+   "setting": [
+    "Community"
+   ],
+   "sectors": [
+    "Youth Sector",
+    "Neighbourhoods"
+   ],
+   "modified": "2026-12-03",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2026/01/Detached-Youth-Work-Toolkit-Technical-Report.pdf"
+   ]
+  },
+  {
+   "title": "Digital disruption tools to prevent tech-facilitated gender-based violence",
+   "url": "https://youthendowmentfund.org.uk/toolkit/digital-disruption-tools-to-prevent-tech-facilitated-gender-based-violence/",
+   "slug": "digital-disruption-tools-to-prevent-tech-facilitated-gender-based-violence",
+   "summary": "",
+   "impact": "HIGH",
+   "impact_note": "The approach is likely to result in large reductions in Violence Against Women and Girls. It is in the top third of approaches according to impact.",
+   "evidence": "1 out of 5",
+   "evidence_note": "We have very low confidence in this impact estimate",
+   "cost": "Not enough information on cost per participant",
+   "prevention_type": [
+    "Secondary",
+    "Tertiary"
+   ],
+   "setting": [
+    "Community",
+    "Home"
+   ],
+   "sectors": [
+    "Policing"
+   ],
+   "modified": "2026-12-08",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2026/11/Digital-disruption-tools-to-prevent-TF-GBV-YEF-Technical-Report.pdf",
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2026/11/TF-GBV-and-Cyberbullying-interventions-Rapid-Scoping-Note.pdf"
+   ]
+  },
+  {
+   "title": "Focused deterrence",
+   "url": "https://youthendowmentfund.org.uk/toolkit/focused-deterrence/",
+   "slug": "focused-deterrence",
+   "summary": "Focused deterrence attempts to identify the people most likely to be involved in violence and supports them to stop.",
+   "impact": "HIGH",
+   "impact_note": "The approach is likely to result in large reductions in violent crime. It is in the top third of approaches according to impact.",
+   "evidence": "4 out of 5",
+   "evidence_note": "We have high confidence in this impact estimate",
+   "cost": "£1,500+ per participant",
+   "prevention_type": [
+    "Tertiary"
+   ],
+   "setting": [
+    "Community"
+   ],
+   "sectors": [
+    "Neighbourhoods",
+    "Policing"
+   ],
+   "modified": "2026-02-13",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2021/06/Focussed-Deterrence-Technical-Report.pdf",
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2022/01/YEF_AC_ApplicationGuidance3.pdf",
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2025/03/YEF_Focused_Deterrence_Guidance.pdf"
+   ]
+  },
+  {
+   "title": "Formal pre-court diversion",
+   "url": "https://youthendowmentfund.org.uk/toolkit/formal-pre-court-diversion/",
+   "slug": "formal-pre-court-diversion",
+   "summary": "Formal pre-court diversion aims to divert children away from prosecution and court, with the aim of preventing reoffending.",
+   "impact": "MODERATE",
+   "impact_note": "The approach is likely to result in moderate reduction in violent crime. It is in the middle third of approaches according to impact.",
+   "evidence": "2 out of 5",
+   "evidence_note": "We have low confidence in this impact estimate",
+   "cost": "£500-1,500 per participant",
+   "prevention_type": [
+    "Tertiary"
+   ],
+   "setting": [
+    "Community",
+    "Home",
+    "School and college"
+   ],
+   "sectors": [
+    "Youth Justice",
+    "Policing",
+    "Youth Sector"
+   ],
+   "modified": "2026-12-03",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2023/12/Arrested-children-How-to-keep-children-safe-and-reduce-reoffending.pdf",
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2025/04/YEF_Diversion_Practice_Guidance_FINAL.pdf",
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2025/09/Formal-Pre-Court-Diversion-Technical-Report-1.pdf"
+   ]
+  },
+  {
+   "title": "Functional Family Therapy (FFT)",
+   "url": "https://youthendowmentfund.org.uk/toolkit/functional-family-therapy-fft/",
+   "slug": "functional-family-therapy-fft",
+   "summary": "Functional family therapy is intended where there is conflict between individuals in the family, it seeks to improve communication and relationships.",
+   "impact": "MODERATE",
+   "impact_note": "The approach is likely to result in moderate reduction in violent crime. It is in the middle third of approaches according to impact.",
+   "evidence": "2 out of 5",
+   "evidence_note": "We have low confidence in this impact estimate",
+   "cost": "£1,500+ per participant",
+   "prevention_type": [
+    "Secondary",
+    "Tertiary"
+   ],
+   "setting": [
+    "Community",
+    "Home"
+   ],
+   "sectors": [
+    "Health"
+   ],
+   "modified": "2025-09-26",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2023/12/YEF-Functional-Family-Therapy-Technical-Report_December-2023-1.pdf"
+   ]
+  },
+  {
+   "title": "Hot spots policing",
+   "url": "https://youthendowmentfund.org.uk/toolkit/hot-spots-policing/",
+   "slug": "hot-spots-policing",
+   "summary": "A police strategy that targets resources and activities to places where crime is most concentrated.",
+   "impact": "MODERATE",
+   "impact_note": "The approach is likely to result in moderate reduction in violent crime. It is in the middle third of approaches according to impact.",
+   "evidence": "3 out of 5",
+   "evidence_note": "We have moderate confidence in this impact estimate",
+   "cost": "Not enough information on cost per participant",
+   "prevention_type": [
+    "Tertiary"
+   ],
+   "setting": [
+    "Community"
+   ],
+   "sectors": [
+    "Neighbourhoods",
+    "Policing"
+   ],
+   "modified": "2026-02-16",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2022/07/YEF-Hot-Spots-Policing-Technical-Report_Final_July-2022.pdf"
+   ]
+  },
+  {
+   "title": "Informal pre-court diversion",
+   "url": "https://youthendowmentfund.org.uk/toolkit/informal-pre-court-diversion/",
+   "slug": "informal-pre-court-diversion",
+   "summary": "YEF Toolkit research estimates that, on average, the impact of informal pre-court diversion on preventing violence is likely to be high",
+   "impact": "HIGH",
+   "impact_note": "The approach is likely to result in large reductions in violent crime. It is in the top third of approaches according to impact.",
+   "evidence": "2 out of 5",
+   "evidence_note": "We have low confidence in this impact estimate",
+   "cost": "£500-1,500 per participant",
+   "prevention_type": [
+    "Tertiary"
+   ],
+   "setting": [
+    "Community",
+    "Home",
+    "School and college"
+   ],
+   "sectors": [
+    "Policing",
+    "Youth Justice",
+    "Youth Sector"
+   ],
+   "modified": "2026-12-03",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2023/12/Arrested-children-How-to-keep-children-safe-and-reduce-reoffending.pdf",
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2025/04/YEF_Diversion_Practice_Guidance_FINAL.pdf",
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2025/09/Informal-Pre-Court-Diversion-Technical-Report-1.pdf"
+   ]
+  },
+  {
+   "title": "Interventions to prevent school exclusion",
+   "url": "https://youthendowmentfund.org.uk/toolkit/interventions-to-prevent-school-exclusion/",
+   "slug": "interventions-to-prevent-school-exclusion",
+   "summary": "Programmes which aim to prevent school exclusions and suspensions.",
+   "impact": "LOW",
+   "impact_note": "The approach is likely to result in small reductions in violent crime. It is in the bottom third of approaches according to impact.",
+   "evidence": "3 out of 5",
+   "evidence_note": "We have moderate confidence in this impact estimate",
+   "cost": "£500-1,500 per participant",
+   "prevention_type": [
+    "Primary",
+    "Secondary"
+   ],
+   "setting": [
+    "School and college"
+   ],
+   "sectors": [
+    "Education"
+   ],
+   "modified": "2024-11-20",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2021/06/School-exclusions-technical-report-june.pdf"
+   ]
+  },
+  {
+   "title": "Knife crime education programmes",
+   "url": "https://youthendowmentfund.org.uk/toolkit/knife-crime-education-programmes/",
+   "slug": "knife-crime-education-programmes",
+   "summary": "View our summary of youth knife crime education programmes, with evidence-based recommendations for schools and youth services working to prevent violence.",
+   "impact": "Insufficient evidence of impact",
+   "impact_note": "There is not enough evidence to provide an impact estimate",
+   "evidence": "not enough research",
+   "evidence_note": "There is not enough research to create an impact estimate.",
+   "cost": "£0-500 per participant",
+   "prevention_type": [
+    "Primary",
+    "Secondary",
+    "Tertiary"
+   ],
+   "setting": [
+    "Community",
+    "Custody",
+    "School and college"
+   ],
+   "sectors": [
+    "Youth Justice",
+    "Education"
+   ],
+   "modified": "2026-01-08",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2023/06/Knife-Crime-Education-programmes-Technical-Report_June-2023-1.pdf"
+   ]
+  },
+  {
+   "title": "Knife surrender schemes",
+   "url": "https://youthendowmentfund.org.uk/toolkit/knife-surrender-schemes/",
+   "slug": "knife-surrender-schemes",
+   "summary": "Knife surrender schemes, also called ‘weapon amnesties’ or ‘knife amnesties’, aim to remove weapons from the street by providing bins or collection points where people can drop them off.",
+   "impact": "Insufficient evidence of impact",
+   "impact_note": "There is not enough evidence to provide an impact estimate",
+   "evidence": "not enough research",
+   "evidence_note": "There is not enough research to create an impact estimate.",
+   "cost": "Not enough information on cost per participant",
+   "prevention_type": [
+    "Secondary",
+    "Tertiary"
+   ],
+   "setting": [
+    "Community"
+   ],
+   "sectors": [
+    "Neighbourhoods"
+   ],
+   "modified": "2025-09-26",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2022/12/Knife-surrender-initiatives-final-15.08.22.pdf"
+   ]
+  },
+  {
+   "title": "Media campaigns",
+   "url": "https://youthendowmentfund.org.uk/toolkit/media-campaigns/",
+   "slug": "media-campaigns",
+   "summary": "Media campaigns aim to raise awareness about the consequences of involvement in violence and knife crime.",
+   "impact": "Insufficient evidence of impact",
+   "impact_note": "There is not enough evidence to provide an impact estimate",
+   "evidence": "not enough research",
+   "evidence_note": "There is not enough research to create an impact estimate.",
+   "cost": "Not enough information on cost per participant",
+   "prevention_type": [
+    "Primary"
+   ],
+   "setting": [
+    "Community"
+   ],
+   "sectors": [
+    "Neighbourhoods"
+   ],
+   "modified": "2025-09-26",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2022/08/YEF_Media-Campaigns_Technical-Report_August-2022.pdf"
+   ]
+  },
+  {
+   "title": "Mentoring",
+   "url": "https://youthendowmentfund.org.uk/toolkit/mentoring-2/",
+   "slug": "mentoring-2",
+   "summary": "Youth mentoring programmes are effective in cutting crime and reducing behaviours tied to violence. Learn more about their impact and how to deliver them well.",
+   "impact": "MODERATE",
+   "impact_note": "The approach is likely to result in moderate reduction in violent crime. It is in the middle third of approaches according to impact.",
+   "evidence": "3 out of 5",
+   "evidence_note": "We have moderate confidence in this impact estimate",
+   "cost": "£1,500+ per participant",
+   "prevention_type": [
+    "Secondary",
+    "Tertiary"
+   ],
+   "setting": [
+    "Community"
+   ],
+   "sectors": [
+    "Youth Sector",
+    "Youth Justice",
+    "Education"
+   ],
+   "modified": "2026-06-03",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2022/10/Lakshminarayana-et-al.-Mixed-Methods-Systematic-Review-of-Mentoring.pdf",
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2022/10/Mentoring-Technical-Report_Final.pdf",
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2022/10/YEF_Mentoring-Implementation-Resource.pdf.pdf"
+   ]
+  },
+  {
+   "title": "Multi-Systemic Therapy",
+   "url": "https://youthendowmentfund.org.uk/toolkit/multi-systemic-therapy-2/",
+   "slug": "multi-systemic-therapy-2",
+   "summary": "Multi-Systemic Therapy (MST) is a family therapy programme which works with children and their families when the children are at risk of being placed in custody or care.",
+   "impact": "MODERATE",
+   "impact_note": "The approach is likely to result in moderate reduction in violent crime. It is in the middle third of approaches according to impact.",
+   "evidence": "3 out of 5",
+   "evidence_note": "We have moderate confidence in this impact estimate",
+   "cost": "£1,500+ per participant",
+   "prevention_type": [
+    "Secondary",
+    "Tertiary"
+   ],
+   "setting": [
+    "Community",
+    "Home"
+   ],
+   "sectors": [
+    "Health"
+   ],
+   "modified": "2026-02-16",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2022/07/YEF-MST-Technical-Report_Final-July-2022.pdf"
+   ]
+  },
+  {
+   "title": "Nutrition programmes",
+   "url": "https://youthendowmentfund.org.uk/toolkit/nutrition-programmes/",
+   "slug": "nutrition-programmes",
+   "summary": "Do nutrition programmes work in reducing children's involvement in violence? Learn more in YEF's Toolkit",
+   "impact": "HIGH",
+   "impact_note": "The approach is likely to result in large reductions in violent crime. It is in the top third of approaches according to impact.",
+   "evidence": "1 out of 5",
+   "evidence_note": "We have very low confidence in this impact estimate",
+   "cost": "£0-500 per participant",
+   "prevention_type": [
+    "Secondary",
+    "Tertiary"
+   ],
+   "setting": [
+    "Community",
+    "Custody",
+    "Home",
+    "Out-patient health setting",
+    "Primary school",
+    "School and college"
+   ],
+   "sectors": [
+    "Health"
+   ],
+   "modified": "2026-02-13",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2025/03/Nutrition-Technical-Report-3.pdf"
+   ]
+  },
+  {
+   "title": "Online bullying prevention programmes",
+   "url": "https://youthendowmentfund.org.uk/toolkit/online-bullying-prevention-programmes/",
+   "slug": "online-bullying-prevention-programmes",
+   "summary": "",
+   "impact": "HIGH",
+   "impact_note": "The approach is likely to result in large reductions in violent crime. It is in the top third of approaches according to impact.",
+   "evidence": "3 out of 5",
+   "evidence_note": "We have moderate confidence in this impact estimate",
+   "cost": "£0-500 per participant",
+   "prevention_type": [
+    "Primary"
+   ],
+   "setting": [
+    "School and college"
+   ],
+   "sectors": [
+    "Education",
+    "Youth Sector"
+   ],
+   "modified": "2026-12-14",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2026/12/Cyberbullying-prevention-programmes.pdf"
+   ]
+  },
+  {
+   "title": "Parenting programmes",
+   "url": "https://youthendowmentfund.org.uk/toolkit/parenting-programmes/",
+   "slug": "parenting-programmes",
+   "summary": "Parenting programmes support parents to strengthen their relationships with their children and promote positive development.",
+   "impact": "LOW",
+   "impact_note": "The approach is likely to result in small reductions in violent crime. It is in the bottom third of approaches according to impact.",
+   "evidence": "2 out of 5",
+   "evidence_note": "We have low confidence in this impact estimate",
+   "cost": "£500-1,500 per participant",
+   "prevention_type": [
+    "Secondary"
+   ],
+   "setting": [
+    "Community",
+    "Home"
+   ],
+   "sectors": [
+    "Children's Services"
+   ],
+   "modified": "2024-11-20",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2021/06/Parenting-programmes-Technical-Report.pdf"
+   ]
+  },
+  {
+   "title": "Police in schools",
+   "url": "https://youthendowmentfund.org.uk/toolkit/police-in-schools/",
+   "slug": "police-in-schools",
+   "summary": "Police in schools cover a range of different activities undertaken by police officers working directly in schools.",
+   "impact": "Insufficient evidence of impact",
+   "impact_note": "There is not enough evidence to provide an impact estimate",
+   "evidence": "not enough research",
+   "evidence_note": "There is not enough research to create an impact estimate.",
+   "cost": "Not enough information on cost per participant",
+   "prevention_type": [
+    "Primary",
+    "Secondary"
+   ],
+   "setting": [
+    "School and college"
+   ],
+   "sectors": [
+    "Policing",
+    "Education"
+   ],
+   "modified": "2024-11-20",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2021/06/Police-in-Schools-technical-report.pdf"
+   ]
+  },
+  {
+   "title": "Prison awareness programmes",
+   "url": "https://youthendowmentfund.org.uk/toolkit/prison-awareness-programmes/",
+   "slug": "prison-awareness-programmes",
+   "summary": "Prison awareness programmes aim to deter children and young people from crime by demonstrating the difficulties of life in prison.",
+   "impact": "HARMFUL",
+   "impact_note": "The approach is likely to increase violent crime.",
+   "evidence": "4 out of 5",
+   "evidence_note": "We have high confidence in this impact estimate",
+   "cost": "£0-500 per participant",
+   "prevention_type": [
+    "Primary",
+    "Secondary"
+   ],
+   "setting": [
+    "Custody",
+    "School and college"
+   ],
+   "sectors": [
+    "Youth Justice"
+   ],
+   "modified": "2026-12-03",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2021/12/Prison-Awareness-Technical-Report-.pdf"
+   ]
+  },
+  {
+   "title": "Problem-oriented policing",
+   "url": "https://youthendowmentfund.org.uk/toolkit/problem-oriented-policing/",
+   "slug": "problem-oriented-policing",
+   "summary": "Does problem-oriented policing work in reducing children's involvement in violence? Learn about the effectiveness and impact rating in YEF's Toolkit",
+   "impact": "MODERATE",
+   "impact_note": "The approach is likely to result in moderate reduction in violent crime. It is in the middle third of approaches according to impact.",
+   "evidence": "3 out of 5",
+   "evidence_note": "We have moderate confidence in this impact estimate",
+   "cost": "Not enough information on cost per participant",
+   "prevention_type": [
+    "Secondary",
+    "Tertiary"
+   ],
+   "setting": [
+    "Community",
+    "School and college"
+   ],
+   "sectors": [
+    "Neighbourhoods",
+    "Policing"
+   ],
+   "modified": "2026-02-16",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2025/05/Problem-oriented-policing-Technical-Report-2.pdf"
+   ]
+  },
+  {
+   "title": "Relationship violence prevention lessons and activities",
+   "url": "https://youthendowmentfund.org.uk/toolkit/dating-and-relationship-violence-prevention/",
+   "slug": "dating-and-relationship-violence-prevention",
+   "summary": "Dating and relationship violence includes all forms of violence and abuse, including emotional, physical and sexual violence.",
+   "impact": "MODERATE",
+   "impact_note": "The approach is likely to result in moderate reduction in violent crime. It is in the middle third of approaches according to impact.",
+   "evidence": "4 out of 5",
+   "evidence_note": "We have high confidence in this impact estimate",
+   "cost": "£0-500 per participant",
+   "prevention_type": [
+    "Primary",
+    "Secondary"
+   ],
+   "setting": [
+    "Community",
+    "School and college"
+   ],
+   "sectors": [
+    "Education",
+    "Health",
+    "Neighbourhoods"
+   ],
+   "modified": "2026-02-16",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2022/12/Dating-and-Relationship-Violence-Prevention_Technical-Report.pdf"
+   ]
+  },
+  {
+   "title": "Restorative justice",
+   "url": "https://youthendowmentfund.org.uk/toolkit/restorative-justice-2/",
+   "slug": "restorative-justice-2",
+   "summary": "",
+   "impact": "HIGH",
+   "impact_note": "The approach is likely to result in large reductions in violent crime. It is in the top third of approaches according to impact.",
+   "evidence": "1 out of 5",
+   "evidence_note": "We have very low confidence in this impact estimate",
+   "cost": "£0-500 per participant",
+   "prevention_type": [
+    "Tertiary"
+   ],
+   "setting": [
+    "Community",
+    "Home",
+    "School and college"
+   ],
+   "sectors": [
+    "Youth Justice",
+    "Policing"
+   ],
+   "modified": "2026-08-26",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2025/04/YEF_Diversion_Practice_Guidance_FINAL.pdf",
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2025/11/Restorative-Justice-Technical-Report.pdf"
+   ]
+  },
+  {
+   "title": "Social and Emotional Learning-Targeted",
+   "url": "https://youthendowmentfund.org.uk/toolkit/social-and-emotional-learning-targeted/",
+   "slug": "social-and-emotional-learning-targeted",
+   "summary": "",
+   "impact": "HIGH",
+   "impact_note": "The approach is likely to result in large reductions in violent crime. It is in the top third of approaches according to impact.",
+   "evidence": "2 out of 5",
+   "evidence_note": "We have low confidence in this impact estimate",
+   "cost": "£500-1,500 per participant",
+   "prevention_type": [
+    "Secondary"
+   ],
+   "setting": [
+    "Community",
+    "School and college"
+   ],
+   "sectors": [
+    "Education",
+    "Youth Justice",
+    "Youth Sector",
+    "Children's Services"
+   ],
+   "modified": "2026-07-28",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2026/03/Social-and-Emotional-Learning-Targeted-Toolkit-Technical-Report.pdf"
+   ]
+  },
+  {
+   "title": "Social and Emotional Learning-Universal",
+   "url": "https://youthendowmentfund.org.uk/toolkit/social-and-emotional-learning-universal/",
+   "slug": "social-and-emotional-learning-universal",
+   "summary": "",
+   "impact": "MODERATE",
+   "impact_note": "The approach is likely to result in moderate reduction in violent crime. It is in the middle third of approaches according to impact.",
+   "evidence": "5 out of 5",
+   "evidence_note": "We have very high confidence in this impact estimate",
+   "cost": "£0-500 per participant",
+   "prevention_type": [
+    "Primary"
+   ],
+   "setting": [
+    "Community",
+    "School and college"
+   ],
+   "sectors": [
+    "Education"
+   ],
+   "modified": "2026-05-27",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2026/03/Social-and-Emotional-Learning-Universal-Toolkit-Technical-Report.pdf"
+   ]
+  },
+  {
+   "title": "Sports programmes",
+   "url": "https://youthendowmentfund.org.uk/toolkit/sports-programmes/",
+   "slug": "sports-programmes",
+   "summary": "Research finds youth sport programmes can reduce re-offending and anti-social behaviour and boost psychological wellbeing. Explore the evidence and delivery.",
+   "impact": "HIGH",
+   "impact_note": "The approach is likely to result in large reductions in violent crime. It is in the top third of approaches according to impact.",
+   "evidence": "2 out of 5",
+   "evidence_note": "We have low confidence in this impact estimate",
+   "cost": "Not enough information on cost per participant",
+   "prevention_type": [
+    "Secondary",
+    "Tertiary"
+   ],
+   "setting": [
+    "Community",
+    "Custody",
+    "School and college"
+   ],
+   "sectors": [
+    "Youth Sector"
+   ],
+   "modified": "2026-02-13",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2021/12/Malhotra-et-al-2022-A-mixed-methods-systematic-review-of-sports-on-behaviour-and-offending.-1.pdf",
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2021/12/Sports-Programme-Implementation-Resource.pdf",
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2021/12/Sports-Programmes-Technical-Report.pdf"
+   ]
+  },
+  {
+   "title": "Stop and search",
+   "url": "https://youthendowmentfund.org.uk/toolkit/stop-and-search/",
+   "slug": "stop-and-search",
+   "summary": "On average, based on international research, stop and search is likely to have a moderate impact on violent crime. Research undertaken in the UK suggests that stop and search is likely to have a low impact on violent crime.",
+   "impact": "MODERATE",
+   "impact_note": "The approach is likely to result in moderate reduction in violent crime. It is in the middle third of approaches according to impact.",
+   "evidence": "3 out of 5",
+   "evidence_note": "We have moderate confidence in this impact estimate",
+   "cost": "£0-500 per participant",
+   "prevention_type": [
+    "Tertiary"
+   ],
+   "setting": [
+    "Community"
+   ],
+   "sectors": [
+    "Policing"
+   ],
+   "modified": "2026-11-10",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2024/08/The-Police-Foundation-How-Stop-and-Search-is-used.-August-2024.pdf",
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2024/08/YEF-Stop-and-Search-Technical-Report_August-24.pdf"
+   ]
+  },
+  {
+   "title": "Street lighting",
+   "url": "https://youthendowmentfund.org.uk/toolkit/street-lighting/",
+   "slug": "street-lighting",
+   "summary": "This page summarises the research on improving lighting on the street, in alleyways or in other public places.",
+   "impact": "NO EFFECT",
+   "impact_note": "The approach is unlikely to have an effect on violent crime.",
+   "evidence": "2 out of 5",
+   "evidence_note": "We have low confidence in this impact estimate",
+   "cost": "£0-500 per participant",
+   "prevention_type": [
+    "Primary"
+   ],
+   "setting": [
+    "Community"
+   ],
+   "sectors": [
+    "Neighbourhoods"
+   ],
+   "modified": "2024-07-08",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2023/06/Street-Lighting-Technical-Report_June.pdf"
+   ]
+  },
+  {
+   "title": "Summer employment programmes",
+   "url": "https://youthendowmentfund.org.uk/toolkit/summeremploymentprogrammes/",
+   "slug": "summeremploymentprogrammes",
+   "summary": "Do summer employment programmes work in reducing children's involvement in violence? Learn about it's effectiveness and impact rating in YEF's Toolkit",
+   "impact": "HIGH",
+   "impact_note": "The approach is likely to result in large reductions in violent crime. It is in the top third of approaches according to impact.",
+   "evidence": "1 out of 5",
+   "evidence_note": "We have very low confidence in this impact estimate",
+   "cost": "£1,500+ per participant",
+   "prevention_type": [
+    "Primary",
+    "Secondary"
+   ],
+   "setting": [
+    "Community"
+   ],
+   "sectors": [
+    "Education",
+    "Youth Sector"
+   ],
+   "modified": "2026-03-25",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2025/02/YEF-Summer-Employment-Programmes-Technical-Report.pdf"
+   ]
+  },
+  {
+   "title": "Summer Schools",
+   "url": "https://youthendowmentfund.org.uk/toolkit/summer-schools/",
+   "slug": "summer-schools",
+   "summary": "Summer schools is an approach There is insufficient evidence to calculate an impact rating for summer schools on reducing violence.  ",
+   "impact": "Insufficient evidence of impact",
+   "impact_note": "There is not enough evidence to provide an impact estimate",
+   "evidence": "not enough research",
+   "evidence_note": "There is not enough research to create an impact estimate.",
+   "cost": "£500-1,500 per participant",
+   "prevention_type": [
+    "Primary",
+    "Secondary"
+   ],
+   "setting": [
+    "School and college"
+   ],
+   "sectors": [
+    "Education"
+   ],
+   "modified": "2025-09-25",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2024/05/YEF-Summer-Schools-Technical-Report_May-2024.pdf"
+   ]
+  },
+  {
+   "title": "Tech-facilitated gender-based violence education programmes",
+   "url": "https://youthendowmentfund.org.uk/toolkit/technology-facilitated-gender-based-violence-tf-gbv-education-programmes/",
+   "slug": "technology-facilitated-gender-based-violence-tf-gbv-education-programmes",
+   "summary": "Technology-facilitated gender-based violence (TF-GBV) education programmes aim to prevent gender-based abuse involving digital technologies.",
+   "impact": "MODERATE",
+   "impact_note": "The approach is likely to result in moderate reduction in Violence Against Women and Girls. It is in the middle third of approaches according to impact.",
+   "evidence": "1 out of 5",
+   "evidence_note": "We have very low confidence in this impact estimate",
+   "cost": "£0-500 per participant",
+   "prevention_type": [
+    "Primary"
+   ],
+   "setting": [
+    "Community",
+    "Primary school",
+    "School and college"
+   ],
+   "sectors": [
+    "Education",
+    "Youth Sector"
+   ],
+   "modified": "2026-12-08",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2026/11/TF-GBV-and-Cyberbullying-interventions-Rapid-Scoping-Note.pdf",
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2026/11/TF-GBV-education-programmes-YEF-Technical-Report-1.pdf"
+   ]
+  },
+  {
+   "title": "Trauma-Informed training and service redesign",
+   "url": "https://youthendowmentfund.org.uk/toolkit/trauma-informed-training-and-service-redesign/",
+   "slug": "trauma-informed-training-and-service-redesign",
+   "summary": "The evidence suggests trauma informed training and service redesign may reduce violence by 6%.",
+   "impact": "LOW",
+   "impact_note": "The approach is likely to result in small reductions in violent crime. It is in the bottom third of approaches according to impact.",
+   "evidence": "3 out of 5",
+   "evidence_note": "We have moderate confidence in this impact estimate",
+   "cost": "£0-500 per participant",
+   "prevention_type": [
+    "Primary",
+    "Secondary",
+    "Tertiary"
+   ],
+   "setting": [
+    "Community",
+    "Custody",
+    "School and college"
+   ],
+   "sectors": [
+    "Education",
+    "Policing",
+    "Youth Sector",
+    "Children's Services",
+    "Youth Justice"
+   ],
+   "modified": "2026-09-28",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2026/09/Trauma-Informed-Training-and-Service-Redesign-Technical-Report.pdf"
+   ]
+  },
+  {
+   "title": "Trauma-specific therapies",
+   "url": "https://youthendowmentfund.org.uk/toolkit/trauma-specific-therapies/",
+   "slug": "trauma-specific-therapies",
+   "summary": "Trauma-specific therapies, also known as trauma-focused interventions, aim to support children to recover from trauma.",
+   "impact": "HIGH",
+   "impact_note": "The approach is likely to result in large reductions in violent crime. It is in the top third of approaches according to impact.",
+   "evidence": "1 out of 5",
+   "evidence_note": "We have very low confidence in this impact estimate",
+   "cost": "£500-1,500 per participant",
+   "prevention_type": [
+    "Secondary",
+    "Tertiary"
+   ],
+   "setting": [
+    "Community",
+    "Custody"
+   ],
+   "sectors": [
+    "Health"
+   ],
+   "modified": "2026-12-03",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2022/07/Trauma-Specific-Therapies_Technical-Report_Final_July-2022.pdf"
+   ]
+  },
+  {
+   "title": "Youth Clubs",
+   "url": "https://youthendowmentfund.org.uk/toolkit/youth-clubs/",
+   "slug": "youth-clubs",
+   "summary": "",
+   "impact": "MODERATE",
+   "impact_note": "The approach is likely to result in moderate reduction in violent crime. It is in the middle third of approaches according to impact.",
+   "evidence": "1 out of 5",
+   "evidence_note": "We have very low confidence in this impact estimate",
+   "cost": "£0-500 per participant",
+   "prevention_type": [
+    "Primary"
+   ],
+   "setting": [
+    "Community"
+   ],
+   "sectors": [
+    "Youth Sector"
+   ],
+   "modified": "2026-04-21",
+   "downloads": [
+    "https://youthendowmentfund.org.uk/wp-content/uploads/2026/01/Youth-Clubs-Toolkit-Technical-Report.pdf"
+   ]
+  }
+ ]
+}

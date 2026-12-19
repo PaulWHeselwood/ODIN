@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ODIN Knowledge Base</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=7">
 <style>
   .kb-filters { display: flex; flex-wrap: wrap; gap: .8rem; align-items: end; }
   .kb-filters label { display: flex; flex-direction: column; font-size: .9rem; font-weight: 600; gap: .2rem; }
@@ -35,25 +35,18 @@
     <ul class="kb-list" id="list"></ul>
   </section>
 </main>
-<script src="js/data.js"></script>
+<script src="js/data.js?v=7"></script>
 <script>
 (async function () {
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const cat = await ODIN.load("kb/catalogue.json");
   const items = Object.values(cat.docs).map(d => ({ ...d, type: "doc" }));
-  const files = await Promise.all(ODIN.CRIMES.map(c => ODIN.load(`kb/${c[0]}.json`)));
-  const nij = new Map();
-  files.forEach((f, i) => f.nij.forEach(n => {
-    const k = n.url + n.title;
-    if (!nij.has(k)) nij.set(k, { folder: "NIJ CrimeSolutions", title: n.title, reference: `NIJ CrimeSolutions ${n.type} profile. Rated: ${n.rating}.`, link: n.url, summary: n.summary, crime_types: [] });
-    nij.get(k).crime_types.push(ODIN.CRIMES[i][0]);
-  }));
-  const cp = new Map();
-  files.forEach((f, i) => f.cpted.forEach(r => {
-    if (!cp.has(r.id)) cp.set(r.id, { folder: "CPTED", title: r.reference, reference: r.reference, link: r.link, summary: r.abstract, year: r.year, crime_types: [] });
-    cp.get(r.id).crime_types.push(ODIN.CRIMES[i][0]);
-  }));
-  const all = items.concat([...nij.values()], [...cp.values()]);
+  // every NIJ profile, YEF strand and CPTED publication, not only those linked to a crime type
+  const [nijAll, yefAll, cpAll] = await Promise.all([ODIN.load("kb/nij-all.json"), ODIN.load("kb/yef-all.json"), ODIN.load("kb/cpted-all.json")]);
+  const nij = nijAll.items.map(n => ({ folder: "NIJ CrimeSolutions", title: n.title, reference: `NIJ CrimeSolutions ${n.type} profile. Rated: ${n.rating || "see outcomes"}.`, link: n.url, summary: n.summary, crime_types: n.crime_types }));
+  const yef = yefAll.items.map(y => ({ folder: "YEF Toolkit", title: y.title, reference: `Youth Endowment Fund Toolkit. Impact: ${y.impact}; evidence quality: ${y.evidence}; cost: ${y.cost}.`, link: y.url, summary: y.summary, crime_types: y.crime_types }));
+  const cp = cpAll.records.map(r => ({ folder: "CPTED", title: r.t, reference: r.ref, link: r.l, summary: r.ab, year: r.y, crime_types: r.c }));
+  const all = items.concat(nij, yef, cp);
   const folders = [...new Set(all.map(x => x.folder))].sort();
   document.getElementById("folder").innerHTML += folders.map(f => `<option>${esc(f)}</option>`).join("");
   document.getElementById("crime").innerHTML += ODIN.CRIMES.map(c => `<option value="${c[0]}">${esc(c[1])}</option>`).join("");

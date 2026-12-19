@@ -403,10 +403,96 @@ def act_sections(text):
 
 
 # ---------------------------------------------------------------- main
+# ---------------------------------------------------------------- external folders (no PDFs needed)
+# YEF strands about places and youth diversion also apply to anti-social behaviour and neighbourhood crime
+YEF_PLACE = {"hot-spots-policing", "problem-oriented-policing", "cctv", "street-lighting", "focused-deterrence"}
+YEF_YOUTH = {"youth-clubs", "detached-youth-work", "sports-programmes", "after-school-programmes", "summer-schools",
+             "mentoring-2", "restorative-justice-2", "formal-pre-court-diversion", "informal-pre-court-diversion",
+             "arts-programmes", "interventions-to-prevent-school-exclusion"}
+YEF_IMPACT = ["HIGH", "MODERATE", "LOW", "NO EFFECT", "Insufficient", "HARMFUL"]
+
+
+def load_external():
+    nij = load_json(os.path.join(REPO_KB, "NIJ CrimeSolutions", "index.json"))["items"]
+    for it in nij:
+        text = " ".join([it["title"], " ".join(it["topics"]), it["summary"]])
+        it["crime_types"] = [c for c, rx in CRIME_RX.items() if rx.search(text)]
+    path = os.path.join(REPO_KB, "YEF Toolkit", "index.json")
+    yef = load_json(path)["items"] if os.path.exists(path) else []
+    for it in yef:
+        text = " ".join([it["title"], it["summary"], " ".join(it.get("sectors") or [])])
+        ct = {"violent-crime", "possession-of-weapons", "robbery"} | {c for c, rx in CRIME_RX.items() if rx.search(text)}
+        if it["slug"] in YEF_PLACE:
+            ct |= {"anti-social-behaviour", "criminal-damage-arson", "drugs", "burglary", "public-order"}
+        if it["slug"] in YEF_YOUTH:
+            ct |= {"anti-social-behaviour", "criminal-damage-arson"}
+        it["crime_types"] = sorted(ct)
+    cpted = load_json(os.path.join(REPO_KB, "CPTED", "catalogue.json"))["records"]
+    return nij, yef, cpted
+
+
+def external_lists(crime, nij, yef, cpted):
+    n_items = sorted((it for it in nij if crime in it["crime_types"]),
+                     key=lambda it: next((i for i, r in enumerate(RATING_ORDER) if r.lower() in (it["rating"] or "").lower()), 9))
+    nij_out = [{k: it.get(k) for k in ("type", "title", "url", "rating", "summary", "topics", "ratings")}
+               for it in n_items[:60]]
+    rank = lambda it: (next((i for i, r in enumerate(YEF_IMPACT) if r.lower() in (it.get("impact") or "").lower()), 9),
+                       -int((re.match(r"\d", it.get("evidence") or "0") or ["0"])[0]))
+    yef_out = [{k: it.get(k) for k in ("title", "url", "summary", "impact", "impact_note", "evidence", "evidence_note",
+                                       "cost", "sectors")} for it in sorted((it for it in yef if crime in it["crime_types"]), key=rank)]
+    cp = sorted((r for r in cpted if crime in r.get("crime_types", [])),
+                key=lambda r: (not r.get("abstract"), -(r.get("cited_by") or 0)))
+    cp_out = [{"id": r["id"], "reference": r.get("citation") or r["title"], "link": r.get("link"), "year": r.get("year"),
+               "principles": r.get("principles"), "is_oa": r.get("is_oa"), "oa_url": r.get("oa_url"),
+               "abstract": excerpt(r["abstract"], 420) if r.get("abstract") else None} for r in cp[:30]]
+    return nij_out, yef_out, cp_out
+
+
+def write_cpted_top(cpted):
+    # CPTED general (principles) for every report
+    top = sorted(cpted, key=lambda r: -(r.get("cited_by") or 0))
+    save_json({"count": len(cpted), "principles": Counter(p for r in cpted for p in r.get("principles", [])),
+               "top": [{"id": r["id"], "reference": r.get("citation") or r["title"], "link": r.get("link"),
+                        "year": r.get("year"), "principles": r.get("principles"), "is_oa": r.get("is_oa"),
+                        "oa_url": r.get("oa_url"), "abstract": excerpt(r["abstract"], 420) if r.get("abstract") else None}
+                       for r in top[:40]]}, os.path.join(OUT, "cpted.json"))
+
+
+def write_all_lists(nij, yef):
+    """Every NIJ profile and YEF strand, for the Knowledge Base browser (kb.html)."""
+    save_json({"items": [{k: it.get(k) for k in ("type", "title", "url", "rating", "summary", "crime_types")} for it in nij]},
+              os.path.join(OUT, "nij-all.json"))
+    save_json({"items": [{k: it.get(k) for k in ("title", "url", "summary", "impact", "evidence", "cost", "crime_types")}
+                         for it in yef]}, os.path.join(OUT, "yef-all.json"))
+
+
+def refresh_external():
+    """Update the NIJ, YEF and CPTED parts of docs/kb without the PDFs (used by the monthly update)."""
+    nij, yef, cpted = load_external()
+    for crime in CRIME_TYPES:
+        path = os.path.join(OUT, f"{crime}.json")
+        d = load_json(path)
+        d["nij"], d["yef"], d["cpted"] = external_lists(crime, nij, yef, cpted)
+        save_json(d, path)
+    cat_path = os.path.join(OUT, "catalogue.json")
+    cat = load_json(cat_path)
+    cat["counts"].update({"nij": len(nij), "yef": len(yef), "cpted": len(cpted)})
+    cat["external_updated"] = time.strftime("%Y-%m-%d")
+    save_json(cat, cat_path)
+    write_cpted_top(cpted)
+    write_all_lists(nij, yef)
+    print(f"external folders refreshed: {len(nij)} NIJ, {len(yef)} YEF, {len(cpted)} CPTED")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--no-openalex", action="store_true")
+    p.add_argument("--external-only", action="store_true",
+                   help="only refresh the NIJ, YEF and CPTED lists in docs/kb (no PDFs needed)")
     a = p.parse_args()
+    if a.external_only:
+        refresh_external()
+        return
 
     docs, paras, seen = {}, {}, set()
     for folder, (kind, label) in FOLDERS.items():
@@ -523,20 +609,14 @@ def main():
         d["crime_types"] = [c for c, s in sorted(scores.items(), key=lambda kv: -kv[1]) if s >= 6][:4]
         d["general"] = bool(GENERAL_RX.search(title)) or len(GENERAL_RX.findall(body)) / n > 4
 
-    # NIJ CrimeSolutions
-    nij = load_json(os.path.join(REPO_KB, "NIJ CrimeSolutions", "index.json"))["items"]
-    for it in nij:
-        text = " ".join([it["title"], " ".join(it["topics"]), it["summary"]])
-        it["crime_types"] = [c for c, rx in CRIME_RX.items() if rx.search(text)]
-    # CPTED
-    cpted = load_json(os.path.join(REPO_KB, "CPTED", "catalogue.json"))["records"]
+    nij, yef, cpted = load_external()
     correlates = load_json(os.path.join(REPO_KB, "Concepts and Models", "crime_correlates.json"))
 
     os.makedirs(OUT, exist_ok=True)
     catalogue = {d["id"]: {k: d.get(k) for k in ("folder", "kind", "title", "reference", "link", "year", "pages",
                                                  "crime_types", "summary", "general")} for d in docs.values()}
     save_json({"built": time.strftime("%Y-%m-%d"), "folders": {f: v[1] for f, v in FOLDERS.items()},
-               "counts": {"documents": len(docs), "nij": len(nij), "cpted": len(cpted)},
+               "counts": {"documents": len(docs), "nij": len(nij), "yef": len(yef), "cpted": len(cpted)},
                "docs": catalogue}, os.path.join(OUT, "catalogue.json"))
     save_json(correlates, os.path.join(OUT, "correlates.json"))
 
@@ -587,27 +667,14 @@ def main():
             else:
                 print(f"  section not found: {act} s.{sec} {head}")
 
-        n_items = sorted((it for it in nij if crime in it["crime_types"]),
-                         key=lambda it: next((i for i, r in enumerate(RATING_ORDER) if r.lower() in (it["rating"] or "").lower()), 9))
-        nij_out = [{k: it.get(k) for k in ("type", "title", "url", "rating", "summary", "topics", "ratings")}
-                   for it in n_items[:60]]
-        cp = sorted((r for r in cpted if crime in r.get("crime_types", [])),
-                    key=lambda r: (not r.get("abstract"), -(r.get("cited_by") or 0)))
-        cp_out = [{"id": r["id"], "reference": r.get("citation") or r["title"], "link": r.get("link"), "year": r.get("year"),
-                   "principles": r.get("principles"), "is_oa": r.get("is_oa"), "oa_url": r.get("oa_url"),
-                   "abstract": excerpt(r["abstract"], 420) if r.get("abstract") else None} for r in cp[:30]]
+        nij_out, yef_out, cp_out = external_lists(crime, nij, yef, cpted)
         save_json({"crime": crime, "name": CRIME_TYPES[crime], "docs": [d["id"] for d in rel_docs],
                    "general_docs": [d["id"] for d in gen_docs], "passages": passages, "legislation": law,
-                   "nij": nij_out, "cpted": cp_out}, os.path.join(OUT, f"{crime}.json"))
+                   "nij": nij_out, "yef": yef_out, "cpted": cp_out}, os.path.join(OUT, f"{crime}.json"))
         print(f"{crime}: {len(rel_docs)} sources, {len(passages)} passages, {len(law)} law sections, "
-              f"{len(nij_out)} NIJ, {len(cp_out)} CPTED")
-    # CPTED general (principles) for every report
-    top = sorted(cpted, key=lambda r: -(r.get("cited_by") or 0))
-    save_json({"count": len(cpted), "principles": Counter(p for r in cpted for p in r.get("principles", [])),
-               "top": [{"id": r["id"], "reference": r.get("citation") or r["title"], "link": r.get("link"),
-                        "year": r.get("year"), "principles": r.get("principles"), "is_oa": r.get("is_oa"),
-                        "oa_url": r.get("oa_url"), "abstract": excerpt(r["abstract"], 420) if r.get("abstract") else None}
-                       for r in top[:40]]}, os.path.join(OUT, "cpted.json"))
+              f"{len(nij_out)} NIJ, {len(yef_out)} YEF, {len(cp_out)} CPTED")
+    write_cpted_top(cpted)
+    write_all_lists(nij, yef)
 
 
 if __name__ == "__main__":

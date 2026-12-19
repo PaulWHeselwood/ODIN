@@ -215,10 +215,11 @@
       const byFolder = {};
       Object.values(cat.docs).forEach(d => { byFolder[d.folder] = (byFolder[d.folder] || 0) + 1; });
       $("#kb-counts").textContent = `${cat.counts.documents} documents in 6 folders, ${cat.counts.nij} NIJ-rated programmes and ` +
-        `practices, and ${cat.counts.cpted.toLocaleString("en-GB")} CPTED publications. Every item is referenced.`;
+        `practices, ${cat.counts.yef || 0} YEF Toolkit strands, and ${cat.counts.cpted.toLocaleString("en-GB")} CPTED publications. Every item is referenced.`;
       $("#kb-folder-list").innerHTML = Object.entries(cat.folders).map(([f, label]) =>
         `<li><strong>${f}</strong>: ${label} (${byFolder[f] || 0})</li>`).join("") +
         `<li><strong>NIJ CrimeSolutions</strong>: programmes and practices rated by the US National Institute of Justice (${cat.counts.nij})</li>` +
+        `<li><strong>YEF Toolkit</strong>: Youth Endowment Fund ratings of approaches to preventing children's involvement in violence (${cat.counts.yef || 0})</li>` +
         `<li><strong>CPTED</strong>: Crime Prevention Through Environmental Design research, 1975 to 2026 (${cat.counts.cpted})</li>`;
     } catch (e) { /* the page still works without the counts */ }
   }

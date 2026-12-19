@@ -61,7 +61,25 @@ CORE = re.compile(r"Residential Guide|Approved Document Q|Self Build|Safer Place
 GUIDANCE = re.compile(r"\b(should|must|recommend|ensure|avoid|consider|design|provide)\b", re.I)
 
 
+def write_cpted_all():
+    cpted = load_json(os.path.join(ROOT, "knowledge-base", "CPTED", "catalogue.json"))["records"]
+    names = list(PRINCIPLES)
+    compact = []
+    for r in cpted:
+        ab = r.get("abstract") or ""
+        compact.append({"id": r["id"], "t": r.get("title"), "y": r.get("year"), "j": r.get("journal"),
+                        "ref": r.get("citation"), "l": r.get("link"), "oa": r.get("oa_url") if r.get("is_oa") else None,
+                        "ab": excerpt(ab, 420) if ab else None, "kw": "; ".join((r.get("keywords") or [])[:8]),
+                        "p": [names.index(p) for p in r.get("principles", [])], "c": r.get("crime_types", []),
+                        "n": r.get("cited_by") or 0})
+    save_json({"principles": names, "records": compact}, os.path.join(OUT, "cpted-all.json"))
+    print(f"cpted-all.json: {len(compact)} publications")
+
+
 def main():
+    if "--cpted-only" in sys.argv:   # monthly update: no PDFs needed
+        write_cpted_all()
+        return
     cat = load_json(os.path.join(OUT, "catalogue.json"))["docs"]
     guides = {i: d for i, d in cat.items() if GUIDES.search(d["title"])}
     print(f"{len(guides)} design guides:", "; ".join(sorted(d["title"] for d in guides.values())))
@@ -118,16 +136,7 @@ def main():
     save_json({"guides": sorted(guides, key=lambda i: guides[i]["title"]), "principles": principles, "topics": topics},
               os.path.join(OUT, "new-build.json"))
 
-    names = list(PRINCIPLES)
-    compact = []
-    for r in cpted:
-        ab = r.get("abstract") or ""
-        compact.append({"id": r["id"], "t": r.get("title"), "y": r.get("year"), "j": r.get("journal"),
-                        "ref": r.get("citation"), "l": r.get("link"), "oa": r.get("oa_url") if r.get("is_oa") else None,
-                        "ab": excerpt(ab, 420) if ab else None, "kw": "; ".join((r.get("keywords") or [])[:8]),
-                        "p": [names.index(p) for p in r.get("principles", [])], "c": r.get("crime_types", []),
-                        "n": r.get("cited_by") or 0})
-    save_json({"principles": names, "records": compact}, os.path.join(OUT, "cpted-all.json"))
+    write_cpted_all()
     for k, v in principles.items():
         print(f"{k}: {len(v['passages'])} guide passages, {v['count']} publications")
     for k, v in topics.items():

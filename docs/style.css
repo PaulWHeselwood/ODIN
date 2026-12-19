@@ -161,3 +161,11 @@ sup.ref a { text-decoration: none; font-size: .75rem; }
 a.linkish { text-decoration: none; display: inline-block; }
 @media (max-width: 760px) { .scholar-row { grid-template-columns: 1fr; } }
 @media print { .scholar-actions { display: none; } }
+
+/* Knowledge Base button */
+.kb-button { display: inline-flex; flex-direction: column; margin-top: 1.2rem; padding: .75rem 1.3rem; background: var(--sea); color: #fff;
+  border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 1.08rem; box-shadow: 0 4px 14px rgba(47, 93, 115, .3); }
+.kb-button small { font-weight: 400; font-size: .85rem; color: #dbe7ec; }
+.kb-button:hover { background: #264d60; }
+.kb-button.small { flex-direction: row; margin-top: .4rem; padding: .5rem 1rem; font-size: .98rem; box-shadow: none; }
+footer .kb-button.small { color: #fff; }

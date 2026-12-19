@@ -296,6 +296,11 @@
       .map(n => ({ ...n, ref: cite("nij:" + n.url + n.title, { text: `National Institute of Justice. CrimeSolutions ${n.type} profile: ${n.title}. Rated: ${n.rating}.`, link: n.url }) }));
     const avoid = nij.filter(n => /ineffective|negative/i.test(n.rating || "")).slice(0, 4)
       .map(n => ({ ...n, ref: cite("nij:" + n.url + n.title, { text: `National Institute of Justice. CrimeSolutions ${n.type} profile: ${n.title}. Rated: ${n.rating}.`, link: n.url }) }));
+    // YEF Toolkit (UK): strands with an impact rating first, harmful ones listed separately
+    const yefRef = y => cite("yef:" + y.url, { text: `Youth Endowment Fund (${new Date().getFullYear()}). YEF Toolkit: ${y.title}. Impact: ${y.impact}; evidence quality: ${y.evidence}; cost: ${y.cost}.`, link: y.url });
+    const yefAll = kb.file.yef || [];
+    const yef = yefAll.filter(y => /HIGH|MODERATE/.test(y.impact || "")).slice(0, 6).map(y => ({ ...y, ref: yefRef(y) }));
+    const yefAvoid = yefAll.filter(y => /HARMFUL/.test(y.impact || "")).map(y => ({ ...y, ref: yefRef(y) }));
     const cpted = (kb.file.cpted.length ? kb.file.cpted : kb.cpted.top).slice(0, 5)
       .map(r => ({ ...r, ref: cite("cpted:" + r.id, { text: r.reference, link: r.link }) }));
 
@@ -310,7 +315,7 @@
 
     plan.scholar = ODIN.scholar(crime, d);
     Object.assign(plan, { refs, scanning: { intro: s, police, partner, community, tried }, profileTable, iodTable, iodText,
-      corr, tri, hyp, partners: (PARTNERS[crime] || []).concat(PARTNERS_BASE), smart, resp, law, good, avoid, cpted,
+      corr, tri, hyp, partners: (PARTNERS[crime] || []).concat(PARTNERS_BASE), smart, resp, law, good, avoid, yef, yefAvoid, cpted,
       assess, roles: TRIANGLE_ROLES, refsUsed: { policeRef, censusRef, popRef, iodRef, geoRef } });
     return plan;
   };
@@ -454,6 +459,10 @@
       <h4>Rated programmes and practices (NIJ CrimeSolutions)</h4>
       ${plan.good.length ? `<ul class="evidence">${plan.good.map(n => `<li class="nij"><div class="q"><span class="rating ${esc((n.rating || "").split(/[ |]/)[0])}">${esc(n.rating)}</span> <strong>${esc(n.title)}</strong> (${esc(n.type)}). ${esc(n.summary)}</div><div class="src">${sup(n.ref)}</div></li>`).join("")}</ul>` : "<p class='hint'>No rated programmes linked to this crime type.</p>"}
       ${plan.avoid.length ? `<p><strong>Rated as not working, or harmful</strong></p><ul class="evidence">${plan.avoid.map(n => `<li><div class="q"><span class="rating ${esc((n.rating || "").replace(/ \|.*/, "").replace(/ /g, "-"))}">${esc(n.rating)}</span> <strong>${esc(n.title)}</strong>. ${esc(n.summary)}</div><div class="src">${sup(n.ref)}</div></li>`).join("")}</ul>` : ""}
+
+      <h4>What works for children and young people (YEF Toolkit, UK)</h4>
+      ${plan.yef.length ? `<ul class="evidence">${plan.yef.map(y => `<li class="nij"><div class="q"><span class="rating Effective">Impact: ${esc(y.impact)}</span> <strong>${esc(y.title)}</strong>. ${esc(y.summary)} <small>Evidence quality ${esc(y.evidence)}; cost ${esc(y.cost)}.</small></div><div class="src">${sup(y.ref)}</div></li>`).join("")}</ul>` : "<p class='hint'>No YEF Toolkit strands linked to this crime type.</p>"}
+      ${plan.yefAvoid.length ? `<p><strong>Rated as harmful by YEF</strong></p><ul class="evidence">${plan.yefAvoid.map(y => `<li><div class="q"><span class="rating Negative">Impact: ${esc(y.impact)}</span> <strong>${esc(y.title)}</strong>. ${esc(y.summary)}</div><div class="src">${sup(y.ref)}</div></li>`).join("")}</ul>` : ""}
 
       <h3>Assessment</h3>
       <ul>${plan.assess.map(x => `<li>${esc(x)}</li>`).join("")}</ul>

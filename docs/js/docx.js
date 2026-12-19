@@ -167,7 +167,11 @@
     put("What else can you do", [para("Programmes and practices rated by NIJ CrimeSolutions", { ...blue, b: true }),
       ...plan.good.map(n => para(`**${n.title}** (${n.rating}). ${n.summary} [${n.ref}]`, { ...blue, bullet: true })),
       ...(plan.avoid.length ? [para("Rated as not working, or harmful", { ...blue, b: true }),
-        ...plan.avoid.map(n => para(`**${n.title}** (${n.rating}). [${n.ref}]`, { ...blue, bullet: true }))] : [])]);
+        ...plan.avoid.map(n => para(`**${n.title}** (${n.rating}). [${n.ref}]`, { ...blue, bullet: true }))] : []),
+      ...(plan.yef.length ? [para("What works for children and young people: YEF Toolkit (UK)", { ...blue, b: true }),
+        ...plan.yef.map(y => para(`**${y.title}** (impact ${y.impact}; evidence ${y.evidence}; cost ${y.cost}). ${y.summary} [${y.ref}]`, { ...blue, bullet: true }))] : []),
+      ...(plan.yefAvoid.length ? [para("Rated as harmful by YEF", { ...blue, b: true }),
+        ...plan.yefAvoid.map(y => para(`**${y.title}**. ${y.summary} [${y.ref}]`, { ...blue, bullet: true }))] : [])]);
     put("Assessment: Are you meeting your objective", [para("ODIN suggested measures", { ...blue, b: true }), ...lines(plan.assess, { bullet: true })]);
 
     // references at the end of the document (before the final section properties)

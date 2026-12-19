@@ -6,7 +6,7 @@
 <title>ODIN · Open Data Intelligent Network</title>
 <meta name="description" content="ODIN builds evidence-based OSARA problem-solving plans from police.uk crime data, ONS Census and deprivation data, and a referenced Knowledge Base.">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header class="hero">
@@ -23,6 +23,7 @@
       <li data-step="4"><span>Knowledge</span></li>
       <li data-step="5"><span>OSARA plan</span></li>
     </ol>
+    <a class="kb-button" href="kb.html">📚 Browse the Knowledge Base <small>search every guide, Act, study and rated programme</small></a>
   </div>
   <figure class="hero-img">
     <img src="assets/odin-map.jpg" alt="Odin, with his raven, reads a map that charts a route from EBP to OSARA. The raven asks: What works?!" width="1536" height="1024">
@@ -72,6 +73,7 @@
     <label class="choice"><input type="radio" name="kb" value="kb" checked> <span><strong>ODIN's Knowledge Base</strong>
       <small id="kb-counts">Guides, legislation and research held in ODIN, every item referenced.</small></span></label>
     <details class="kb-folders"><summary>What's in the Knowledge Base</summary><ul id="kb-folder-list"></ul></details>
+    <p><a class="kb-button small" href="kb.html">📚 Browse and search the Knowledge Base</a></p>
   </section>
 
   <section class="step run" aria-label="Run the report">
@@ -87,16 +89,17 @@
     (<a href="https://geoportal.statistics.gov.uk/">Open Geography Portal</a>, <a href="https://www.nomisweb.co.uk/">Nomis</a>).
     Deprivation: <a href="https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025">English Indices of Deprivation 2025</a>.
     All contain public sector information licensed under the Open Government Licence v3.0. Map tiles © OpenStreetMap contributors.
-    Programmes and practices: <a href="https://crimesolutions.ojp.gov/">NIJ CrimeSolutions</a>.</p>
-  <p><a href="https://github.com/PaulWHeselwood/ODIN">ODIN on GitHub</a> · <a href="kb.html">Browse the Knowledge Base</a></p>
+    Programmes and practices: <a href="https://crimesolutions.ojp.gov/">NIJ CrimeSolutions</a> and the
+    <a href="https://youthendowmentfund.org.uk/toolkit/">Youth Endowment Fund Toolkit</a>.</p>
+  <p><a class="kb-button small" href="kb.html">📚 Browse the Knowledge Base</a> · <a href="https://github.com/PaulWHeselwood/ODIN">ODIN on GitHub</a></p>
 </footer>
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/jszip.min.js"></script>
-<script src="js/data.js?v=5"></script>
-<script src="js/report.js?v=5"></script>
-<script src="js/docx.js?v=5"></script>
-<script src="js/newbuild.js?v=5"></script>
-<script src="js/app.js?v=5"></script>
+<script src="js/data.js?v=7"></script>
+<script src="js/report.js?v=7"></script>
+<script src="js/docx.js?v=7"></script>
+<script src="js/newbuild.js?v=7"></script>
+<script src="js/app.js?v=7"></script>
 </body>
 </html>
