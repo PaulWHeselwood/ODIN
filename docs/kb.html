@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ODIN Knowledge Base</title>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <style>
   .kb-filters { display: flex; flex-wrap: wrap; gap: .8rem; align-items: end; }
   .kb-filters label { display: flex; flex-direction: column; font-size: .9rem; font-weight: 600; gap: .2rem; }
   .kb-filters input, .kb-filters select { padding: .45rem .6rem; border: 1px solid var(--line); border-radius: 6px; min-width: 14rem; font-weight: 400; }
+  .kb-filters .kw { flex: 1 1 22rem; }
+  .kb-filters .kw input { width: 100%; }
+  .kb-list mark { background: #f6dfa4; padding: 0 .1em; }
   .kb-list { list-style: none; padding: 0; }
   .kb-list li { border-bottom: 1px solid var(--line); padding: .7rem 0; }
   .kb-list .meta { font-size: .82rem; color: var(--ink-2); }
@@ -27,15 +30,18 @@
 <main>
   <section class="step">
     <div class="kb-filters">
-      <label>Search <input id="q" type="search" placeholder="e.g. alley gating, repeat victimisation"></label>
       <label>Folder <select id="folder"><option value="">All folders</option></select></label>
       <label>Crime type <select id="crime"><option value="">All crime types</option></select></label>
+      <label class="kw">Keyword search <input id="q" type="search" placeholder='e.g. alley gating, "repeat victimisation", lighting OR CCTV'></label>
+      <button class="secondary" id="go" type="button">Search</button>
+      <button class="linkish" id="clear" type="button">Clear</button>
     </div>
+    <p class="hint">Keyword tips: every word must match; put "quotes" round a phrase, use OR for alternatives (lighting OR CCTV) and -word to leave a word out.</p>
     <p class="hint" id="count"></p>
     <ul class="kb-list" id="list"></ul>
   </section>
 </main>
-<script src="js/data.js?v=7"></script>
+<script src="js/data.js?v=8"></script>
 <script>
 (async function () {
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -50,18 +56,38 @@
   const folders = [...new Set(all.map(x => x.folder))].sort();
   document.getElementById("folder").innerHTML += folders.map(f => `<option>${esc(f)}</option>`).join("");
   document.getElementById("crime").innerHTML += ODIN.CRIMES.map(c => `<option value="${c[0]}">${esc(c[1])}</option>`).join("");
+  let terms = [];
+  const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const hl = s => { let h = esc(s); for (const w of terms) if (w.length > 1) h = h.replace(new RegExp(`(${reEsc(esc(w))})`, "gi"), "<mark>$1</mark>"); return h; };
   function show() {
-    const q = document.getElementById("q").value.toLowerCase().split(/\s+/).filter(Boolean);
+    // keywords: every term must match; "quoted phrases", a OR b, and -word to exclude
+    const raw = document.getElementById("q").value.toLowerCase();
+    const toks = raw.match(/-?"[^"]+"|\S+/g) || [];
+    const groups = [], not = [];
+    for (let i = 0; i < toks.length; i++) {
+      let t = toks[i];
+      if (t === "or") continue;
+      const neg = t.startsWith("-"); t = t.replace(/^-/, "").replace(/"/g, "");
+      if (!t) continue;
+      if (neg) { not.push(t); continue; }
+      if (toks[i - 1] === "or" && groups.length) groups[groups.length - 1].push(t); else groups.push([t]);
+    }
+    terms = groups.flat();
     const f = document.getElementById("folder").value, c = document.getElementById("crime").value;
-    const hits = all.filter(x => (!f || x.folder === f) && (!c || (x.crime_types || []).includes(c)) &&
-      q.every(w => `${x.title} ${x.reference} ${x.summary || ""}`.toLowerCase().includes(w)));
+    const hits = all.filter(x => {
+      if ((f && x.folder !== f) || (c && !(x.crime_types || []).includes(c))) return false;
+      const t = `${x.title} ${x.reference} ${x.summary || ""}`.toLowerCase();
+      return groups.every(g => g.some(w => t.includes(w))) && !not.some(w => t.includes(w));
+    });
     document.getElementById("count").textContent = `${hits.length} of ${all.length} items`;
-    document.getElementById("list").innerHTML = hits.slice(0, 300).map(x => `<li><strong>${esc(x.title)}</strong>
+    document.getElementById("list").innerHTML = hits.slice(0, 300).map(x => `<li><strong>${hl(x.title)}</strong>
       <div class="meta">${esc(x.folder)}${x.crime_types && x.crime_types.length ? " · " + x.crime_types.map(ODIN.crimeName).join(", ") : ""}</div>
-      <div class="sum">${esc((x.summary || "").slice(0, 320))}</div>
+      <div class="sum">${hl((x.summary || "").slice(0, 320))}</div>
       <div class="meta">${esc(x.reference)} ${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">link</a>` : ""}</div></li>`).join("");
   }
   ["q", "folder", "crime"].forEach(id => document.getElementById(id).addEventListener("input", show));
+  document.getElementById("go").addEventListener("click", show);
+  document.getElementById("clear").addEventListener("click", () => { ["q", "folder", "crime"].forEach(id => { document.getElementById(id).value = ""; }); show(); });
   show();
 })();
 </script>
