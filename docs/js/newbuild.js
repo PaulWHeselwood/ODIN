@@ -158,6 +158,7 @@
       guides: v.passages.filter(p => !usedP.has(p.doc + ":" + p.page)).sort((a, b) => b.core - a.core).slice(0, 2).map(p => ({ ...p, ref: citeDoc(p.doc) })),
       research: v.cpted.map(id => kb.cpById[id]).filter(Boolean).slice(0, 3).map(r => ({ ...r, ref: citeCp(r) })),
     }));
+    rep.scholar = ODIN.scholar("new-build", d);
     rep.guides = kb.nb.guides.map(id => ({ id, title: (kb.cat.docs[id] || {}).title, ref: citeDoc(id) })).filter(g => g.title);
     return rep;
   };
@@ -265,6 +266,8 @@
       <h3>6. Research you added</h3>
       <div id="nb-picked"><p class="hint">Nothing added yet. Use the search above.</p></div>
 
+      ${ODIN.scholarHTML(rep.scholar, esc)}
+
       <h3>Design guides in the Knowledge Base</h3>
       <ul>${rep.guides.map(g => `<li>${esc(g.title)} ${sup(g.ref)}</li>`).join("")}</ul>
 
@@ -315,6 +318,7 @@
     });
     drawRefs();
     R().tooltips(out);
+    ODIN.wireCopy(out);
     out.querySelector("#export-nb").addEventListener("click", async ev => {
       const btn = ev.currentTarget;
       btn.disabled = true; btn.textContent = "Building the Word document…";
@@ -396,6 +400,10 @@
       h1("5. Further research added by the user");
       picked.forEach(x => { n++; li(`${x.label}${x.detail ? ". " + x.detail : ""} (${x.src}) [${n}]`, { sz: 18 }); });
     }
+    h1("Find more research (Google Scholar)");
+    p("Paste these Boolean searches into Google Scholar (https://scholar.google.com). Results are not checked by ODIN: read the source and judge the evidence before you use it.", { i: true, sz: 18 });
+    p(`This area: ${rep.scholar.local}`, { sz: 18 });
+    p(`Wider, UK: ${rep.scholar.wider}`, { sz: 18 });
     h1("Design guides in the Knowledge Base");
     rep.guides.forEach(g => li(`${g.title}${cite(g.ref)}`, { sz: 18 }));
     h1("References");

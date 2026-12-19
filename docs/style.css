@@ -152,3 +152,12 @@ sup.ref a { text-decoration: none; font-size: .75rem; }
 .linkish { background: none; border: 1px solid var(--sea); color: var(--sea); border-radius: 999px; padding: .1rem .7rem; font-size: .82rem; cursor: pointer; margin-left: .4rem; }
 .linkish[aria-pressed="true"] { background: var(--sea); color: #fff; }
 @media print { .nb-search, #nb-results, .linkish { display: none; } }
+
+/* Google Scholar search */
+.scholar-row { display: grid; grid-template-columns: 8rem 1fr auto; gap: .6rem; align-items: center; margin: .5rem 0; }
+.scholar-label { font-weight: 600; font-size: .92rem; }
+.scholar-row textarea { width: 100%; font-family: Consolas, "Courier New", monospace; font-size: .85rem; padding: .45rem .6rem; border: 1px solid var(--line); border-radius: 6px; background: #fff; resize: vertical; }
+.scholar-actions { display: flex; gap: .3rem; flex-wrap: wrap; }
+a.linkish { text-decoration: none; display: inline-block; }
+@media (max-width: 760px) { .scholar-row { grid-template-columns: 1fr; } }
+@media print { .scholar-actions { display: none; } }

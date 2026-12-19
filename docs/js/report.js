@@ -308,6 +308,7 @@
       "Ask residents, victims and partners whether things have improved (surveys, community meetings).",
     ];
 
+    plan.scholar = ODIN.scholar(crime, d);
     Object.assign(plan, { refs, scanning: { intro: s, police, partner, community, tried }, profileTable, iodTable, iodText,
       corr, tri, hyp, partners: (PARTNERS[crime] || []).concat(PARTNERS_BASE), smart, resp, law, good, avoid, cpted,
       assess, roles: TRIANGLE_ROLES, refsUsed: { policeRef, censusRef, popRef, iodRef, geoRef } });
@@ -457,9 +458,12 @@
       <h3>Assessment</h3>
       <ul>${plan.assess.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
 
+      ${ODIN.scholarHTML(plan.scholar, esc)}
+
       <h3 id="refs">References</h3>
       <ol class="refs">${plan.refs.map((x, i) => `<li id="ref-${i + 1}">${esc(x.text)}${x.link ? ` <a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.link.length > 70 ? x.link.slice(0, 70) + "…" : x.link)}</a>` : ""}${x.folder ? ` <em>(ODIN Knowledge Base: ${esc(x.folder)})</em>` : ""}</li>`).join("")}</ol>`;
     tooltips(out);
+    ODIN.wireCopy(out);
     out.querySelector("#export-word").addEventListener("click", async ev => {
       const btn = ev.currentTarget;
       btn.disabled = true; btn.textContent = "Building the Word document…";

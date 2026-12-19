@@ -167,3 +167,64 @@ ODIN.compute = async function (sel) {
     popYear: ctxN.pop_year,
   };
 };
+
+/* Google Scholar Boolean search for a crime type (or New Build) and a place.
+   Google Scholar accepts quoted phrases, OR and brackets, and cuts queries at 256 characters. */
+ODIN.SCHOLAR_TERMS = {
+  "anti-social-behaviour": ['"anti-social behaviour"', '"antisocial behavior"', "disorder", "nuisance"],
+  "bicycle-theft": ['"bicycle theft"', '"bike theft"', '"cycle theft"'],
+  "burglary": ["burglary", '"break-in"', '"residential burglary"'],
+  "criminal-damage-arson": ["vandalism", '"criminal damage"', "arson", "graffiti"],
+  "drugs": ['"drug market"', '"drug dealing"', '"county lines"', '"drug-related crime"'],
+  "other-theft": ["theft", '"metal theft"', '"property crime"'],
+  "possession-of-weapons": ['"knife crime"', '"weapon carrying"', '"gun crime"'],
+  "public-order": ['"public order"', '"night-time economy"', '"alcohol-related disorder"'],
+  "robbery": ["robbery", "mugging", '"street robbery"'],
+  "shoplifting": ["shoplifting", '"retail theft"', '"retail crime"'],
+  "theft-from-the-person": ["pickpocketing", '"theft from the person"', '"snatch theft"'],
+  "vehicle-crime": ['"vehicle crime"', '"car theft"', '"theft from vehicles"'],
+  "violent-crime": ['"violent crime"', '"violence reduction"', "assault", '"domestic abuse"'],
+  "other-crime": ["fraud", '"cyber crime"', "scam"],
+};
+ODIN.scholar = function (crime, d) {
+  const FORCE_PLACES = { "Metropolitan Police Service": ["London"], "City of London": ["London"], "Devon & Cornwall": ["Devon", "Cornwall"],
+    "Avon and Somerset": ["Bristol", "Somerset"], "Thames Valley": ["Oxfordshire", "Berkshire"], "West Mercia": ["Worcestershire", "Shropshire"] };
+  const wales = /Wales|Gwent|Dyfed/.test(d.forceName);
+  const forcePl = FORCE_PLACES[d.forceName] || [d.forceName];
+  const places = [];
+  if (d.level === "ward") places.push(d.name, d.laName);
+  else if (d.level === "la") places.push(d.name);
+  places.push(...forcePl);
+  const q = s => /\s|-/.test(s) ? `"${s}"` : s;
+  const group = xs => xs.length > 1 ? `(${xs.join(" OR ")})` : xs[0];
+  const topic = crime === "new-build"
+    ? [group(['"crime prevention through environmental design"', "CPTED", '"secured by design"', '"designing out crime"']),
+       group(['"new development"', "housing", "residential", '"urban design"'])]
+    : [group(ODIN.SCHOLAR_TERMS[crime] || [crime]), group(["prevention", "intervention", "evaluation", '"problem-oriented policing"'])];
+  const build = (pl, topicParts) => [...topicParts, group(pl.map(q))].join(" ");
+  // local: the place names first, then the country; trimmed to fit the 256-character limit
+  let pl = [...new Set(places)].concat([wales ? "Wales" : "England", "UK"]);
+  let local = build(pl, topic);
+  while (local.length > 256 && pl.length > 2) { pl.splice(pl.length - 3, 1); local = build(pl, topic); }
+  let t = topic.slice();
+  if (local.length > 256) { t = [topic[0]]; local = build(pl, t); }
+  const wider = build(["UK", "Britain", wales ? "Wales" : "England"], topic);
+  const url = s => "https://scholar.google.com/scholar?hl=en&as_sdt=0%2C5&q=" + encodeURIComponent(s);
+  return { local, wider: wider.length <= 256 ? wider : build(["UK", "Britain"], [topic[0]]), url };
+};
+ODIN.scholarHTML = function (s, esc) {
+  const row = (label, text) => `<div class="scholar-row"><div class="scholar-label">${label}</div>
+    <textarea readonly rows="2" aria-label="${label} Google Scholar search">${esc(text)}</textarea>
+    <div class="scholar-actions"><button type="button" class="linkish" data-copy="${esc(text)}">Copy</button>
+    <a class="linkish" href="${esc(s.url(text))}" target="_blank" rel="noopener">Open in Google Scholar</a></div></div>`;
+  return `<h3>Find more research (Google Scholar)</h3>
+    <p class="guide">Paste these Boolean searches into Google Scholar, or open them directly. Results are not checked by ODIN: read the source and judge the evidence before you use it.</p>
+    ${row("This area", s.local)}${row("Wider: UK", s.wider)}`;
+};
+ODIN.wireCopy = function (root) {
+  root.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied ✓"; }
+    catch (e) { const ta = b.closest(".scholar-row").querySelector("textarea"); ta.select(); b.textContent = "Press Ctrl+C"; }
+    setTimeout(() => { b.textContent = "Copy"; }, 2500);
+  }));
+};
