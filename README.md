@@ -107,6 +107,10 @@ Every OSARA plan gets a reference such as `OSARA-20261219-1342-K7QM`, and every 
 If `logUrl` is set in `docs/js/config.js`, each report also adds one row (reference, date, report type, crime, area,
 force, period; nothing about the user) to a private Google Sheet. Setup: `tools/report-log/README.md`.
 
+`evaluate.html` lets users record, against that reference, what they did and how well it worked (EMMIE, Magenta Book,
+Green Book value for money with Home Office unit costs of crime) and how useful ODIN was. Evaluations go to an
+Evaluations tab in the same private Sheet.
+
 ## Monthly updates
 
 A GitHub Action (`.github/workflows/monthly-update.yml`) runs `build/monthly_update.py` on the 25th of each month. You can also start it from the repository's **Actions** tab with **Run workflow**. Each run does the following:

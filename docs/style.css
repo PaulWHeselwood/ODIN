@@ -173,3 +173,6 @@ footer .kb-button.small { color: #fff; }
 /* report reference number */
 .ref-no { margin: .2rem 0 .3rem; font-size: .95rem; color: #2f5d73; letter-spacing: .02em; }
 .ref-no strong { font-family: ui-monospace, Consolas, monospace; background: #eef4f7; padding: .05rem .4rem; border-radius: 4px; }
+.kb-button.eval { background: var(--accent); box-shadow: 0 4px 14px rgba(140, 47, 27, .3); margin-left: .5rem; }
+.kb-button.eval:hover { background: #73261a; }
+.kb-button.eval small { color: #f3dcd4; }

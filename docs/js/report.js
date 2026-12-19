@@ -403,7 +403,7 @@
     out.innerHTML = `
       <div class="report-head">
         <div><p class="eyebrow">OSARA problem management plan</p><h2>${esc(plan.title)}</h2>
-          <p class="ref-no">Reference <strong>${esc(plan.ref)}</strong></p>
+          <p class="ref-no">Reference <strong>${esc(plan.ref)}</strong> · <a href="${esc(ODIN.evaluateUrl(plan.ref))}" target="_blank" rel="noopener">Evaluate this intervention when it ends</a></p>
           <p class="sub">${esc(plan.period)} · ${esc({ force: "Force", la: "Local authority", ward: "Ward" }[d.level])} report compared with ${esc(d.cmpName)} · built ${esc(plan.date)}</p></div>
         <div class="report-actions"><button class="primary" id="export-word">Export to Word (OSARA Plan v5)</button>
           <button class="secondary" onclick="window.print()">Print</button></div>

@@ -241,6 +241,7 @@ ODIN.makeRef = function (prefix) {
 /* Private record of reports created. Sends what the report covers (never who made it) to the Google Sheet
    named in ODIN.CONFIG.logUrl. Fire and forget: a failure never stops the report. */
 ODIN.logReport = function (ref, type, d) {
+  ODIN.rememberReport(ref, type, d);
   const url = ODIN.CONFIG && ODIN.CONFIG.logUrl;
   if (!url || !d || !d.sel) return;
   const per = d.per, m = d.months || [];
@@ -258,3 +259,19 @@ ODIN.logReport = function (ref, type, d) {
                  body: JSON.stringify(rec) }).catch(() => {});
   } catch (e) { /* logging must never break a report */ }
 };
+
+/* Reports built on this device, so the evaluation page can find them again (kept only in this browser). */
+ODIN.recentReports = function () {
+  try { return JSON.parse(localStorage.getItem("odin.reports") || "[]"); } catch (e) { return []; }
+};
+ODIN.rememberReport = function (ref, type, d) {
+  if (!d || !d.sel) return;
+  try {
+    const list = ODIN.recentReports().filter(r => r.ref !== ref);
+    const place = d.level === "ward" ? `${d.name} ward (${d.laName}, ${d.forceName})` : d.level === "la" ? `${d.name} (${d.forceName})` : d.name;
+    list.unshift({ ref, type, created: new Date().toISOString(), place, level: d.level,
+                   sel: { crime: type === "New Build" ? null : d.sel.crime, force: d.sel.force, la: d.sel.la || null, ward: d.sel.ward || null } });
+    localStorage.setItem("odin.reports", JSON.stringify(list.slice(0, 50)));
+  } catch (e) { /* private mode or storage full: fine */ }
+};
+ODIN.evaluateUrl = ref => new URL(`evaluate.html?ref=${encodeURIComponent(ref)}`, location.href).href;

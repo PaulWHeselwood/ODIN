@@ -32,3 +32,16 @@ you can open. The row says **what** the report covered, never **who** made it:
   deployment, update `logUrl` and delete the old deployment.
 - If you edit `Code.gs` later, use **Deploy → Manage deployments → Edit → New version** so the URL stays the same.
 - To switch logging off, set `logUrl: ""`.
+
+## Evaluations (evaluate.html)
+
+When an intervention ends, users open `evaluate.html` (linked from every OSARA report and its Word export, with the reference
+filled in) and answer a short form built on EMMIE, the Magenta Book and the Green Book. If the report was built on the
+same device, ODIN compares recorded crime before and after against the force (or England and Wales) trend and estimates
+value for money using Home Office unit costs of crime (Heeks et al., 2018, 2015/16 prices).
+
+Each evaluation adds one row to an **Evaluations** tab in the same private Sheet, with a column saying whether the
+reference is in the Reports log. Nothing is published.
+
+**After updating `Code.gs`:** paste the new version into the Apps Script editor, save, then choose
+**Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy**. The web app URL stays the same.

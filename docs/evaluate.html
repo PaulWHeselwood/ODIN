@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ODIN · Evaluate an intervention</title>
+<link rel="stylesheet" href="style.css?v=9">
+<style>
+  .ev fieldset { border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem 1.1rem 1.1rem; margin: 0 0 1.1rem; background: var(--surface); }
+  .ev legend { font-weight: 700; padding: 0 .4rem; font-size: 1.05rem; }
+  .ev legend small { font-weight: 400; color: var(--ink-2); font-size: .82rem; }
+  .ev .q { font-weight: 600; margin: .8rem 0 .3rem; }
+  .ev .q small { font-weight: 400; color: var(--ink-2); }
+  .ev .opts { display: flex; flex-wrap: wrap; gap: .35rem .5rem; }
+  .ev .opts label { display: inline-flex; align-items: center; gap: .35rem; border: 1px solid var(--line); border-radius: 999px;
+    padding: .3rem .75rem; background: #fff; cursor: pointer; font-size: .92rem; }
+  .ev .opts label:has(input:checked) { background: var(--sea); color: #fff; border-color: var(--sea); }
+  .ev .opts input { accent-color: var(--sea); }
+  .ev textarea, .ev input[type=text], .ev input[type=number], .ev input[type=month] { width: 100%; max-width: 46rem; padding: .5rem .6rem;
+    border: 1px solid var(--line); border-radius: 6px; font: inherit; box-sizing: border-box; }
+  .ev input[type=number], .ev input[type=month] { max-width: 12rem; }
+  .ev textarea { min-height: 4.2rem; }
+  .ev .row { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .ev .row > div { flex: 0 1 auto; }
+  .ev .tag { display: inline-block; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-right: .3rem; }
+  .ev .calc { background: var(--parchment); border-radius: 8px; padding: .7rem .9rem; margin-top: .6rem; font-size: .92rem; }
+  .ev .calc table { border-collapse: collapse; margin: .4rem 0; }
+  .ev .calc td, .ev .calc th { padding: .2rem .7rem .2rem 0; text-align: left; }
+  .recent button { margin: .2rem .3rem .2rem 0; }
+  .found { color: var(--good); font-weight: 600; }
+  .stars label { font-size: 1.4rem; }
+  #thanks { display: none; }
+  @media print { .site-footer, .hero img, #send, .noprint { display: none !important; } .ev fieldset { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="hero" style="grid-template-columns:1fr auto">
+  <div class="hero-text">
+    <p class="eyebrow"><a href="./">ODIN</a> · Evaluation</p>
+    <h1 style="font-size:2.6rem;letter-spacing:.04em">Evaluate an intervention</h1>
+    <p class="lead">When your intervention has ended, tell ODIN what you did, how well it worked and how useful the ODIN report was.
+      It takes about ten minutes. Most questions are tick boxes, and ODIN checks the police.uk figures and costs for you.</p>
+  </div>
+  <img src="assets/odin-map-small.jpg" alt="" width="240" style="border-radius:12px">
+</header>
+<main>
+<form class="ev step" id="ev" autocomplete="off">
+  <p class="note">Your answers go only to the ODIN administrator. They are not published. Please don't include names of victims, suspects, officers or
+    other personal details. The questions follow the College of Policing's EMMIE framework (Effect, Mechanism, Moderators, Implementation, Economic cost),
+    the HM Treasury Magenta Book (evaluation) and Green Book (value for money).</p>
+
+  <fieldset>
+    <legend>1. Your ODIN report</legend>
+    <div class="q">Report reference <small>(on the report, the Word file and its file name, e.g. OSARA-20261219-1342-K7QM)</small></div>
+    <input type="text" id="ref" name="ref" required pattern="(OSARA|NBR)-\d{8}-\d{4}-[A-Z0-9]{4}" placeholder="OSARA-YYYYMMDD-HHMM-XXXX" style="max-width:22rem;text-transform:uppercase">
+    <p id="ref-info" class="hint"></p>
+    <div id="recent" class="recent noprint"></div>
+    <div class="q">Your role</div>
+    <div class="opts" data-name="role" data-type="radio">Neighbourhood officer or PCSO|Problem-solving or crime reduction lead|Analyst|Designing Out Crime Officer|Supervisor or manager|Partner agency|Other</div>
+  </fieldset>
+
+  <fieldset>
+    <legend>2. What you did <small>Magenta Book: the intervention</small></legend>
+    <div class="q">What type of response? <small>(tick all that apply)</small></div>
+    <div class="opts" data-name="responses" data-type="checkbox">Situational or design change (CPTED)|Target hardening|Patrol or hot spot policing|Enforcement or disruption|Offender management or diversion|Youth work or diversion|Victim support or repeat victim work|Community engagement|Communication or publicity campaign|Licensing or regulation|Partnership or multi-agency plan|Other</div>
+    <div class="q">In a sentence or two, what did you do?</div>
+    <textarea name="description" required placeholder="e.g. Alley gates on 14 alleys behind Victoria Street, with Fire and the council; extra patrols 6pm to midnight for 8 weeks."></textarea>
+    <div class="row">
+      <div><div class="q">Started</div><input type="month" name="start" id="start" required></div>
+      <div><div class="q">Ended</div><input type="month" name="end" id="end" required></div>
+    </div>
+    <div class="q">Who worked with you? <small>(tick all that apply)</small></div>
+    <div class="opts" data-name="partners" data-type="checkbox">Council / community safety|Housing provider|Schools or education|Health|Fire and rescue|Businesses or BID|Youth services|Voluntary or community groups|Residents|Nobody else</div>
+  </fieldset>
+
+  <fieldset>
+    <legend>3. <span class="tag">E</span>Effect <small>did it work?</small></legend>
+    <div class="q">Overall, what happened to the problem?</div>
+    <div class="opts" data-name="effect" data-type="radio" data-required>Reduced a lot|Reduced a little|No real change|Got worse|Too early to tell</div>
+    <div class="q">ODIN's police.uk check</div>
+    <div class="calc" id="crimecheck"><span class="hint">Enter the report reference and dates above to compare recorded crime before and after.</span></div>
+    <div class="row" id="manual" hidden>
+      <div><div class="q">Your own figures: before <small>(optional)</small></div><input type="number" min="0" name="beforeCount" id="beforeCount"></div>
+      <div><div class="q">After <small>(same length)</small></div><input type="number" min="0" name="afterCount" id="afterCount"></div>
+    </div>
+    <div class="q">How did you check whether it worked? <small>(this sets the Maryland Scientific Methods Scale level)</small></div>
+    <div class="opts" data-name="method" data-type="radio" data-required>Views and feedback only, no figures|Before and after figures for the area only|Before and after, compared with a similar area or the force trend|Compared with several matched areas|Randomised trial</div>
+    <div class="q">Any other results? <small>(tick all that apply)</small></div>
+    <div class="opts" data-name="otherResults" data-type="checkbox">Fewer repeat victims or locations|Fewer calls for service|Less fear or better public confidence|Crime moved elsewhere (displacement)|Nearby areas improved too (diffusion of benefits)|Unintended harm|None noticed</div>
+  </fieldset>
+
+  <fieldset>
+    <legend>4. <span class="tag">M</span>Mechanism <small>why did it work, or not?</small></legend>
+    <div class="q">How was it meant to work? <small>(situational crime prevention; tick all that apply)</small></div>
+    <div class="opts" data-name="mechanisms" data-type="checkbox">Made the crime harder (more effort)|Made offenders more likely to be seen or caught (more risk)|Made it less worth it (less reward)|Reduced triggers or provocation|Removed excuses (clear rules, signs)|Changed offenders' choices or support|Supported victims or guardians|Not sure</div>
+    <div class="q">In your words, why do you think it worked or didn't? <small>(optional)</small></div>
+    <textarea name="mechanismText"></textarea>
+  </fieldset>
+
+  <fieldset>
+    <legend>5. <span class="tag">M</span>Moderators <small>where and for whom?</small></legend>
+    <div class="q">Was there anything about the place, people or timing that made a difference? <small>(optional)</small></div>
+    <textarea name="moderators" placeholder="e.g. Worked on the terraced streets but not near the station; summer evenings were the hardest."></textarea>
+  </fieldset>
+
+  <fieldset>
+    <legend>6. <span class="tag">I</span>Implementation <small>how did delivery go?</small></legend>
+    <div class="q">Was it delivered as planned?</div>
+    <div class="opts" data-name="delivered" data-type="radio" data-required>Fully|Mostly|Partly|Not really</div>
+    <div class="q">What helped? <small>(tick all that apply)</small></div>
+    <div class="opts" data-name="helped" data-type="checkbox">Partner commitment|Community support|Funding|Good data and analysis|Supervisor support|Clear plan and owner|Quick wins</div>
+    <div class="q">What got in the way? <small>(tick all that apply)</small></div>
+    <div class="opts" data-name="hindered" data-type="checkbox">Staff moved or abstracted|Partner capacity|Funding or procurement|Data sharing|Community resistance|Planning or legal hurdles|Took longer than planned|Nothing major</div>
+  </fieldset>
+
+  <fieldset>
+    <legend>7. <span class="tag">E</span>Economic cost <small>Green Book: was it value for money?</small></legend>
+    <div class="row">
+      <div><div class="q">Money spent (£)</div><input type="number" min="0" step="1" name="costCash" id="costCash" placeholder="e.g. 12000"></div>
+      <div><div class="q">Staff hours (all agencies)</div><input type="number" min="0" step="1" name="staffHours" id="staffHours" placeholder="e.g. 120"></div>
+      <div><div class="q">£ per staff hour</div><input type="number" min="0" step="1" name="hourRate" id="hourRate" placeholder="your own rate"></div>
+    </div>
+    <div class="calc" id="vfm"><span class="hint">Fill in the costs and ODIN estimates the value for money from crimes avoided.</span></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>8. Lessons <small>Magenta Book: what should others know?</small></legend>
+    <div class="q">Would you recommend this approach to others facing the same problem?</div>
+    <div class="opts" data-name="recommend" data-type="radio">Yes|Yes, with changes|No|Not sure</div>
+    <div class="q">The one thing you'd tell someone trying this <small>(optional)</small></div>
+    <textarea name="lesson"></textarea>
+  </fieldset>
+
+  <fieldset>
+    <legend>9. How useful was ODIN?</legend>
+    <div class="q">Overall usefulness of the ODIN report</div>
+    <div class="opts" data-name="odinRating" data-type="radio" data-required>1 Not useful|2|3|4|5 Very useful</div>
+    <div class="q">Which parts helped? <small>(tick all that apply)</small></div>
+    <div class="opts" data-name="odinParts" data-type="checkbox">Crime figures and trends|Maps and ward ranking|Census and deprivation profile|Analysis triangle hypotheses|Knowledge Base evidence|NIJ / YEF ratings|Google Scholar search|Word export (OSARA Plan v5)|CPTED / New Build report</div>
+    <div class="q">Roughly how much time did ODIN save you?</div>
+    <div class="opts" data-name="timeSaved" data-type="radio">None|Under an hour|1 to 4 hours|Half a day to a day|More than a day</div>
+    <div class="q">What was missing or could be better? <small>(optional)</small></div>
+    <textarea name="odinComments"></textarea>
+  </fieldset>
+
+  <p id="err" class="note" hidden style="color:var(--bad)"></p>
+  <button class="primary" id="send" type="submit">Send evaluation</button>
+  <div id="thanks" class="step">
+    <h3>Thank you</h3>
+    <p>Your evaluation for <strong id="thanks-ref"></strong> has been sent to the ODIN administrator. You can print this page, or save it as a PDF, for the Assessment section of your OSARA plan.</p>
+    <button class="secondary" type="button" onclick="window.print()">Print or save as PDF</button>
+  </div>
+</form>
+</main>
+<footer class="site-footer">
+  <p>Frameworks: College of Policing <a href="https://www.college.police.uk/research/crime-reduction-toolkit">Crime Reduction Toolkit (EMMIE)</a>;
+    HM Treasury <a href="https://www.gov.uk/government/publications/the-magenta-book">Magenta Book</a> and
+    <a href="https://www.gov.uk/government/publications/the-green-book-appraisal-and-evaluation-in-central-government">Green Book</a>;
+    Maryland Scientific Methods Scale (Sherman et al., 1998). Unit costs: Heeks, M. et al. (2018) <a href="https://www.gov.uk/government/publications/the-economic-and-social-costs-of-crime">The economic and social costs of crime, second edition</a>, Home Office Research Report 99.</p>
+  <p><a href="./">Back to ODIN</a> · <a href="kb.html">Browse the Knowledge Base</a></p>
+</footer>
+<script src="js/config.js?v=9"></script>
+<script src="js/data.js?v=9"></script>
+<script src="js/evaluate.js?v=9"></script>
+</body>
+</html>
