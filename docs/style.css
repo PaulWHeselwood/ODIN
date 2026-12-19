@@ -140,6 +140,10 @@ sup.ref a { text-decoration: none; font-size: .75rem; }
 .tile.special:hover { background: #264d60; border-color: #264d60; }
 .tile.special small { display: block; font-size: .8rem; color: #dbe7ec; font-weight: 400; }
 .tile.special[aria-checked="true"] { background: #1d3c4b; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent); }
+@media (min-width: 1240px) {
+  #crime-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #crime-tiles .tile.special { grid-column: 4 / span 2; }   /* under Shoplifting */
+}
 @media (max-width: 520px) { .tile.special { grid-column: auto; } }
 .nb-con { margin: 1rem 0; }
 .nb-search { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .5rem 0 1rem; }
