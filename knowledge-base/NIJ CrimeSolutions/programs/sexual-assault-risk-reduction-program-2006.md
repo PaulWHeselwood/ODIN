@@ -1,6 +1,6 @@
 # Sexual Assault Risk Reduction Program (2006)
 
-**Source:** NIJ CrimeSolutions Program list, <https://crimesolutions.ojp.gov/rated-programs> (profile page no longer available)  
+**Source:** NIJ CrimeSolutions Program list (profile page no longer available), <https://crimesolutions.ojp.gov/rated-programs>  
 **Evidence rating:** see outcomes  
 **Topics:** Assault, Dating violence, Campus Crime, Coping, Rape and sexual assault, Violent crime, Crime prevention, Victimization, Victims of crime  
 

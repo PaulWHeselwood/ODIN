@@ -1,6 +1,6 @@
 # Alameda County (California) Integrated Dual Disorders Treatment
 
-**Source:** NIJ CrimeSolutions Program list, <https://crimesolutions.ojp.gov/rated-programs> (profile page no longer available)  
+**Source:** NIJ CrimeSolutions Program list (profile page no longer available), <https://crimesolutions.ojp.gov/rated-programs>  
 **Evidence rating:** see outcomes  
 **Topics:** Mental health, Jails, Correctional facilities, Corrections, Crime prevention  
 

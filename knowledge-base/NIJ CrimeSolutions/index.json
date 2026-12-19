@@ -41,8 +41,8 @@
    ],
    "summary": "This is an intensive family program combining relapse prevention and parenting skills training to reduce parents’ drug use and the likelihood of substance abuse among their children. The program is rated Promising for reducing parental drug use and increasing household rules, and Ineffective for reducing children’s alcohol use, alcohol dependence, any substance abuse, cocaine abuse, opiate abuse, marijuana use, and dependence on drugs.\nDate Posted: 6/2/26",
    "rct": "",
-   "file": "programs/families-facing-the-future.md",
-   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export."
+   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export.",
+   "file": "programs/families-facing-the-future.md"
   },
   {
    "type": "program",
@@ -64,8 +64,8 @@
    ],
    "summary": "The program is an intensive case management model for providing services to youths involved in the child welfare and juvenile justice systems, with the goal of reducing recidivism. The program is rated Ineffective for reducing arrests, misdemeanor offenses, felony offenses, and running away, as well as for reducing placement disruptions.\nDate Posted: 9/5/25",
    "rct": "Randomized Controlled Trial",
-   "file": "programs/impact-of-the-wraparound-program-for-dually-involved-youth-florida-on-youth-arrests.md",
-   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export."
+   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export.",
+   "file": "programs/impact-of-the-wraparound-program-for-dually-involved-youth-florida-on-youth-arrests.md"
   },
   {
    "type": "program",
@@ -84,8 +84,8 @@
    ],
    "summary": "This program is an adaptation of the therapeutic community models for individuals in prison with co-occurring drug and/or alcohol use problems and mental health disorders to reduce substance use, mental illness, and recidivism. The program is rated Promising for reducing criminal activity, reincarceration, drug and alcohol offenses, illegal drug use, alcohol use, and multiple substance use (either legal or illegal).\nDate Posted: 9/4/25",
    "rct": "None",
-   "file": "programs/modified-therapeutic-community-for-individuals-with-mental-illness-and-chemical-abuse-mica-disorders-who-commit-offenses.md",
-   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export."
+   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export.",
+   "file": "programs/modified-therapeutic-community-for-individuals-with-mental-illness-and-chemical-abuse-mica-disorders-who-commit-offenses.md"
   },
   {
    "type": "program",
@@ -173,8 +173,8 @@
    ],
    "summary": "This 16-session cognitive-behavioral group intervention is designed to reduce anger and aggression by targeting emotion regulation, impulse control, and social problem-solving for juvenile justice system-involved girls in residential facilities. The program is rated Effective for reducing anger and aggression, and for improving temperance (impulse control). The program is rated Ineffective for improving perspective, responsibility, and the use of emotion regulation strategies. \nDate Posted: 8/29/25",
    "rct": "None",
-   "file": "programs/juvenile-justice-anger-management-jjam-treatment-for-girls.md",
-   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export."
+   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export.",
+   "file": "programs/juvenile-justice-anger-management-jjam-treatment-for-girls.md"
   },
   {
    "type": "program",
@@ -301,8 +301,8 @@
    ],
    "summary": "This is a rape prevention program for female college students, designed to teach about the prevalence of sexual assault, distinguish between rape myths and facts, identify risky situations, and teach techniques to use in a risky situation. The program is rated Promising for increasing assertive sexual communication, self-protective dating behaviors, and self-efficacy.\nDate Posted: 8/26/25",
    "rct": "",
-   "file": "programs/sexual-assault-risk-reduction-program-2006.md",
-   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export."
+   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export.",
+   "file": "programs/sexual-assault-risk-reduction-program-2006.md"
   },
   {
    "type": "program",
@@ -344,8 +344,8 @@
    ],
    "summary": "This is a post-custody, community-based intervention to reduce the rates of recidivism for individuals with co-occurring mental illness and substance use disorders. The program is rated Effective for reducing the number of days in a psychiatric hospital, and Ineffective for reducing the number of reconvictions, felony reconvictions, arrests, and time to rearrest.\nDate Posted: 8/26/25",
    "rct": "",
-   "file": "programs/alameda-county-california-integrated-dual-disorders-treatment.md",
-   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export."
+   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export.",
+   "file": "programs/alameda-county-california-integrated-dual-disorders-treatment.md"
   },
   {
    "type": "program",
@@ -360,8 +360,8 @@
    ],
    "summary": "This is a preventive intervention intended to reunite children returning home to their parents after their first stay in foster care. The program sought to prevent reunification failures when children were returned home to their biological parents by supporting parents and by making the transition a smooth process for both immediate and continued parenting success. The program is rated Promising for improving encouragement strategies. \nDate Posted: 8/25/25",
    "rct": "",
-   "file": "programs/the-pathways-home-foster-care-reunification-intervention.md",
-   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export."
+   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export.",
+   "file": "programs/the-pathways-home-foster-care-reunification-intervention.md"
   },
   {
    "type": "program",
@@ -381,8 +381,8 @@
    ],
    "summary": "This is a school-based education program designed to teach students about domestic violence, healthy and unhealthy relationships, and legal rights. The program is rated Effective for increasing knowledge of dating violence and the law. The program is rated Ineffective for reducing dating violence perpetration, dating violence victimization, and the acceptance of person-on-person aggression.\nDate Posted: 8/25/25",
    "rct": "Randomized Controlled Trial",
-   "file": "programs/ending-violence-curriculum.md",
-   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export."
+   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export.",
+   "file": "programs/ending-violence-curriculum.md"
   },
   {
    "type": "program",
@@ -469,8 +469,8 @@
    ],
    "summary": "This is a school-based life skills training curriculum aimed at developing middle-school students’ social skills and competencies for resisting and reducing tobacco, alcohol, and other drug use. The program is rated Promising for reducing marijuana use.\nDate Posted: 8/15/25",
    "rct": "Randomized Controlled Trial",
-   "file": "programs/lions-quest-skills-for-adolescence-sfa.md",
-   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export."
+   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export.",
+   "file": "programs/lions-quest-skills-for-adolescence-sfa.md"
   },
   {
    "type": "program",
@@ -487,8 +487,8 @@
    ],
    "summary": "This program uses motivational interviewing in primary care settings for adolescents at risk for substance use. The program is rated Effective for reducing the number of negative consequences experienced as a result of alcohol use and the number of negative consequences experienced as a result of marijuana use. The program is rated Ineffective for increasing one’s belief in their ability to resist using a substance, reducing alcohol use and marijuana use, and time around substance using peers.\nDate Posted: 8/14/25",
    "rct": "",
-   "file": "programs/chat-motivational-interviewing-for-adolescents-at-risk-for-substance-use.md",
-   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export."
+   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export.",
+   "file": "programs/chat-motivational-interviewing-for-adolescents-at-risk-for-substance-use.md"
   },
   {
    "type": "program",
@@ -529,8 +529,8 @@
    ],
    "summary": "This program aims to reduce recidivism among Minnesota’s prison population by expanding the accessibility of visitation opportunities through the use of video calls for visitors from any location (using a computer equipped with a camera, microphone, and access to high-speed internet), overcoming barriers to in-person visits, and helping maintain personal connections. The program is rated Promising for reducing reconvictions for any offense and reconvictions for felony offenses. \nDate Posted: 8/6/25",
    "rct": "None",
-   "file": "programs/the-effects-of-prison-video-visitation-on-recidivism-minnesota.md",
-   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export."
+   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export.",
+   "file": "programs/the-effects-of-prison-video-visitation-on-recidivism-minnesota.md"
   },
   {
    "type": "program",
@@ -566,8 +566,8 @@
    ],
    "summary": "This is an inpatient/outpatient integrated care intervention for injured adolescents designed to reduce violence risk behaviors as well as posttraumatic stress disorder and depressive symptoms by providing a variety of services to adolescents following a traumatic physical injury. The program is rated Promising for reducing weapon carrying.\nDate Posted: 7/14/25",
    "rct": "None",
-   "file": "programs/stepped-collaborative-care-for-adolescents-washington-state.md",
-   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export."
+   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export.",
+   "file": "programs/stepped-collaborative-care-for-adolescents-washington-state.md"
   },
   {
    "type": "program",
@@ -1298,8 +1298,8 @@
    ],
    "summary": "The goal of this exposure-based, integrative intervention was to reduce substance use and mental health problems in adolescents who have experienced trauma. The program is rated Promising. The program had a statistically significant impact on depressive and internalizing symptoms, family cohesion, and family conflict. There were mixed results for PTSD symptoms and substance use. There was no statistically significant impact on externalizing symptoms.\nDate Posted: 2/13/23",
    "rct": "None",
-   "file": "programs/risk-reduction-through-family-therapy-rrft-for-adolescents.md",
-   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export."
+   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export.",
+   "file": "programs/risk-reduction-through-family-therapy-rrft-for-adolescents.md"
   },
   {
    "type": "program",
@@ -10310,8 +10310,8 @@
    ],
    "summary": "This is a prevention program targeted at middle school students, which is designed to reduce stressors by teaching coping and decision-making skills. The program is rated Promising. Students who participated in the intervention demonstrated a statistically significant greater level of coping skills to reduce stressors, compared with students who did not receive any intervention.\nDate Posted: 1/6/14",
    "rct": "None",
-   "file": "programs/social-decision-making-problem-solving-program.md",
-   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export."
+   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export.",
+   "file": "programs/social-decision-making-problem-solving-program.md"
   },
   {
    "type": "program",
@@ -21147,8 +21147,8 @@
    "topics": [],
    "summary": "This practice seeks to prevent violence in youth by helping them build positive assets, such as developmental skills, prosocial norms, positive social identities, strong connections with peers and adults, and caring for others. The practice is rated Ineffective for reducing violence in youth.  \nDate Posted:",
    "rct": "",
-   "file": "practices/practice-title-community-based-positive-youth-development-interventions-to-prevent-violence.md",
-   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export."
+   "note": "Profile page no longer available; summary from the CrimeSolutions CSV export.",
+   "file": "practices/practice-title-community-based-positive-youth-development-interventions-to-prevent-violence.md"
   }
  ]
 }

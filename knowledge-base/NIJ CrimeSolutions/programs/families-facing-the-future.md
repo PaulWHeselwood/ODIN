@@ -1,6 +1,6 @@
 # Families Facing the Future
 
-**Source:** NIJ CrimeSolutions Program list, <https://crimesolutions.ojp.gov/rated-programs> (profile page no longer available)  
+**Source:** NIJ CrimeSolutions Program list (profile page no longer available), <https://crimesolutions.ojp.gov/rated-programs>  
 **Evidence rating:** see outcomes  
 **Topics:** Cocaine, Heroin, Marijuana, Alcohol, Substance abuse, Case Management, Crime prevention, Juvenile (under 18), Child health and welfare, Drugs, Illegal substances, Legal substances, Drugs, Opioids  
 

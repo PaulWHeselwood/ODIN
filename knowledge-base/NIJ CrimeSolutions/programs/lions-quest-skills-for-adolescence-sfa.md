@@ -1,6 +1,6 @@
 # Lions Quest Skills for Adolescence (SFA)
 
-**Source:** NIJ CrimeSolutions Program list, <https://crimesolutions.ojp.gov/rated-programs> (profile page no longer available)  
+**Source:** NIJ CrimeSolutions Program list (profile page no longer available), <https://crimesolutions.ojp.gov/rated-programs>  
 **Evidence rating:** One study  
 **Topics:** Schools, Cocaine, Marijuana, Alcohol, Substance abuse, Underage drinking, School climate, Drug abuse prevention and education, Drugs, Illegal substances, Legal substances  
 

@@ -4,10 +4,11 @@
   "Michael, S. E., Saville, G. & Warren, J. W. (2012). A CPTED bibliography: Publications related to urban space, planning, architecture, and crime prevention through environmental design, 1975-2010. Utah State University. https://digitalcommons.usu.edu/laep_facpub/65",
   "Scopus search export, CPTED, 2011-2026",
   "Web of Science search export, CPTED, 2011-2026",
-  "OpenAlex (CC0) for abstracts and open-access links, https://openalex.org"
+  "OpenAlex (CC0) for abstracts and open-access links, https://openalex.org",
+  "OpenAlex monthly updates (CC0), https://openalex.org"
  ],
  "built": "2026-12-19",
- "count": 1544,
+ "count": 1555,
  "records": [
   {
    "title": "\"Eyes\" on the Street: Using Computer Vision to Get the Gist of How Environmental Design Shapes Crime Across Neighborhoods",
@@ -39078,6 +39079,379 @@
    "crime_types": [],
    "link": null,
    "id": "CPTED-1544"
+  },
+  {
+   "title": "The proximity-without-use paradox: rethinking neighborhood safety in X-minute city planning",
+   "authors": "Ali Rahimi; Nader Zali",
+   "year": 2026,
+   "journal": "Journal of Urban Mobility",
+   "doi": "10.1016/j.urbmob.2026.100337",
+   "abstract": "Background The X-minute city framework promotes sustainable, accessible urban development. Yet existing research overlooks the role of crime, fear of crime, and neighborhood safety within proximity-based planning. Methods This systematic scoping review of 80 publications, guided by PRISMA guidelines, synthesizes evidence from urban planning, criminology, environmental psychology, and mobility studies to assess how safety intersects with proximity-based urbanism. Results Safety remains a largely neglected dimension. Although many studies assume improved accessibility automatically increases walking, cycling, and public-space use, the review shows that actual and perceived safety critically shape residents’ engagement with local environments. Drawing on criminological theories (e.g., Social Disorganization, Collective Efficacy, Routine Activity, CPTED, Defensible Space), the study proposes a Safe X-Minute City Framework, positioning safety as a mediating and moderating factor between accessibility and neighborhood participation. Only 7 of 80 sources (8.8%) directly addressed interpersonal safety as a primary variable; 54 (67.5%) made no reference to crime or perceived insecurity. None incorporated recorded crime or victimization data as central accessibility variables. The paper introduces the Proximity-Without-Use Paradox ; where residents have objective access to services but avoid using them due to insecurity; and advances safety-adjusted accessibility as a conceptual proposition whose operationalization and empirical validation are left to future research. The findings indicate accessibility alone is insufficient; safety must be a core dimension of urban accessibility. These findings reflect proximity-planning scholarship produced primarily in European, North American, and Australian contexts; their applicability to Global South cities requires separate empirical validation. Conclusion This is among the first systematic efforts to examine proximity-based planning through a criminological lens, offering a new theoretical perspective and foundation for safety-adjusted proximity planning.",
+   "keywords": [],
+   "cited_by": 0,
+   "type": "article",
+   "sources": [
+    "OpenAlex monthly update 2026-12"
+   ],
+   "openalex": "https://openalex.org/W7252700790",
+   "is_oa": true,
+   "oa_url": "https://doi.org/10.1016/j.urbmob.2026.100337",
+   "concepts": [
+    "Operationalization",
+    "Empirical research",
+    "Urban planning",
+    "Interpersonal communication",
+    "Poison control",
+    "Dimension (graph theory)"
+   ],
+   "id": "CPTED-1545",
+   "citation": "Rahimi, A., Zali, N. (2026). The proximity-without-use paradox: rethinking neighborhood safety in X-minute city planning. Journal of Urban Mobility. https://doi.org/10.1016/j.urbmob.2026.100337",
+   "principles": [
+    "Territoriality / defensible space",
+    "Third-generation / sustainability"
+   ],
+   "crime_types": [
+    "public-order"
+   ],
+   "link": "https://doi.org/10.1016/j.urbmob.2026.100337"
+  },
+  {
+   "title": "Design e Crime",
+   "authors": "Susana Barreto",
+   "year": 2026,
+   "journal": "Revista Poliedro",
+   "doi": "10.15536/2594-4398.2026.v10.n12.4596",
+   "abstract": "Este artigo discute a legitimação do campo Design e Crime no contexto português, entendendo-o como um domínio transdisciplinar que articula design, criminologia, urbanismo, geografia e ciências sociais. Partindo de uma revisão de literatura e da análise de projetos aplicados, enquadra-se teoricamente a prevenção criminal através do espaço construído (CPTED) e o Design Against Crime (DAC), explorando conceitos como segurança objetiva e subjetiva, hot spots de criminalidade e hot spots de medo do crime. Examina-se criticamente o papel do design na produção de ambientes urbanos, discutindo tensões entre segurança e exclusão, nomeadamente através do design/arquitetura hostil, em contraste com propostas de design inclusivo e socialmente responsável. Integra-se ainda a problemática da inteligência artificial, evidenciando o seu uso simultaneamente como ferramenta de projeto e instrumento de manipulação, vigilância e desinformação. São apresentados dois casos pedagógicos – o Blended Intensive Programme (BIP) em Transformação Urbana e Segurança Pública e o workshop “Crimes Invisíveis” na UFRJ – que ilustram o potencial formativo do cruzamento entre design, crime e justiça social. A partir destes contributos, o artigo propõe princípios orientadores para o ensino e investigação em Design e Crime em Portugal, sublinhando a necessidade de formar designers capazes de antecipar comportamentos ilícitos, reduzir o medo do crime, questionar práticas excludentes e conceber soluções visuais ética e socialmente comprometidas, que contribuam para cidades mais seguras, inclusivas e democraticamente habitáveis.",
+   "keywords": [],
+   "cited_by": 0,
+   "type": "article",
+   "sources": [
+    "OpenAlex monthly update 2026-12"
+   ],
+   "openalex": "https://openalex.org/W7248862622",
+   "is_oa": true,
+   "oa_url": "https://periodicos.ifsul.edu.br/poliedro/article/download/4596/2762",
+   "concepts": [
+    "Humanities",
+    "Sociology",
+    "Context (archaeology)",
+    "Criminology",
+    "Political science",
+    "Relevance (law)"
+   ],
+   "id": "CPTED-1546",
+   "citation": "Barreto, S. (2026). Design e Crime. Revista Poliedro. https://doi.org/10.15536/2594-4398.2026.v10.n12.4596",
+   "principles": [],
+   "crime_types": [],
+   "link": "https://doi.org/10.15536/2594-4398.2026.v10.n12.4596"
+  },
+  {
+   "title": "The Impact of Sustainable Urban Structure on Crime Reduction: A Comparative Study of CPTED Principles in Basmaya City and Al-Khamail Neighborhood",
+   "authors": "Shahad Abdul Karim Ibrahim; Abbas Hashem Sahn",
+   "year": 2026,
+   "journal": "Journal of Planner and Development",
+   "doi": null,
+   "abstract": "The aim of this research is to analyze the impact of urban design elements on enhancing urban safety and reducing crime opportunities, by applying the principles of the Crime Prevention Through Environmental Design (CPTED) theory to the areas of Basmaya City and Al-Khamail Neighborhood. The study relied on the comparative analytical method, and data were collected through a questionnaire directed at a sample of residents in the two areas, which were then analyzed using the Mann–Whitney U test to measure the significance of the differences between the responses. The findings revealed statistically significant differences between the two areas across several planning and design indicators, including the availability of commercial and service activities, the organization of the street network, building orientation, nighttime lighting, and street furnishings, as well as the influence of abandoned buildings and vacant spaces. The results also showed that the presence of surveillance measures, such as cameras, along with a nearby police station, plays an important role in enhancing residents’ sense of safety and reducing the likelihood of crime. The study indicates that organized urban planning, activating public spaces, and improving elements of the built environment can effectively contribute to enhancing urban security. The study also recommends the necessity of adopting CPTED principles in the planning and development of residential neighborhoods to achieve a safer and more sustainable urban environment.",
+   "keywords": [],
+   "cited_by": 0,
+   "type": "article",
+   "sources": [
+    "OpenAlex monthly update 2026-12"
+   ],
+   "openalex": "https://openalex.org/W7248625088",
+   "is_oa": true,
+   "oa_url": "https://jpd.uobaghdad.edu.iq/index.php/jpd/article/view/683",
+   "concepts": [
+    "Environmental planning",
+    "Sample (material)",
+    "SAFER",
+    "Urban planning",
+    "Geography",
+    "Urban design"
+   ],
+   "id": "CPTED-1547",
+   "citation": "Ibrahim, S. A. K., Sahn, A. H. (2026). The Impact of Sustainable Urban Structure on Crime Reduction: A Comparative Study of CPTED Principles in Basmaya City and Al-Khamail Neighborhood. Journal of Planner and Development.",
+   "principles": [
+    "Natural surveillance",
+    "Activity support",
+    "Third-generation / sustainability"
+   ],
+   "crime_types": [],
+   "link": "https://jpd.uobaghdad.edu.iq/index.php/jpd/article/view/683"
+  },
+  {
+   "title": "ADAPTASI CPTED UNTUK RUANG PUBLIK RAMAH PEREMPUAN DAN ANAK DI PESISIR PANIPAHAN",
+   "authors": "Amanda Rosetia; Mutiara Yaumil Atika; Alfan; Imbardi; Boby Resdianto; Wan Aidil Fitriana",
+   "year": 2026,
+   "journal": "Masyarakat: Jurnal Pengabdian",
+   "doi": "10.58740/m-jp.v3i3.914",
+   "abstract": "Ruang publik di permukiman nelayan Kepenghuluan Panipahan, Kabupaten Rokan Hilir, berupa titian kayu, dermaga, dan pelataran antarrumah minim pencahayaan, bervisibilitas rendah, tidak tertata, dan dibayangi persepsi risiko akibat peredaran narkoba, sehingga membatasi ruang gerak perempuan dan anak. Kegiatan pengabdian ini bertujuan meningkatkan pemahaman warga tentang Crime Prevention Through Environmental Design (CPTED) dan ruang publik aman, memfasilitasi pemetaan partisipatif ruang rawan, menyusun modul ruang publik aman, serta mendorong pengawasan sosial berbasis komunitas. Sasaran kegiatan adalah kader PKK dan ibu rumah tangga, pelaku usaha di kawasan dermaga, tokoh masyarakat, serta aparat kepenghuluan. Metode yang digunakan meliputi sosialisasi, pelatihan dan pemetaan partisipatif, penyusunan modul sebagai teknologi tepat guna, pendampingan, dan evaluasi melalui lembar evaluasi, diskusi berbasis foto, observasi, serta survei persepsi terhadap 25 responden. Hasil kegiatan menunjukkan bahwa pemahaman peserta melampaui target 70% dan peserta mampu mengenali keterlihatan serta keramaian aktivitas sebagai penanda ruang aman. Survei menunjukkan kebutuhan tinggi terhadap ruang terbuka yang aman (rerata motivasi 3,60 dan preferensi 3,57 pada skala 1–4), sedangkan kepuasan terhadap kondisi saat ini hanya 2,87; kecukupan fasilitas bagi perempuan dan anak dinilai memadai oleh 33,3% responden, sementara 92,0% bersedia terlibat dalam penataan. Kegiatan menghasilkan modul “Ruang Publik Aman di Panipahan”, peta komunitas ruang aman dan tidak aman, serta kesepakatan sosial warga. Kegiatan ini bermanfaat meningkatkan kesadaran kolektif warga dan menyediakan alat edukasi yang dapat dipakai kader PKK secara mandiri, sekaligus menjadi rujukan bagi kepenghuluan untuk melanjutkan penataan penerangan, fasilitas, dan area bermain anak secara berkelanjutan.",
+   "keywords": [],
+   "cited_by": 0,
+   "type": "article",
+   "sources": [
+    "OpenAlex monthly update 2026-12"
+   ],
+   "openalex": "https://openalex.org/W7243777656",
+   "is_oa": true,
+   "oa_url": "https://doaj.org/article/6970802a023b4dcab789fe21e77aa235",
+   "concepts": [
+    "Humanities",
+    "Political science",
+    "Psychology",
+    "Physics",
+    "Art",
+    "Character development"
+   ],
+   "id": "CPTED-1548",
+   "citation": "Rosetia, A. et al. (2026). ADAPTASI CPTED UNTUK RUANG PUBLIK RAMAH PEREMPUAN DAN ANAK DI PESISIR PANIPAHAN. Masyarakat: Jurnal Pengabdian. https://doi.org/10.58740/m-jp.v3i3.914",
+   "principles": [
+    "Natural surveillance"
+   ],
+   "crime_types": [
+    "public-order"
+   ],
+   "link": "https://doi.org/10.58740/m-jp.v3i3.914"
+  },
+  {
+   "title": "Exploring the Implementation and Effectiveness of Physical Security Measures at the University of Gondar, Ethiopia",
+   "authors": "Aragaw Sergo Alem; Tilahun Gedefa Fetene",
+   "year": 2026,
+   "journal": "Ethiopian Journal of Police Studies",
+   "doi": "10.63990/ejpos.v2ii.13943",
+   "abstract": "Physical security management in higher education institutions involves protecting personnel, assets, and information from threats such as theft and vandalism through measures like access control, security personnel, and surveillance. However, various challenges often hinder its effectiveness. Using a mixed-methods research approach and a descriptive research design, the study evaluates the practices and challenges of physical security management at the University of Gondar, Ethiopia. The study surveyed a randomly selected 239 academic and administrative staff, security personnel, and students. It also purposively identified and interviewed 10 key informants, along with document analysis and observation. The study employed descriptive statistics and thematic analysis. The findings reveal that the practice of physical security is less efficient. It also shows that security personnel deployment remains the only relatively strong practice, while critical infrastructure elements such as closed-circuit television (CCTV) surveillance, perimeter fencing, access control systems, and fire safety equipment are inadequate. The major challenges of security management were identified as outdated and non-functional technology, insufficient and stagnant funding, inadequate staffing and training, security infrastructure that failed to keep pace with institutional expansion, and poor inter-agency coordination. Thus, integrating modern security technologies, dedicating increased budgets, standardising enforcement procedures, conducting a comprehensive security audit, investing in capacity building, applying crime prevention through environmental design (CPTED) principles in campus development, launching security awareness campaigns, and advocating for supportive national policies were recommended to improve the security practice at the university.",
+   "keywords": [],
+   "cited_by": 0,
+   "type": "article",
+   "sources": [
+    "OpenAlex monthly update 2026-12"
+   ],
+   "openalex": "https://openalex.org/W7238886506",
+   "is_oa": true,
+   "oa_url": "https://ejol.aau.edu.et/index.php/ejps/article/download/13943/9530",
+   "concepts": [
+    "Physical security",
+    "Staffing",
+    "Security management",
+    "Business",
+    "Security information and event management",
+    "Physical access"
+   ],
+   "id": "CPTED-1549",
+   "citation": "Alem, A. S., Fetene, T. G. (2026). Exploring the Implementation and Effectiveness of Physical Security Measures at the University of Gondar, Ethiopia. Ethiopian Journal of Police Studies. https://doi.org/10.63990/ejpos.v2ii.13943",
+   "principles": [
+    "Natural surveillance",
+    "Access control",
+    "Maintenance and image"
+   ],
+   "crime_types": [
+    "criminal-damage-arson",
+    "other-theft"
+   ],
+   "link": "https://doi.org/10.63990/ejpos.v2ii.13943"
+  },
+  {
+   "title": "Underpasses as part of a pleasant and safe-feeling pedestrian environment",
+   "authors": "Lumianna Niemi",
+   "year": 2026,
+   "journal": "Aaltodoc (Aalto University)",
+   "doi": null,
+   "abstract": "Tässä kandidaatintutkielmassa tarkastellaan alikulkujen koettuun turvallisuuteen vaikuttavia ympäristön piirteitä ja niiden toteutumista Helsingin kevyen liikenteen tunneleissa. Työn tavoitteena on saada selville, mitkä ympäristön piirteet vaikuttavat alikulkujen koettuun turvallisuuteen. Tutkielma koostuu teoriaosuudesta, sekä vertailevasta tapausanalyysistä, jossa tarkastellaan Helsingin Kaisantunnelia sekä sen vieressä sijaitsevaa Vanhaa jalankulkutunnelia. Koetulla turvallisuudella tarkoitetaan tässä työssä rikollisuuden pelon, sekä muiden kielteiseksi koettujen tunteiden puutetta. Kirjallisuustutkielmassa käsitellään alikulkuja osana kävely-ympäristöä ja alikulkuihin liittyviä käyttäjäkokemuksia. Aikaisempien tutkimusten mukaan alikulut voidaan kokea epämiellyttäviksi tai pelottaviksi. Niiden käyttöä haittaa usein myös epäsiisteys sekä esteettömyyteen liittyvät ongelmat. Koetun turvallisuuden arvioinnissa viitekehyksenä toimii Newmanin CPTED (crime prevention through environmental design) -periaatteet sekä Fisherin ja Nasarin prospect, refuge, escape -malli. Näiden teorioiden avulla muodostetaan arviointikriteeristö, jonka arvioitaviksi kriteereiksi kuuluu siisteys ja huolto, valaistus, näkyvyys, valvottavuus (eyes on street) sekä pakoreitit ja suojat. Kriteeristön avulla tehdään vertaileva tapausanalyysi Helsingin Kaisantunnelista sekä sen vieressä sijaitsevasta Vanhasta jalankulkutunnelista ja arvioidaan alikulkuympäristöjä. Tutkielmassa havaittiin, että molemmissa tunneleissa toteutui hyvin siisteys ja huolto sekä valaistus. Näkyvyys sekä pakoreitit ja suojat toteutuivat molemmissa kohteissa kohtalaisesti. Suurin ero havaittiin tunneleiden valvottavuudessa. Kaisantunnelin valvottavuutta paransi sen yhteydessä sijaitseva pyöräparkki, jonka ikkunapinnat lisäsivät tunnelin tarkkailumahdollisuuksia. Tutkimusten perusteella alikulkujen koettua turvallisuutta voidaan edistää lisäämällä niiden yhteyteen toimintoja, parantamalla näkymäyhteyksiä ja ehkäisemällä huonosti näkyvien alueiden muodostumista. Alikulkujen suunnittelussa tulisi kiinnittää huomiota niiden koettuun turvallisuuteen ja viihtyisyyteen. Jatkossa olisi tarpeen tutkia käyttäjien kokemuksia ja kehittää alikulkujen suunnitteluun liittyviä ohjeita. Myös jalankulkuympäristön suunnittelussa alikulut ja maanalaiset kävely-ympäristöt tulisi ottaa paremmin huomioon.",
+   "keywords": [],
+   "cited_by": 0,
+   "type": "dissertation",
+   "sources": [
+    "OpenAlex monthly update 2026-12"
+   ],
+   "openalex": "https://openalex.org/W7252656348",
+   "is_oa": false,
+   "oa_url": null,
+   "concepts": [
+    "Pedestrian",
+    "Psychology",
+    "Architectural engineering",
+    "Geography",
+    "Environmental health",
+    "Work (physics)"
+   ],
+   "id": "CPTED-1550",
+   "citation": "Niemi, L. (2026). Underpasses as part of a pleasant and safe-feeling pedestrian environment. Aaltodoc (Aalto University).",
+   "principles": [
+    "Activity support"
+   ],
+   "crime_types": [],
+   "link": null
+  },
+  {
+   "title": "Urban park legibility and social interaction in Dhaka through the mediating roles of perceived safety and time spent",
+   "authors": "Mehnaj Tabassum; Ismat Hossain; Nandini Awal",
+   "year": 2026,
+   "journal": "Discover Cities",
+   "doi": "10.1007/s44327-026-00424-8",
+   "abstract": "With rapid urbanization and the gradual disappearance of open public spaces, urban parks play a pivotal role in enhancing the quality of life and well-being of urban residents by facilitating social interactions and outdoor activities. However, many parks in Dhaka city remain underutilized or unpopular among residents, highlighting the need to better understand the spatial characteristics that influence park use and social interaction. Although previous studies have examined park use, perceived safety, and social interaction independently, limited research has investigated how urban park legibility influences social interaction through the mediating roles of perceived safety and time spent, particularly in rapidly urbanizing cities. Accordingly, this study examines how urban park legibility is associated with social interaction among park users, drawing on Kevin Lynch’s theory of legibility and integrating concepts from environmental psychology and Crime Prevention Through Environmental Design (CPTED). Park legibility is conceptualized through Lynch’s five elements, namely paths, edges, districts, nodes, and landmarks to examine its relationship with social interaction. The research focuses on two neighborhood parks located in Gulshan and Mohammadpur, representing contrasting physical, socio-economic, and spatial contexts within Dhaka. A structured questionnaire survey of 555 park users was conducted across the two neighborhood parks to capture perceptions of park legibility, social interaction, perceived safety, and time spent. The data were analysed using correlation, regression, and mediation analyses to examine the direct and indirect relationships among the study variables. The findings suggest that urban park legibility is positively associated with social interaction both directly and indirectly through perceived safety and time spent. Among the five legibility elements, landmarks and paths consistently emerged as the strongest predictors of social interaction across the two parks. The relationships also differed between the two parks, with perceived safety exerting a stronger mediating influence in Lalmatia, whereas spatial legibility exhibited stronger direct effects in Gulshan, suggesting that park context may shape the relationship between legibility and social interaction. The study extends the application of Lynch’s concept of legibility to the neighborhood park scale by demonstrating how spatial legibility supports social interaction through behavioural and perceptual mechanisms. These findings provide context-specific evidence to inform urban planners, designers, and policymakers in enhancing the legibility and social quality of neighborhood parks in rapidly urbanizing cities.",
+   "keywords": [],
+   "cited_by": 0,
+   "type": "article",
+   "sources": [
+    "OpenAlex monthly update 2026-12"
+   ],
+   "openalex": "https://openalex.org/W7238813209",
+   "is_oa": true,
+   "oa_url": "https://link.springer.com/content/pdf/10.1007/s44327-026-00424-8.pdf",
+   "concepts": [
+    "Legibility",
+    "Social relation",
+    "Urban park",
+    "Psychology",
+    "Perception",
+    "Social psychology"
+   ],
+   "id": "CPTED-1551",
+   "citation": "Tabassum, M., Hossain, I., Awal, N. (2026). Urban park legibility and social interaction in Dhaka through the mediating roles of perceived safety and time spent. Discover Cities. https://doi.org/10.1007/s44327-026-00424-8",
+   "principles": [
+    "Natural surveillance",
+    "Access control",
+    "Activity support",
+    "Target hardening"
+   ],
+   "crime_types": [],
+   "link": "https://doi.org/10.1007/s44327-026-00424-8"
+  },
+  {
+   "title": "How spatial safety shapes place attachment: implications for student well-being in campus environments",
+   "authors": "Ling Zhang; Massoomeh Hedayati Marzbali; Yang Du",
+   "year": 2026,
+   "journal": "Humanities and Social Sciences Communications",
+   "doi": "10.1057/s41599-026-10206-7",
+   "abstract": "Campus safety may shape students’ attachment to campus environments and relate to their mental health. Although third-generation CPTED has broadened the focus of CPTED beyond crime prevention to include public health and quality of life, the role of place attachment in linking safety-related environmental conditions with students’ mental health remains insufficiently understood. This study draws on third-generation CPTED and place attachment theory to examine these relationships while considering outdoor physical activity, gender, and nationality. An explanatory sequential mixed-methods design combined survey data from 724 students at a public university in Malaysia with semi-structured interviews. The results indicate that perceived safety is positively associated with place attachment. Place attachment partially mediates the relationship between CPTED-related environmental conditions and mental health. The association between these environmental conditions and mental health is also stronger among students with higher levels of outdoor physical activity. Group comparisons indicate that the relationship between place attachment and mental health varies by gender, whereas the relationship between perceived safety and mental health varies by nationality. The findings highlight the relevance of place attachment as an affective pathway in CPTED research on campus mental health. The resulting framework connects safety-related environmental conditions, perceived safety, place attachment and mental health and offers practical guidance for developing campus environments that support students’ place attachment and mental health.",
+   "keywords": [],
+   "cited_by": 0,
+   "type": "article",
+   "sources": [
+    "OpenAlex monthly update 2026-12"
+   ],
+   "openalex": "https://openalex.org/W7252456535",
+   "is_oa": true,
+   "oa_url": "https://www.nature.com/articles/s41599-026-10206-7.pdf",
+   "concepts": [
+    "Mental health",
+    "Psychology",
+    "Place attachment",
+    "Relevance (law)",
+    "Built environment",
+    "Applied psychology"
+   ],
+   "id": "CPTED-1552",
+   "citation": "Zhang, L., Marzbali, M. H., Du, Y. (2026). How spatial safety shapes place attachment: implications for student well-being in campus environments. Humanities and Social Sciences Communications. https://doi.org/10.1057/s41599-026-10206-7",
+   "principles": [
+    "Target hardening"
+   ],
+   "crime_types": [],
+   "link": "https://doi.org/10.1057/s41599-026-10206-7"
+  },
+  {
+   "title": "Fighting Crime: Historic Preservation, Safety, and the Urban Built Environment",
+   "authors": "Brian Whetstone",
+   "year": 2026,
+   "journal": "Journal of Urban History",
+   "doi": "10.1177/00961442261500064",
+   "abstract": "This article situates grassroots historic preservationists as significant actors in the growth of the carceral state in the late twentieth century. Preservationists offered a material argument that advanced historic preservation as a movement capable of making cities safe by fighting crime. Through house tours and the material reconfiguration of their homes, preservationists helped lay the groundwork for policing and redevelopment strategies that targeted visible symptoms of disorder as the source of urban criminality. These intellectual currents would be synthesized in the 1980s by George Kelling and James Wilson’s theory of “broken windows” policing alongside a broader design philosophy that sought to prevent crime through architectural intervention. Rather than a foreordained conclusion, the acceptance and proliferation of these policing and design strategies was made possible by the work of preservationists to demonstrate the role of the built environment in reducing crime.",
+   "keywords": [],
+   "cited_by": 0,
+   "type": "article",
+   "sources": [
+    "OpenAlex monthly update 2026-12"
+   ],
+   "openalex": "https://openalex.org/W7237359857",
+   "is_oa": true,
+   "oa_url": "https://journals.sagepub.com/doi/pdf/10.1177/00961442261500064",
+   "concepts": [
+    "Redevelopment",
+    "Grassroots",
+    "State (computer science)",
+    "Built environment",
+    "Argument (complex analysis)",
+    "Work (physics)"
+   ],
+   "id": "CPTED-1553",
+   "citation": "Whetstone, B. (2026). Fighting Crime: Historic Preservation, Safety, and the Urban Built Environment. Journal of Urban History. https://doi.org/10.1177/00961442261500064",
+   "principles": [
+    "Natural surveillance",
+    "Maintenance and image",
+    "Target hardening"
+   ],
+   "crime_types": [
+    "anti-social-behaviour"
+   ],
+   "link": "https://doi.org/10.1177/00961442261500064"
+  },
+  {
+   "title": "INTERVENSI EKOPSIKOLOGI PADA LINGKUNGAN BELAJAR DI FAKULTAS KEDOKTERAN DAN KEDOKTERAN HEWAN UNIVERSITAS NUSA CENDANA DALAM UPAYA MENINGKATKAN KENYAMANAN BELAJAR",
+   "authors": "Christina Olly Lada; Audrey Gracelia Riwu; Desi Indria Rini; Yohanes Timbun Raja Mangihut Ronael Simarmata; Kristafora Cesilia Naisanit; Iskandar Mellfreedom Adoe; Bagas Putrayudha Weldad Amalo; Ike Nur Safitri Miftahul Jannah",
+   "year": 2026,
+   "journal": "Jurnal Media Tropika",
+   "doi": "10.35508/mediatropika.v6i2.28906",
+   "abstract": "A safe and conducive campus environment is a fundamental right of students and a prerequisite for optimal learning. However, inadequate street lighting and a lack of environmental-psychological awareness have been identified as risk factors for crime and sexual violence in higher education settings. This community service program aimed to implement an ecopsychology-based intervention at the Faculty of Medicine and Veterinary Medicine (FKKH), Nusa Cendana University (Undana), Kupang, East Nusa Tenggara. The intervention consisted of two components: (1) the installation of solar-powered street lights at eight new strategic locations, along with the repair of non-functioning lights along the pathways of the Medicine and Veterinary Medicine study programs, and (2) an online outreach session on ecopsychology, campus safety, mental health, and ethics held via Zoom, attended by 72 medical students and 56 veterinary medicine students. A field survey revealed that several lamp posts were not functioning because of electrical cables severed during the 2024 PLN installation. After the intervention, lighting improved, and students showed greater awareness of the relationship between the physical environment, mental health, and the prevention of sexual violence. Solar-powered lighting as a backup energy source is an innovative approach that ensures continuous illumination during power outages. This program demonstrates that ecopsychology interventions that combine physical environmental improvements with psychological education can effectively create safer, more inclusive, and healthier learning spaces on campus.",
+   "keywords": [],
+   "cited_by": 0,
+   "type": "article",
+   "sources": [
+    "OpenAlex monthly update 2026-12"
+   ],
+   "openalex": "https://openalex.org/W7240945701",
+   "is_oa": true,
+   "oa_url": "https://ejurnal.undana.ac.id/index.php/mediatropika/article/download/28906/10918",
+   "concepts": [
+    "Outreach",
+    "Medical education",
+    "Psychological intervention",
+    "Intervention (counseling)",
+    "Session (web analytics)",
+    "Psychology"
+   ],
+   "id": "CPTED-1554",
+   "citation": "Lada, C. O. et al. (2026). INTERVENSI EKOPSIKOLOGI PADA LINGKUNGAN BELAJAR DI FAKULTAS KEDOKTERAN DAN KEDOKTERAN HEWAN UNIVERSITAS NUSA CENDANA DALAM UPAYA MENINGKATKAN KENYAMANAN BELAJAR. Jurnal Media Tropika. https://doi.org/10.35508/mediatropika.v6i2.28906",
+   "principles": [
+    "Natural surveillance"
+   ],
+   "crime_types": [
+    "violent-crime"
+   ],
+   "link": "https://doi.org/10.35508/mediatropika.v6i2.28906"
+  },
+  {
+   "title": "Misjudging the burglar: householders’ perceptions of burglary risk and prevention in two virtual reality experiments",
+   "authors": "Matthew Talbot; Claire Nee; Jean‐Louis van Gelder; Zarah Vernham; Marco Otte",
+   "year": 2026,
+   "journal": "Journal of Experimental Criminology",
+   "doi": "10.1007/s11292-026-09773-1",
+   "abstract": "Objectives This article examines householders’ perceptions of burglar behavior to inform situational crime prevention. Using virtual reality, and a mixed methods approach, two studies assessed how householders identify and evaluate burglary risks at target selection and during the offense, across higher-income, lower-income, and student groups. Methods Study 1 (N = 159) had householders adopt a burglar’s perspective to assess vulnerabilities in virtual townhouses. Study 2 had the same participants place valuable items within a virtual house; placements and verbalizations were compared to known burglary risk factors. Results Verbalizations were assessed using content analysis, while group differences in item placements were analyzed using MANOVAs. Householders rarely identified key cues typically used by burglars (e.g., topography, limited natural surveillance), focusing instead on security devices and minor visual differences. Item placement matched burglars’ expectations for locations of valuables; group differences were minimal. Conclusions All groups lacked knowledge of how burglars appraise targets. We offer recommendations for burglary prevention training to emphasize environmental cues, reduce overreliance on security devices, and disrupt opportunities at multiple decision points.",
+   "keywords": [],
+   "cited_by": 0,
+   "type": "article",
+   "sources": [
+    "OpenAlex monthly update 2026-12"
+   ],
+   "openalex": "https://openalex.org/W7242387391",
+   "is_oa": true,
+   "oa_url": "https://link.springer.com/content/pdf/10.1007/s11292-026-09773-1.pdf",
+   "concepts": [
+    "Situational ethics",
+    "Perception",
+    "Psychology",
+    "Applied psychology",
+    "Perspective (graphical)",
+    "Crime prevention"
+   ],
+   "id": "CPTED-1555",
+   "citation": "Talbot, M. et al. (2026). Misjudging the burglar: householders’ perceptions of burglary risk and prevention in two virtual reality experiments. Journal of Experimental Criminology. https://doi.org/10.1007/s11292-026-09773-1",
+   "principles": [
+    "Natural surveillance"
+   ],
+   "crime_types": [
+    "burglary"
+   ],
+   "link": "https://doi.org/10.1007/s11292-026-09773-1"
   }
  ]
 }

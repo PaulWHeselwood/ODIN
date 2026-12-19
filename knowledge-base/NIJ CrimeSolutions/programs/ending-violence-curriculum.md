@@ -1,6 +1,6 @@
 # Ending Violence Curriculum
 
-**Source:** NIJ CrimeSolutions Program list, <https://crimesolutions.ojp.gov/rated-programs> (profile page no longer available)  
+**Source:** NIJ CrimeSolutions Program list (profile page no longer available), <https://crimesolutions.ojp.gov/rated-programs>  
 **Evidence rating:** see outcomes  
 **Topics:** Dating violence, School safety, Coping, School climate, Victimization, Schools, Juvenile (under 18), Victims of crime  
 

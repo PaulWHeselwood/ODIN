@@ -1,0 +1,50 @@
+name: Monthly data and Knowledge Base update
+
+# Runs on the 25th of each month (police.uk usually publishes a new month in the middle of the month),
+# and can be started by hand from the Actions tab ("Run workflow").
+on:
+  schedule:
+    - cron: "0 5 25 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: monthly-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check sources and rebuild what has changed
+        id: update
+        run: python3 build/monthly_update.py
+
+      - name: Commit and push the updated data
+        run: |
+          git config user.name "odin-monthly-update[bot]"
+          git config user.email "odin-monthly-update@users.noreply.github.com"
+          git add -A docs knowledge-base updates
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "Monthly update $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Open an issue with the summary
+        if: always() && steps.update.outputs.summary_file != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create --title "ODIN monthly update $(date -u +%Y-%m-%d)" --body-file "${{ steps.update.outputs.summary_file }}"

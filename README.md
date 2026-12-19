@@ -47,6 +47,7 @@ The Knowledge Base browser is at `kb.html`.
 | Population | Nomis, ONS mid-2025 LSOA estimates | Used for rates per 1,000 |
 | Census 2021 | Nomis TS tables (age, households, economic activity, qualifications, health, ethnicity, country of birth, tenure, accommodation, cars) | Aggregated from LSOA |
 | Deprivation | English Indices of Deprivation 2025 (MHCLG), File 7 | Population-weighted scores and ranks for wards, LAs and forces. **England only:** Welsh areas show no IMD. |
+| Youth violence prevention evidence | [Youth Endowment Fund Toolkit](https://youthendowmentfund.org.uk/toolkit/) | 44 strands with impact, evidence quality and cost in `knowledge-base/YEF Toolkit`. Ratings and links only; the content is © YEF. |
 | Rated programmes and practices | [NIJ CrimeSolutions](https://crimesolutions.ojp.gov/) | 815 profiles of approaches and interventions in `knowledge-base/NIJ CrimeSolutions`. The 13 that evaluate a US law, statute or sentencing rule are left out because they don't apply in the UK. |
 | CPTED literature | Web of Science, Scopus and the 1975–2010 CPTED bibliography, enriched with [OpenAlex](https://openalex.org/) | 1,544 publications in `knowledge-base/CPTED` |
 | Crime correlates | UK studies listed in Ellis, Farrington & Hoskin, *Handbook of Crime Correlates* (2nd ed.) | Only the original studies are cited. Summaries are ODIN's own wording. |
@@ -90,6 +91,7 @@ curl -L -o archive.zip https://data.police.uk/data/archive/latest.zip
 python3 build/build_crime.py archive.zip          # crime counts (24 months)
 python3 build/build_context.py                    # population, Census 2021, IoD 2025
 python3 build/build_nij.py                        # NIJ CrimeSolutions folder
+python3 build/build_yef.py                        # YEF Toolkit folder
 CPTED_SOURCES=/path/to/CPTED python3 build/build_cpted.py
 python3 build/build_correlates.py /path/to/handbook.txt
 KB_ROOT=/path/to/knowledge-base python3 build/build_kb.py
@@ -97,6 +99,19 @@ KB_ROOT=/path/to/knowledge-base python3 build/build_newbuild.py   # New Build Re
 ```
 
 Downloads are cached in `.cache/`, which is not committed. Serve locally with `cd docs && python3 -m http.server`.
+
+## Monthly updates
+
+A GitHub Action (`.github/workflows/monthly-update.yml`) runs `build/monthly_update.py` on the 25th of each month. You can also start it from the repository's **Actions** tab with **Run workflow**. Each run does the following:
+
+- **police.uk:** rebuilds the crime data when a newer month has been published.
+- **ONS:** rebuilds the area profiles when a newer mid-year population estimate is available. Census 2021 and IoD 2025 are fixed releases.
+- **NIJ CrimeSolutions and the YEF Toolkit:** re-reads both and records new, removed and re-rated items.
+- **CPTED:** adds new publications from OpenAlex.
+- **College of Policing:** lists new publications from OpenAlex. The College website blocks automated checks, so the summary links to the Crime Reduction Toolkit for a manual look.
+- **Indexes:** refreshes the site's Knowledge Base indexes, then commits the changes. The summary is saved in `updates/` and opened as a GitHub issue.
+
+New guidance PDFs are not downloaded automatically. Add them to the Knowledge Base folders, then rebuild with `build_kb.py` and `build_newbuild.py`.
 
 ## Known limitations
 

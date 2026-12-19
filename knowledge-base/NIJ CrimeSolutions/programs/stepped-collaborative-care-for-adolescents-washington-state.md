@@ -1,6 +1,6 @@
 # Stepped Collaborative Care for Adolescents (Washington State)
 
-**Source:** NIJ CrimeSolutions Program list, <https://crimesolutions.ojp.gov/rated-programs> (profile page no longer available)  
+**Source:** NIJ CrimeSolutions Program list (profile page no longer available), <https://crimesolutions.ojp.gov/rated-programs>  
 **Evidence rating:** see outcomes  
 **Topics:** Alcohol, Mental health, Substance abuse, Children exposed to violence, Trauma, Treatment, Legal substances, Drugs  
 

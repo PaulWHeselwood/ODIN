@@ -1,6 +1,6 @@
 # The Pathways Home Foster Care Reunification Intervention
 
-**Source:** NIJ CrimeSolutions Program list, <https://crimesolutions.ojp.gov/rated-programs> (profile page no longer available)  
+**Source:** NIJ CrimeSolutions Program list (profile page no longer available), <https://crimesolutions.ojp.gov/rated-programs>  
 **Evidence rating:** see outcomes  
 **Topics:** Family reunification, Foster care/child welfare system, Drugs  
 

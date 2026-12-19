@@ -14,7 +14,6 @@ Focused deterrence attempts to identify the people most likely to be involved in
 ## Downloads
 
 - <https://youthendowmentfund.org.uk/wp-content/uploads/2021/06/Focussed-Deterrence-Technical-Report.pdf>
-- <https://youthendowmentfund.org.uk/wp-content/uploads/2022/01/YEF_AC_ApplicationGuidance3.pdf>
 - <https://youthendowmentfund.org.uk/wp-content/uploads/2025/03/YEF_Focused_Deterrence_Guidance.pdf>
 
 ---

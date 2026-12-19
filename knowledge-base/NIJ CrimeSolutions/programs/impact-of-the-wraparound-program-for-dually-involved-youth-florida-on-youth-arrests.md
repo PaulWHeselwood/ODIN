@@ -1,6 +1,6 @@
 # Impact of the Wraparound Program for Dually Involved Youth (Florida) on Youth Arrests
 
-**Source:** NIJ CrimeSolutions Program list, <https://crimesolutions.ojp.gov/rated-programs> (profile page no longer available)  
+**Source:** NIJ CrimeSolutions Program list (profile page no longer available), <https://crimesolutions.ojp.gov/rated-programs>  
 **Evidence rating:** One study  
 **Topics:** Children exposed to violence, Trauma, Case Management, Family reunification, Foster care/child welfare system, Comprehensive/wraparound services, Recidivism, Crime prevention, Juvenile (under 18), Child health and welfare  
 

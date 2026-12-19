@@ -1,6 +1,6 @@
 # Practice Title: Community-Based Positive Youth Development Interventions to Prevent Violence
 
-**Source:** NIJ CrimeSolutions Practice list, <https://crimesolutions.ojp.gov/rated-practices> (profile page no longer available)  
+**Source:** NIJ CrimeSolutions Practice list (profile page no longer available), <https://crimesolutions.ojp.gov/rated-practices>  
 **Evidence rating:** see outcomes  
 
 ## Summary

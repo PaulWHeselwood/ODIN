@@ -1,6 +1,6 @@
 # Risk Reduction through Family Therapy (RRFT) for Adolescents
 
-**Source:** NIJ CrimeSolutions Program list, <https://crimesolutions.ojp.gov/rated-programs> (profile page no longer available)  
+**Source:** NIJ CrimeSolutions Program list (profile page no longer available), <https://crimesolutions.ojp.gov/rated-programs>  
 **Evidence rating:** Promising | One study  
 **Topics:** Mental health, Substance abuse, Children exposed to violence, Trauma, Treatment, Rape and sexual assault, Violent crime, Crisis response, Juvenile (under 18), Drugs, Drug treatment  
 

@@ -1,6 +1,6 @@
 # The Effects of Prison Video Visitation on Recidivism (Minnesota)
 
-**Source:** NIJ CrimeSolutions Program list, <https://crimesolutions.ojp.gov/rated-programs> (profile page no longer available)  
+**Source:** NIJ CrimeSolutions Program list (profile page no longer available), <https://crimesolutions.ojp.gov/rated-programs>  
 **Evidence rating:** Ineffective | One study  
 **Topics:** Internet, Prisons, Crime prevention  
 
