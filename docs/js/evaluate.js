@@ -174,22 +174,25 @@
     const missing = validate();
     if (missing.length) { err.textContent = "Please add: " + missing.join("; ") + "."; err.hidden = false; err.scrollIntoView({ block: "center" }); return; }
     const url = ODIN.CONFIG && ODIN.CONFIG.logUrl;
-    if (!url) { err.textContent = "Evaluations can't be sent yet: the ODIN administrator hasn't connected the private log. You can still download the Word report."; err.hidden = false; return; }
-
     const rec2 = collect();
     lastRec = rec2;
     const btn = $("#send"); btn.disabled = true; btn.textContent = "Sending…";
-    try {
-      await fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(rec2) });
-      btn.hidden = true;
-      $("#thanks-ref").textContent = rec2.ref;
-      $("#thanks").style.display = "block";
-      $("#thanks").scrollIntoView({ behavior: "smooth" });
-      exportWord(rec2).catch(e => console.error(e));
-    } catch (e) {
-      btn.disabled = false; btn.textContent = "Send evaluation";
-      err.textContent = "Sorry, the evaluation couldn't be sent (" + e.message + "). Please check your connection and try again."; err.hidden = false;
+    // the EMMIE report downloads first, whatever happens to the send
+    let wordOk = true;
+    try { await exportWord(rec2); } catch (e) { console.error(e); wordOk = false; }
+    let sent = false, why = "";
+    if (!url) why = "the ODIN administrator hasn't connected the private log yet";
+    else {
+      try { await fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(rec2) }); sent = true; }
+      catch (e) { why = e.message || "no connection"; }
     }
+    $("#thanks-ref").textContent = rec2.ref;
+    $("#thanks-sent").textContent = sent ? "has been sent to the ODIN administrator" : `could not be sent (${why})`;
+    $("#thanks-word").textContent = wordOk ? "Your EMMIE evaluation report has downloaded as a Word document." : "The Word report didn't download.";
+    $("#thanks").style.display = "block";
+    $("#thanks").scrollIntoView({ behavior: "smooth" });
+    if (sent) btn.hidden = true;
+    else { btn.disabled = false; btn.textContent = "Try sending again"; }
   });
 
   async function wordClick(ev) {

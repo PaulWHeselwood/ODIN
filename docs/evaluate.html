@@ -145,14 +145,15 @@
 
   <p id="err" class="note" hidden style="color:var(--bad)"></p>
   <div class="noprint" style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
-    <button class="primary" id="send" type="submit">Send evaluation</button>
-    <button class="secondary word-btn" type="button">Download Word report</button>
+    <button class="primary" id="send" type="submit">Send evaluation and download my EMMIE report</button>
+    <button class="secondary word-btn" type="button">Download the report only</button>
   </div>
-  <p class="hint noprint">Sending also downloads a Word copy of your evaluation, for your records and the Assessment section of your OSARA plan.</p>
+  <p class="note noprint"><strong>When you press Send, your EMMIE evaluation report downloads automatically as a Word document</strong>, for your records
+    and the Assessment section of your OSARA plan. Your answers also go privately to the ODIN administrator.</p>
   <div id="thanks" class="step">
     <h3>Thank you</h3>
-    <p>Your evaluation for <strong id="thanks-ref"></strong> has been sent to the ODIN administrator, and a Word copy has been downloaded for your records.
-      If it didn't download, use the button below.</p>
+    <p>Your evaluation for <strong id="thanks-ref"></strong> <span id="thanks-sent"></span>. <span id="thanks-word"></span>
+      If you can't find it in your downloads, use the button below.</p>
     <button class="secondary word-btn" type="button">Download Word report again</button>
     <button class="linkish" type="button" onclick="window.print()">Print this page</button>
   </div>
@@ -169,6 +170,6 @@
 <script src="js/config.js?v=9"></script>
 <script src="js/data.js?v=9"></script>
 <script src="js/docxlite.js?v=10"></script>
-<script src="js/evaluate.js?v=10"></script>
+<script src="js/evaluate.js?v=11"></script>
 </body>
 </html>
