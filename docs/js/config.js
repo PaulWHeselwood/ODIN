@@ -3,5 +3,5 @@
    (see tools/report-log/README.md). Leave it empty to switch logging off. */
 window.ODIN = window.ODIN || {};
 ODIN.CONFIG = {
-  logUrl: "",
+  logUrl: "https://script.google.com/macros/s/AKfycbzztltUbZsQRH68hm3ZQOLttNmXnTARX_vVYP9qXdW3usiL6k9L4zpuVHcucnNm4uSpQA/exec",
 };
