@@ -228,3 +228,33 @@ ODIN.wireCopy = function (root) {
     setTimeout(() => { b.textContent = "Copy"; }, 2500);
   }));
 };
+
+/* Unique report reference: PREFIX-YYYYMMDD-HHMM-XXXX (local date and time plus four random characters). */
+ODIN.makeRef = function (prefix) {
+  const n = new Date(), z = v => String(v).padStart(2, "0");
+  const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";   // no 0/O or 1/I
+  const rnd = new Uint32Array(4); (window.crypto || window.msCrypto).getRandomValues(rnd);
+  const tail = Array.from(rnd, v => abc[v % abc.length]).join("");
+  return `${prefix}-${n.getFullYear()}${z(n.getMonth() + 1)}${z(n.getDate())}-${z(n.getHours())}${z(n.getMinutes())}-${tail}`;
+};
+
+/* Private record of reports created. Sends what the report covers (never who made it) to the Google Sheet
+   named in ODIN.CONFIG.logUrl. Fire and forget: a failure never stops the report. */
+ODIN.logReport = function (ref, type, d) {
+  const url = ODIN.CONFIG && ODIN.CONFIG.logUrl;
+  if (!url || !d || !d.sel) return;
+  const per = d.per, m = d.months || [];
+  const rec = {
+    ref, type, created: new Date().toISOString(),
+    crime: type === "New Build" ? "" : ODIN.crimeName(d.sel.crime),
+    level: { force: "Force", la: "Local authority", ward: "Ward" }[d.level] || d.level,
+    area: d.name || "", areaCode: d.sel.ward || d.sel.la || d.sel.force || "",
+    localAuthority: d.level === "ward" ? (d.laName || "") : d.level === "la" ? d.name : "",
+    force: d.forceName || "",
+    from: per ? m[per.idx[0]] : "", to: per ? m[per.idx[per.idx.length - 1]] : "", months: per ? per.n : "",
+  };
+  try {
+    fetch(url, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" },
+                 body: JSON.stringify(rec) }).catch(() => {});
+  } catch (e) { /* logging must never break a report */ }
+};

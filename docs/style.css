@@ -169,3 +169,7 @@ a.linkish { text-decoration: none; display: inline-block; }
 .kb-button:hover { background: #264d60; }
 .kb-button.small { flex-direction: row; margin-top: .4rem; padding: .5rem 1rem; font-size: .98rem; box-shadow: none; }
 footer .kb-button.small { color: #fff; }
+
+/* report reference number */
+.ref-no { margin: .2rem 0 .3rem; font-size: .95rem; color: #2f5d73; letter-spacing: .02em; }
+.ref-no strong { font-family: ui-monospace, Consolas, monospace; background: #eef4f7; padding: .05rem .4rem; border-radius: 4px; }

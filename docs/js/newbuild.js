@@ -202,6 +202,8 @@
   /* ---------------- rendering ---------------- */
   ODIN.renderNewBuild = function (out, d, kb) {
     const rep = ODIN.buildNewBuild(d, kb);
+    rep.ref = ODIN.makeRef("NBR");
+    ODIN.logReport(rep.ref, "New Build", d);
     const picked = new Map();     // research the user adds from the search
     ODIN.lastNewBuild = { rep, picked };
     const { sup, supText, table, decileBar } = R();
@@ -221,6 +223,7 @@
     out.innerHTML = `
       <div class="report-head">
         <div><p class="eyebrow">New Build Research Report</p><h2>${esc(rep.place)}</h2>
+          <p class="ref-no">Reference <strong>${esc(rep.ref)}</strong></p>
           <p class="sub">${esc({ force: "Force area", la: "Local authority", ward: "Ward" }[d.level])} compared with ${esc(d.cmpName)} · crime data ${esc(rep.period)} · built ${esc(rep.date)}</p></div>
         <div class="report-actions"><button class="primary" id="export-nb">Export to Word</button>
           <button class="secondary" onclick="window.print()">Print</button></div>
@@ -361,6 +364,7 @@
     body.push(para("NEW BUILD RESEARCH REPORT", { b: true, color: "8C2F1B", sz: 18 }));
     body.push(para(rep.place, { style: "Title" }));
     p(`${{ force: "Force area", la: "Local authority", ward: "Ward" }[d.level]} compared with ${d.cmpName}. Crime data ${rep.period}. Built by ODIN on ${rep.date}.`, { i: true });
+    p(`ODIN report reference: ${rep.ref}`, { b: true });
     p("This report supports planning and design for a new development and is separate from the OSARA plan. It describes who lives in the area, the crime around it and what Crime Prevention Through Environmental Design (CPTED) research and guidance recommend. Check crime on the streets around the site itself and talk to your force's Designing Out Crime Officer before relying on it. Numbers in square brackets refer to the references at the end.", { sz: 18 });
 
     h1("1. Who lives here");
@@ -420,7 +424,7 @@
     const blob = await zip.generateAsync({ type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `New Build Research Report - ${d.name}.docx`.replace(/[\\/:*?"<>|]/g, "-");
+    a.download = `New Build Research Report - ${d.name} - ${rep.ref}.docx`.replace(/[\\/:*?"<>|]/g, "-");
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   }

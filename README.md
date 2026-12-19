@@ -100,6 +100,13 @@ KB_ROOT=/path/to/knowledge-base python3 build/build_newbuild.py   # New Build Re
 
 Downloads are cached in `.cache/`, which is not committed. Serve locally with `cd docs && python3 -m http.server`.
 
+## Report references and the private report log
+
+Every OSARA plan gets a reference such as `OSARA-20261219-1342-K7QM`, and every New Build report one such as
+`NBR-20261219-1342-3HXA`. The reference appears on screen, in the Word export and in the file name.
+If `logUrl` is set in `docs/js/config.js`, each report also adds one row (reference, date, report type, crime, area,
+force, period; nothing about the user) to a private Google Sheet. Setup: `tools/report-log/README.md`.
+
 ## Monthly updates
 
 A GitHub Action (`.github/workflows/monthly-update.yml`) runs `build/monthly_update.py` on the 25th of each month. You can also start it from the repository's **Actions** tab with **Run workflow**. Each run does the following:

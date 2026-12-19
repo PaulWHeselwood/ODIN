@@ -384,7 +384,9 @@
     CAT = kb.cat;
     if (d.noData) { out.innerHTML = `<p class="note">${esc(d.noData)}</p>`; return; }
     const plan = ODIN.buildPlan(d, kb);
+    plan.ref = ODIN.makeRef("OSARA");
     ODIN.lastPlan = plan;
+    ODIN.logReport(plan.ref, "OSARA", d);
     const a = d.a, c = d.c;
     const tiles = [
       [F(a.count), `${plan.cname} records, ${plan.period}`],
@@ -401,6 +403,7 @@
     out.innerHTML = `
       <div class="report-head">
         <div><p class="eyebrow">OSARA problem management plan</p><h2>${esc(plan.title)}</h2>
+          <p class="ref-no">Reference <strong>${esc(plan.ref)}</strong></p>
           <p class="sub">${esc(plan.period)} · ${esc({ force: "Force", la: "Local authority", ward: "Ward" }[d.level])} report compared with ${esc(d.cmpName)} · built ${esc(plan.date)}</p></div>
         <div class="report-actions"><button class="primary" id="export-word">Export to Word (OSARA Plan v5)</button>
           <button class="secondary" onclick="window.print()">Print</button></div>
