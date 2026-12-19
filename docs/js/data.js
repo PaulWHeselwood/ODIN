@@ -218,8 +218,8 @@ ODIN.scholarHTML = function (s, esc) {
     <div class="scholar-actions"><button type="button" class="linkish" data-copy="${esc(text)}">Copy</button>
     <a class="linkish" href="${esc(s.url(text))}" target="_blank" rel="noopener">Open in Google Scholar</a></div></div>`;
   return `<h3>Find more research (Google Scholar)</h3>
-    <p class="guide">Paste these Boolean searches into Google Scholar, or open them directly. Results are not checked by ODIN: read the source and judge the evidence before you use it.</p>
-    ${row("This area", s.local)}${row("Wider: UK", s.wider)}`;
+    <p class="guide">Paste this Boolean search into Google Scholar, or open it directly. Results are not checked by ODIN: read the source and judge the evidence before you use it.</p>
+    ${row("UK research", s.wider)}`;
 };
 ODIN.wireCopy = function (root) {
   root.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {

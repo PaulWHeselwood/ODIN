@@ -401,9 +401,8 @@
       picked.forEach(x => { n++; li(`${x.label}${x.detail ? ". " + x.detail : ""} (${x.src}) [${n}]`, { sz: 18 }); });
     }
     h1("Find more research (Google Scholar)");
-    p("Paste these Boolean searches into Google Scholar (https://scholar.google.com). Results are not checked by ODIN: read the source and judge the evidence before you use it.", { i: true, sz: 18 });
-    p(`This area: ${rep.scholar.local}`, { sz: 18 });
-    p(`Wider, UK: ${rep.scholar.wider}`, { sz: 18 });
+    p("Paste this Boolean search into Google Scholar (https://scholar.google.com). Results are not checked by ODIN: read the source and judge the evidence before you use it.", { i: true, sz: 18 });
+    p(rep.scholar.wider, { sz: 18 });
     h1("Design guides in the Knowledge Base");
     rep.guides.forEach(g => li(`${g.title}${cite(g.ref)}`, { sz: 18 }));
     h1("References");
