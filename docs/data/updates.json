@@ -1,6 +1,8 @@
 {
- "last_run": "2026-12-19",
- "failed": [],
- "changed": true,
+ "last_run": "2026-12-25",
+ "failed": [
+  "CPTED"
+ ],
+ "changed": false,
  "crime_latest": "2026-10"
 }
